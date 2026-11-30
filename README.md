@@ -15,8 +15,9 @@ Run records for the ai-infra-bench task `trl-chunked-loss-precision`, linked fro
 - `trials/copilot-cli/`: runs 1–4 (GPT-6.1-sol ×2, Claude Opus 5.5 ×2) through Copilot CLI 1.0.117.
   - `trials.jsonl` and `batch.log` summarize the batch.
   - Each trial directory holds the Harbor result and config, the ATIF trajectory (`agent/trajectory.json`), the verifier outputs, and the collected submission (`artifacts/solution.patch`, `git-status.txt`, base and head commits).
-- `trials/claude-code/`: runs 5–6 (Claude Opus 5.5 through Claude Code 2.1.332), same layout. Added when the runs finish.
+- `trials/claude-code/`: runs 5–6 (Claude Opus 5.5 through Claude Code 2.1.332, subscription authentication), same layout.
 - `diagnostics/echo-probe-summary.json`: both models were asked, through the same Copilot seat, to repeat 3.3 KB of TRL's public source verbatim. Neither was blocked.
+- `diagnostics/random-concentrated/`: `rc_probe.py` rebuilds the inputs of `test_random_concentrated[False-0.0]`, runs a submission's `ChunkedDivergenceFunction` in-process and lists the entries outside the test's tolerance, with their exact mpmath values. `rcprobe-<run>.json` holds the result for the reference solution and for runs 1, 2, 5 and 6. All four runs miss the same 8 of 208 entries, and the reference solution misses none.
 - `harness/`: the Harbor agent subclasses that upload the agent CLI binary from the host instead of installing it during setup, and the rollout and batch scripts.
 - `alternative/alt-design.md`: design note for the `alt-center-first-residual` control.
 

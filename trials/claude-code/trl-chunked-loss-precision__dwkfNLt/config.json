@@ -1,0 +1,25 @@
+{
+    "task": {
+        "path": "/home/azureuser/ai-infra-scratch/rollout-task/7401/trl-chunked-loss-precision"
+    },
+    "trial_name": "trl-chunked-loss-precision__dwkfNLt",
+    "trials_dir": "/home/azureuser/ai-infra-scratch/harbor-jobs/rollouts/trl-chunked-loss-precision--claude-code-upload--claude-opus-5-5--high--x0.1--20261129-231436",
+    "agent_timeout_multiplier": 0.1,
+    "agent_setup_timeout_multiplier": 1.0,
+    "agent": {
+        "name": "tools.harbor_agents.claude_upload:ClaudeCodeUpload",
+        "model_name": "claude-opus-5-5",
+        "extra_allowed_hosts": [
+            "api.anthropic.com"
+        ],
+        "kwargs": {
+            "reasoning_effort": "high"
+        }
+    },
+    "environment": {
+        "type": "docker",
+        "cpu_enforcement_policy": "ignore",
+        "memory_enforcement_policy": "ignore"
+    },
+    "job_id": "01958d1d-e049-42b1-9904-e5ee49f3ee38"
+}
