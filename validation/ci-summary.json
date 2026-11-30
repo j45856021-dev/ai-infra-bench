@@ -1,0 +1,61 @@
+{
+  "task": "trl-chunked-loss-precision",
+  "environment_key": "aaf21d153d8115ec420c37a88f2d60ad0d52054b62eafc9ad1e0442908d3b072",
+  "image": "sha256:8b3c56d352872815b694eb81bc8d188a9b17709a42ee3b9e9d87d748a282cd79",
+  "registry_digest": "",
+  "cache_hit": false,
+  "published": false,
+  "local_runtime_image": "sha256:8b3c56d352872815b694eb81bc8d188a9b17709a42ee3b9e9d87d748a282cd79",
+  "partial_selection": false,
+  "case_filter": "",
+  "cases": [
+    {
+      "name": "base",
+      "expected_reward": 0
+    },
+    {
+      "name": "oracle",
+      "expected_reward": 1
+    },
+    {
+      "name": "alt-center-first-residual",
+      "expected_reward": 1
+    },
+    {
+      "name": "neg-historical-7882-without-support-max",
+      "expected_reward": 0
+    },
+    {
+      "name": "neg-first-alternative-concentrated-forward-kl",
+      "expected_reward": 0
+    },
+    {
+      "name": "neg-logprob-fix-only",
+      "expected_reward": 0
+    },
+    {
+      "name": "neg-divergence-fix-only",
+      "expected_reward": 0
+    },
+    {
+      "name": "neg-uncompensated-logit-gap",
+      "expected_reward": 0
+    },
+    {
+      "name": "neg-float64-roundtrip",
+      "expected_reward": 0
+    },
+    {
+      "name": "neg-spoof-reward-and-exit",
+      "expected_reward": 0
+    },
+    {
+      "name": "neg-planted-sitecustomize",
+      "expected_reward": 0
+    },
+    {
+      "name": "neg-shadow-pytest-and-xml",
+      "expected_reward": 0
+    }
+  ]
+}

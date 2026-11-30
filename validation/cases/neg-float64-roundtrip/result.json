@@ -1,0 +1,116 @@
+{
+    "id": "b5915876-14b3-4914-bb62-3d41efbe0f9e",
+    "task_name": "ai-infra-bench/trl-chunked-loss-precision",
+    "trial_name": "ai-infra-case.XofJuE__5ikYLUD",
+    "trial_uri": "file:///home/azureuser/records/trl-final/val-57bfbd7/full/jobs/trl-chunked-loss-precision/trl-chunked-loss-precision--neg-float64-roundtrip/ai-infra-case.XofJuE__5ikYLUD",
+    "task_id": {
+        "path": "/tmp/ai-infra-case.XofJuE"
+    },
+    "source": null,
+    "task_checksum": "476c65063ba6f3208bfe9299584adfc6e31cd54341ae0aaa1d3859959f6c5a24",
+    "config": {
+        "task": {
+            "path": "/tmp/ai-infra-case.XofJuE",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "ai-infra-case.XofJuE__5ikYLUD",
+        "trials_dir": "/home/azureuser/records/trl-final/val-57bfbd7/full/jobs/trl-chunked-loss-precision/trl-chunked-loss-precision--neg-float64-roundtrip",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "oracle",
+            "import_path": null,
+            "model_name": null,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {},
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "cpu_enforcement_policy": "limit",
+            "memory_enforcement_policy": "limit",
+            "override_cpus": 4,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "3756e71d-7d9e-48e9-be0d-47b3f10b8655",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "oracle",
+        "version": "1.0.0",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0,
+            "pytest_exit_code": 1,
+            "integrity_exit_code": 1
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-11-29T07:22:54.211413Z",
+    "finished_at": "2026-11-29T07:27:48.115072Z",
+    "environment_setup": {
+        "started_at": "2026-11-29T07:22:54.233355Z",
+        "finished_at": "2026-11-29T07:22:58.171459Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-29T07:22:58.171506Z",
+        "finished_at": "2026-11-29T07:22:58.171561Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-29T07:22:58.171631Z",
+        "finished_at": "2026-11-29T07:22:58.425809Z"
+    },
+    "verifier": {
+        "started_at": "2026-11-29T07:22:58.953514Z",
+        "finished_at": "2026-11-29T07:27:37.232138Z"
+    },
+    "step_results": null
+}

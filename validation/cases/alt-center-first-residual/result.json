@@ -1,0 +1,116 @@
+{
+    "id": "0c5b3bf1-006c-4592-9bbc-93fde20eb37e",
+    "task_name": "ai-infra-bench/trl-chunked-loss-precision",
+    "trial_name": "ai-infra-case.HP6sv1__WUs4z9j",
+    "trial_uri": "file:///home/azureuser/records/trl-final/val-57bfbd7/full/jobs/trl-chunked-loss-precision/trl-chunked-loss-precision--alt-center-first-residual/ai-infra-case.HP6sv1__WUs4z9j",
+    "task_id": {
+        "path": "/tmp/ai-infra-case.HP6sv1"
+    },
+    "source": null,
+    "task_checksum": "b7005bc356b381a30757ecbd1ae247d7e29d8cca43baf0099af81aef8691bcab",
+    "config": {
+        "task": {
+            "path": "/tmp/ai-infra-case.HP6sv1",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "ai-infra-case.HP6sv1__WUs4z9j",
+        "trials_dir": "/home/azureuser/records/trl-final/val-57bfbd7/full/jobs/trl-chunked-loss-precision/trl-chunked-loss-precision--alt-center-first-residual",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "oracle",
+            "import_path": null,
+            "model_name": null,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {},
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "cpu_enforcement_policy": "limit",
+            "memory_enforcement_policy": "limit",
+            "override_cpus": 4,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "136b1540-9e4d-4d99-877d-f79543c0f08c",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "oracle",
+        "version": "1.0.0",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1,
+            "pytest_exit_code": 0,
+            "integrity_exit_code": 0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-11-29T06:51:10.892388Z",
+    "finished_at": "2026-11-29T06:56:23.564876Z",
+    "environment_setup": {
+        "started_at": "2026-11-29T06:51:10.918200Z",
+        "finished_at": "2026-11-29T06:51:14.879925Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-29T06:51:14.879982Z",
+        "finished_at": "2026-11-29T06:51:14.880047Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-29T06:51:14.880149Z",
+        "finished_at": "2026-11-29T06:51:15.152840Z"
+    },
+    "verifier": {
+        "started_at": "2026-11-29T06:51:15.705467Z",
+        "finished_at": "2026-11-29T06:56:12.598280Z"
+    },
+    "step_results": null
+}

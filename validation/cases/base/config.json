@@ -1,0 +1,17 @@
+{
+    "task": {
+        "path": "/tmp/ai-infra-case.XWfyJg"
+    },
+    "trial_name": "ai-infra-case.XWfyJg__cWNiS3d",
+    "trials_dir": "/home/azureuser/records/trl-final/val-57bfbd7/full/jobs/trl-chunked-loss-precision/trl-chunked-loss-precision--base",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "override_cpus": 4
+    },
+    "job_id": "f3541a61-ff87-46ae-8fe9-4866e4ffb986"
+}

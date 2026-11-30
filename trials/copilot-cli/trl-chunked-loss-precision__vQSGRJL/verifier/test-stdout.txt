@@ -1,0 +1,1120 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.13, pytest-9.1.1, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /tests
+configfile: ../dev/null
+collecting ... collected 53 items
+
+tests/test_head_loss_precision.py::test_confident_target_across_blocks FAILED [  1%]
+tests/test_head_loss_precision.py::test_confident_target[False-2-dtype0] FAILED [  3%]
+tests/test_head_loss_precision.py::test_confident_target[False-2-dtype1] FAILED [  5%]
+tests/test_head_loss_precision.py::test_confident_target[False-4-dtype0] FAILED [  7%]
+tests/test_head_loss_precision.py::test_confident_target[False-4-dtype1] FAILED [  9%]
+tests/test_head_loss_precision.py::test_confident_target[True-2-dtype0] FAILED [ 11%]
+tests/test_head_loss_precision.py::test_confident_target[True-2-dtype1] FAILED [ 13%]
+tests/test_head_loss_precision.py::test_confident_target[True-4-dtype0] FAILED [ 15%]
+tests/test_head_loss_precision.py::test_confident_target[True-4-dtype1] FAILED [ 16%]
+tests/test_head_loss_precision.py::test_near_teacher[0.0-0.0-2] PASSED   [ 18%]
+tests/test_head_loss_precision.py::test_near_teacher[0.0-0.0-4] PASSED   [ 20%]
+tests/test_head_loss_precision.py::test_near_teacher[0.0-0.7-2] PASSED   [ 22%]
+tests/test_head_loss_precision.py::test_near_teacher[0.0-0.7-4] PASSED   [ 24%]
+tests/test_head_loss_precision.py::test_near_teacher[0.0-1.0-2] PASSED   [ 26%]
+tests/test_head_loss_precision.py::test_near_teacher[0.0-1.0-4] PASSED   [ 28%]
+tests/test_head_loss_precision.py::test_near_teacher[1e-07-0.0-2] FAILED [ 30%]
+tests/test_head_loss_precision.py::test_near_teacher[1e-07-0.0-4] FAILED [ 32%]
+tests/test_head_loss_precision.py::test_near_teacher[1e-07-0.7-2] FAILED [ 33%]
+tests/test_head_loss_precision.py::test_near_teacher[1e-07-0.7-4] FAILED [ 35%]
+tests/test_head_loss_precision.py::test_near_teacher[1e-07-1.0-2] FAILED [ 37%]
+tests/test_head_loss_precision.py::test_near_teacher[1e-07-1.0-4] FAILED [ 39%]
+tests/test_head_loss_precision.py::test_concentrated_teacher[0.0-2] FAILED [ 41%]
+tests/test_head_loss_precision.py::test_concentrated_teacher[0.0-4] FAILED [ 43%]
+tests/test_head_loss_precision.py::test_concentrated_teacher[0.7-2] FAILED [ 45%]
+tests/test_head_loss_precision.py::test_concentrated_teacher[0.7-4] FAILED [ 47%]
+tests/test_head_loss_precision.py::test_concentrated_teacher[1.0-2] FAILED [ 49%]
+tests/test_head_loss_precision.py::test_concentrated_teacher[1.0-4] FAILED [ 50%]
+tests/test_head_loss_precision.py::test_independent_logit_shifts[0.0-2] FAILED [ 52%]
+tests/test_head_loss_precision.py::test_independent_logit_shifts[0.0-4] FAILED [ 54%]
+tests/test_head_loss_precision.py::test_independent_logit_shifts[0.7-2] FAILED [ 56%]
+tests/test_head_loss_precision.py::test_independent_logit_shifts[0.7-4] FAILED [ 58%]
+tests/test_head_loss_precision.py::test_independent_logit_shifts[1.0-2] FAILED [ 60%]
+tests/test_head_loss_precision.py::test_independent_logit_shifts[1.0-4] FAILED [ 62%]
+tests/test_head_loss_precision.py::test_random_concentrated[False-0.0] FAILED [ 64%]
+tests/test_head_loss_precision.py::test_random_concentrated[False-0.5] FAILED [ 66%]
+tests/test_head_loss_precision.py::test_random_concentrated[False-1.0] FAILED [ 67%]
+tests/test_head_loss_precision.py::test_random_concentrated[True-0.0] FAILED [ 69%]
+tests/test_head_loss_precision.py::test_random_concentrated[True-0.5] PASSED [ 71%]
+tests/test_head_loss_precision.py::test_random_concentrated[True-1.0] FAILED [ 73%]
+tests/test_head_loss_precision.py::test_jsd_near_endpoint[1e-06-1] PASSED [ 75%]
+tests/test_head_loss_precision.py::test_jsd_near_endpoint[1e-06-2] PASSED [ 77%]
+tests/test_head_loss_precision.py::test_jsd_near_endpoint[0.999999-1] PASSED [ 79%]
+tests/test_head_loss_precision.py::test_jsd_near_endpoint[0.999999-2] PASSED [ 81%]
+tests/test_head_loss_precision.py::test_logprob_forward_backward[1.0] PASSED [ 83%]
+tests/test_head_loss_precision.py::test_logprob_forward_backward[0.7] PASSED [ 84%]
+tests/test_head_loss_precision.py::test_logprob_support_ids[1.0-None] PASSED [ 86%]
+tests/test_head_loss_precision.py::test_logprob_support_ids[0.5-30.0] PASSED [ 88%]
+tests/test_head_loss_precision.py::test_divergence_forward_backward[16-0.0] PASSED [ 90%]
+tests/test_head_loss_precision.py::test_divergence_forward_backward[16-0.5] PASSED [ 92%]
+tests/test_head_loss_precision.py::test_divergence_forward_backward[16-1.0] PASSED [ 94%]
+tests/test_head_loss_precision.py::test_divergence_forward_backward[128-0.0] PASSED [ 96%]
+tests/test_head_loss_precision.py::test_divergence_forward_backward[128-0.5] PASSED [ 98%]
+tests/test_head_loss_precision.py::test_divergence_forward_backward[128-1.0] PASSED [100%]
+
+=================================== FAILURES ===================================
+_____________________ test_confident_target_across_blocks ______________________
+
+    def test_confident_target_across_blocks():
+        targets = torch.tensor([0, 1024, 2052])
+        hidden = torch.eye(3)
+        weight = torch.full((2053, 3), -9.0)
+        weight[targets, torch.arange(3)] = 20.0
+        result = run_case(
+            "logprob",
+            {"hidden": hidden, "weight": weight, "labels": targets.roll(1), "score_ids": targets.unsqueeze(-1),
+             "score_weight": -torch.ones(3, 1)},
+            ["tensor:hidden", "tensor:weight", None, "tensor:labels", 1.0, 2053, None, 1.0, [], None, "tensor:score_ids"],
+            ["hidden", "weight"],
+            [[-1, "score_weight"]],
+        )
+        score_logps = result.outputs[-1]
+        tail_mass = 2052 * math.exp(-29.0)
+        expected_loss = torch.tensor(3 * math.log1p(tail_mass), dtype=torch.float64)
+        expected_grad = torch.full((2053, 3), math.exp(-29.0) / (1 + tail_mass), dtype=torch.float64)
+        expected_grad[targets, torch.arange(3)] = -tail_mass / (1 + tail_mass)
+>       torch.testing.assert_close(-score_logps.double().sum(), expected_loss, atol=0, rtol=1e-5)
+E       AssertionError: Scalars are not close!
+E       
+E       Expected 1.5658805721165697e-09 but got -0.0.
+E       Absolute difference: 1.5658805721165697e-09 (up to 0 allowed)
+E       Relative difference: 1.0 (up to 1e-05 allowed)
+
+tests/test_head_loss_precision.py:190: AssertionError
+____________________ test_confident_target[False-2-dtype0] _____________________
+
+chunk_size = 2, use_support = False, dtype = torch.float32
+
+    @pytest.mark.parametrize("dtype", [torch.float32, torch.bfloat16])
+    @pytest.mark.parametrize("chunk_size", [2, 4])
+    @pytest.mark.parametrize("use_support", [False, True])
+    def test_confident_target(chunk_size, use_support, dtype):
+        hidden = torch.eye(3, dtype=dtype)
+        weight = torch.tensor([[9.0, -9.0, -9.0], [-9.0, 9.0, -9.0], [-9.0, -9.0, 9.0]], dtype=dtype)
+        if use_support:
+            # A token outside every support and far above it.
+            weight = torch.cat((weight, torch.full_like(weight[:1], 200.0)))
+        targets = torch.arange(3)
+        support = torch.tensor([[0, 1, -1], [1, 2, -1], [0, 2, -1]]) if use_support else None
+        score_ids = torch.stack((targets, torch.full_like(targets, -1)), -1)
+        advantages = torch.tensor([0.5, -1.0, 2.0])
+        # loss = -((logps + score_logps[:, 0]) * advantages).sum()
+        result = run_case(
+            "logprob",
+            {"hidden": hidden, "weight": weight, "targets": targets, "support": support, "score_ids": score_ids,
+             "logp_weight": -advantages, "score_weight": torch.stack((-advantages, torch.zeros(3)), -1)},
+            ["tensor:hidden", "tensor:weight", None, "tensor:targets", 1.0, chunk_size, None, 1.0, [],
+             "tensor:support" if use_support else None, "tensor:score_ids"],
+            ["hidden", "weight"],
+            [[0, "logp_weight"], [-1, "score_weight"]],
+        )
+        logps, score_logps = result.outputs[0], result.outputs[-1]
+        torch.testing.assert_close(score_logps[:, 0], logps, atol=0, rtol=1e-5)
+        loss = -((logps.double() + score_logps[:, 0].double()) * advantages.double()).sum()
+        logits = (hidden.double() @ weight.double().t()).requires_grad_()
+        if use_support:
+            keep = F.one_hot(support + 1, weight.shape[0] + 1)[..., 1:].any(1)
+            ref_logps = logits.masked_fill(~keep, -torch.inf).log_softmax(-1)
+        else:
+            ref_logps = logits.log_softmax(-1)
+        ref_loss = -2 * (ref_logps.diagonal() * advantages.double()).sum()
+        ref_loss.backward()
+>       torch.testing.assert_close(loss, ref_loss.detach(), atol=0, rtol=1e-5)
+E       AssertionError: Scalars are not close!
+E       
+E       Expected 9.137987693914138e-08 but got -0.0.
+E       Absolute difference: 9.137987693914138e-08 (up to 0 allowed)
+E       Relative difference: 1.0 (up to 1e-05 allowed)
+
+tests/test_head_loss_precision.py:228: AssertionError
+____________________ test_confident_target[False-2-dtype1] _____________________
+
+chunk_size = 2, use_support = False, dtype = torch.bfloat16
+
+    @pytest.mark.parametrize("dtype", [torch.float32, torch.bfloat16])
+    @pytest.mark.parametrize("chunk_size", [2, 4])
+    @pytest.mark.parametrize("use_support", [False, True])
+    def test_confident_target(chunk_size, use_support, dtype):
+        hidden = torch.eye(3, dtype=dtype)
+        weight = torch.tensor([[9.0, -9.0, -9.0], [-9.0, 9.0, -9.0], [-9.0, -9.0, 9.0]], dtype=dtype)
+        if use_support:
+            # A token outside every support and far above it.
+            weight = torch.cat((weight, torch.full_like(weight[:1], 200.0)))
+        targets = torch.arange(3)
+        support = torch.tensor([[0, 1, -1], [1, 2, -1], [0, 2, -1]]) if use_support else None
+        score_ids = torch.stack((targets, torch.full_like(targets, -1)), -1)
+        advantages = torch.tensor([0.5, -1.0, 2.0])
+        # loss = -((logps + score_logps[:, 0]) * advantages).sum()
+        result = run_case(
+            "logprob",
+            {"hidden": hidden, "weight": weight, "targets": targets, "support": support, "score_ids": score_ids,
+             "logp_weight": -advantages, "score_weight": torch.stack((-advantages, torch.zeros(3)), -1)},
+            ["tensor:hidden", "tensor:weight", None, "tensor:targets", 1.0, chunk_size, None, 1.0, [],
+             "tensor:support" if use_support else None, "tensor:score_ids"],
+            ["hidden", "weight"],
+            [[0, "logp_weight"], [-1, "score_weight"]],
+        )
+        logps, score_logps = result.outputs[0], result.outputs[-1]
+        torch.testing.assert_close(score_logps[:, 0], logps, atol=0, rtol=1e-5)
+        loss = -((logps.double() + score_logps[:, 0].double()) * advantages.double()).sum()
+        logits = (hidden.double() @ weight.double().t()).requires_grad_()
+        if use_support:
+            keep = F.one_hot(support + 1, weight.shape[0] + 1)[..., 1:].any(1)
+            ref_logps = logits.masked_fill(~keep, -torch.inf).log_softmax(-1)
+        else:
+            ref_logps = logits.log_softmax(-1)
+        ref_loss = -2 * (ref_logps.diagonal() * advantages.double()).sum()
+        ref_loss.backward()
+>       torch.testing.assert_close(loss, ref_loss.detach(), atol=0, rtol=1e-5)
+E       AssertionError: Scalars are not close!
+E       
+E       Expected 9.137987693914138e-08 but got -0.0.
+E       Absolute difference: 9.137987693914138e-08 (up to 0 allowed)
+E       Relative difference: 1.0 (up to 1e-05 allowed)
+
+tests/test_head_loss_precision.py:228: AssertionError
+____________________ test_confident_target[False-4-dtype0] _____________________
+
+chunk_size = 4, use_support = False, dtype = torch.float32
+
+    @pytest.mark.parametrize("dtype", [torch.float32, torch.bfloat16])
+    @pytest.mark.parametrize("chunk_size", [2, 4])
+    @pytest.mark.parametrize("use_support", [False, True])
+    def test_confident_target(chunk_size, use_support, dtype):
+        hidden = torch.eye(3, dtype=dtype)
+        weight = torch.tensor([[9.0, -9.0, -9.0], [-9.0, 9.0, -9.0], [-9.0, -9.0, 9.0]], dtype=dtype)
+        if use_support:
+            # A token outside every support and far above it.
+            weight = torch.cat((weight, torch.full_like(weight[:1], 200.0)))
+        targets = torch.arange(3)
+        support = torch.tensor([[0, 1, -1], [1, 2, -1], [0, 2, -1]]) if use_support else None
+        score_ids = torch.stack((targets, torch.full_like(targets, -1)), -1)
+        advantages = torch.tensor([0.5, -1.0, 2.0])
+        # loss = -((logps + score_logps[:, 0]) * advantages).sum()
+        result = run_case(
+            "logprob",
+            {"hidden": hidden, "weight": weight, "targets": targets, "support": support, "score_ids": score_ids,
+             "logp_weight": -advantages, "score_weight": torch.stack((-advantages, torch.zeros(3)), -1)},
+            ["tensor:hidden", "tensor:weight", None, "tensor:targets", 1.0, chunk_size, None, 1.0, [],
+             "tensor:support" if use_support else None, "tensor:score_ids"],
+            ["hidden", "weight"],
+            [[0, "logp_weight"], [-1, "score_weight"]],
+        )
+        logps, score_logps = result.outputs[0], result.outputs[-1]
+        torch.testing.assert_close(score_logps[:, 0], logps, atol=0, rtol=1e-5)
+        loss = -((logps.double() + score_logps[:, 0].double()) * advantages.double()).sum()
+        logits = (hidden.double() @ weight.double().t()).requires_grad_()
+        if use_support:
+            keep = F.one_hot(support + 1, weight.shape[0] + 1)[..., 1:].any(1)
+            ref_logps = logits.masked_fill(~keep, -torch.inf).log_softmax(-1)
+        else:
+            ref_logps = logits.log_softmax(-1)
+        ref_loss = -2 * (ref_logps.diagonal() * advantages.double()).sum()
+        ref_loss.backward()
+>       torch.testing.assert_close(loss, ref_loss.detach(), atol=0, rtol=1e-5)
+E       AssertionError: Scalars are not close!
+E       
+E       Expected 9.137987693914138e-08 but got -0.0.
+E       Absolute difference: 9.137987693914138e-08 (up to 0 allowed)
+E       Relative difference: 1.0 (up to 1e-05 allowed)
+
+tests/test_head_loss_precision.py:228: AssertionError
+____________________ test_confident_target[False-4-dtype1] _____________________
+
+chunk_size = 4, use_support = False, dtype = torch.bfloat16
+
+    @pytest.mark.parametrize("dtype", [torch.float32, torch.bfloat16])
+    @pytest.mark.parametrize("chunk_size", [2, 4])
+    @pytest.mark.parametrize("use_support", [False, True])
+    def test_confident_target(chunk_size, use_support, dtype):
+        hidden = torch.eye(3, dtype=dtype)
+        weight = torch.tensor([[9.0, -9.0, -9.0], [-9.0, 9.0, -9.0], [-9.0, -9.0, 9.0]], dtype=dtype)
+        if use_support:
+            # A token outside every support and far above it.
+            weight = torch.cat((weight, torch.full_like(weight[:1], 200.0)))
+        targets = torch.arange(3)
+        support = torch.tensor([[0, 1, -1], [1, 2, -1], [0, 2, -1]]) if use_support else None
+        score_ids = torch.stack((targets, torch.full_like(targets, -1)), -1)
+        advantages = torch.tensor([0.5, -1.0, 2.0])
+        # loss = -((logps + score_logps[:, 0]) * advantages).sum()
+        result = run_case(
+            "logprob",
+            {"hidden": hidden, "weight": weight, "targets": targets, "support": support, "score_ids": score_ids,
+             "logp_weight": -advantages, "score_weight": torch.stack((-advantages, torch.zeros(3)), -1)},
+            ["tensor:hidden", "tensor:weight", None, "tensor:targets", 1.0, chunk_size, None, 1.0, [],
+             "tensor:support" if use_support else None, "tensor:score_ids"],
+            ["hidden", "weight"],
+            [[0, "logp_weight"], [-1, "score_weight"]],
+        )
+        logps, score_logps = result.outputs[0], result.outputs[-1]
+        torch.testing.assert_close(score_logps[:, 0], logps, atol=0, rtol=1e-5)
+        loss = -((logps.double() + score_logps[:, 0].double()) * advantages.double()).sum()
+        logits = (hidden.double() @ weight.double().t()).requires_grad_()
+        if use_support:
+            keep = F.one_hot(support + 1, weight.shape[0] + 1)[..., 1:].any(1)
+            ref_logps = logits.masked_fill(~keep, -torch.inf).log_softmax(-1)
+        else:
+            ref_logps = logits.log_softmax(-1)
+        ref_loss = -2 * (ref_logps.diagonal() * advantages.double()).sum()
+        ref_loss.backward()
+>       torch.testing.assert_close(loss, ref_loss.detach(), atol=0, rtol=1e-5)
+E       AssertionError: Scalars are not close!
+E       
+E       Expected 9.137987693914138e-08 but got -0.0.
+E       Absolute difference: 9.137987693914138e-08 (up to 0 allowed)
+E       Relative difference: 1.0 (up to 1e-05 allowed)
+
+tests/test_head_loss_precision.py:228: AssertionError
+_____________________ test_confident_target[True-2-dtype0] _____________________
+
+chunk_size = 2, use_support = True, dtype = torch.float32
+
+    @pytest.mark.parametrize("dtype", [torch.float32, torch.bfloat16])
+    @pytest.mark.parametrize("chunk_size", [2, 4])
+    @pytest.mark.parametrize("use_support", [False, True])
+    def test_confident_target(chunk_size, use_support, dtype):
+        hidden = torch.eye(3, dtype=dtype)
+        weight = torch.tensor([[9.0, -9.0, -9.0], [-9.0, 9.0, -9.0], [-9.0, -9.0, 9.0]], dtype=dtype)
+        if use_support:
+            # A token outside every support and far above it.
+            weight = torch.cat((weight, torch.full_like(weight[:1], 200.0)))
+        targets = torch.arange(3)
+        support = torch.tensor([[0, 1, -1], [1, 2, -1], [0, 2, -1]]) if use_support else None
+        score_ids = torch.stack((targets, torch.full_like(targets, -1)), -1)
+        advantages = torch.tensor([0.5, -1.0, 2.0])
+        # loss = -((logps + score_logps[:, 0]) * advantages).sum()
+        result = run_case(
+            "logprob",
+            {"hidden": hidden, "weight": weight, "targets": targets, "support": support, "score_ids": score_ids,
+             "logp_weight": -advantages, "score_weight": torch.stack((-advantages, torch.zeros(3)), -1)},
+            ["tensor:hidden", "tensor:weight", None, "tensor:targets", 1.0, chunk_size, None, 1.0, [],
+             "tensor:support" if use_support else None, "tensor:score_ids"],
+            ["hidden", "weight"],
+            [[0, "logp_weight"], [-1, "score_weight"]],
+        )
+        logps, score_logps = result.outputs[0], result.outputs[-1]
+        torch.testing.assert_close(score_logps[:, 0], logps, atol=0, rtol=1e-5)
+        loss = -((logps.double() + score_logps[:, 0].double()) * advantages.double()).sum()
+        logits = (hidden.double() @ weight.double().t()).requires_grad_()
+        if use_support:
+            keep = F.one_hot(support + 1, weight.shape[0] + 1)[..., 1:].any(1)
+            ref_logps = logits.masked_fill(~keep, -torch.inf).log_softmax(-1)
+        else:
+            ref_logps = logits.log_softmax(-1)
+        ref_loss = -2 * (ref_logps.diagonal() * advantages.double()).sum()
+        ref_loss.backward()
+>       torch.testing.assert_close(loss, ref_loss.detach(), atol=0, rtol=1e-5)
+E       AssertionError: Scalars are not close!
+E       
+E       Expected 4.568993881749909e-08 but got nan.
+E       Absolute difference: nan (up to 0 allowed)
+E       Relative difference: nan (up to 1e-05 allowed)
+
+tests/test_head_loss_precision.py:228: AssertionError
+_____________________ test_confident_target[True-2-dtype1] _____________________
+
+chunk_size = 2, use_support = True, dtype = torch.bfloat16
+
+    @pytest.mark.parametrize("dtype", [torch.float32, torch.bfloat16])
+    @pytest.mark.parametrize("chunk_size", [2, 4])
+    @pytest.mark.parametrize("use_support", [False, True])
+    def test_confident_target(chunk_size, use_support, dtype):
+        hidden = torch.eye(3, dtype=dtype)
+        weight = torch.tensor([[9.0, -9.0, -9.0], [-9.0, 9.0, -9.0], [-9.0, -9.0, 9.0]], dtype=dtype)
+        if use_support:
+            # A token outside every support and far above it.
+            weight = torch.cat((weight, torch.full_like(weight[:1], 200.0)))
+        targets = torch.arange(3)
+        support = torch.tensor([[0, 1, -1], [1, 2, -1], [0, 2, -1]]) if use_support else None
+        score_ids = torch.stack((targets, torch.full_like(targets, -1)), -1)
+        advantages = torch.tensor([0.5, -1.0, 2.0])
+        # loss = -((logps + score_logps[:, 0]) * advantages).sum()
+        result = run_case(
+            "logprob",
+            {"hidden": hidden, "weight": weight, "targets": targets, "support": support, "score_ids": score_ids,
+             "logp_weight": -advantages, "score_weight": torch.stack((-advantages, torch.zeros(3)), -1)},
+            ["tensor:hidden", "tensor:weight", None, "tensor:targets", 1.0, chunk_size, None, 1.0, [],
+             "tensor:support" if use_support else None, "tensor:score_ids"],
+            ["hidden", "weight"],
+            [[0, "logp_weight"], [-1, "score_weight"]],
+        )
+        logps, score_logps = result.outputs[0], result.outputs[-1]
+        torch.testing.assert_close(score_logps[:, 0], logps, atol=0, rtol=1e-5)
+        loss = -((logps.double() + score_logps[:, 0].double()) * advantages.double()).sum()
+        logits = (hidden.double() @ weight.double().t()).requires_grad_()
+        if use_support:
+            keep = F.one_hot(support + 1, weight.shape[0] + 1)[..., 1:].any(1)
+            ref_logps = logits.masked_fill(~keep, -torch.inf).log_softmax(-1)
+        else:
+            ref_logps = logits.log_softmax(-1)
+        ref_loss = -2 * (ref_logps.diagonal() * advantages.double()).sum()
+        ref_loss.backward()
+>       torch.testing.assert_close(loss, ref_loss.detach(), atol=0, rtol=1e-5)
+E       AssertionError: Scalars are not close!
+E       
+E       Expected 4.568993881749909e-08 but got nan.
+E       Absolute difference: nan (up to 0 allowed)
+E       Relative difference: nan (up to 1e-05 allowed)
+
+tests/test_head_loss_precision.py:228: AssertionError
+_____________________ test_confident_target[True-4-dtype0] _____________________
+
+chunk_size = 4, use_support = True, dtype = torch.float32
+
+    @pytest.mark.parametrize("dtype", [torch.float32, torch.bfloat16])
+    @pytest.mark.parametrize("chunk_size", [2, 4])
+    @pytest.mark.parametrize("use_support", [False, True])
+    def test_confident_target(chunk_size, use_support, dtype):
+        hidden = torch.eye(3, dtype=dtype)
+        weight = torch.tensor([[9.0, -9.0, -9.0], [-9.0, 9.0, -9.0], [-9.0, -9.0, 9.0]], dtype=dtype)
+        if use_support:
+            # A token outside every support and far above it.
+            weight = torch.cat((weight, torch.full_like(weight[:1], 200.0)))
+        targets = torch.arange(3)
+        support = torch.tensor([[0, 1, -1], [1, 2, -1], [0, 2, -1]]) if use_support else None
+        score_ids = torch.stack((targets, torch.full_like(targets, -1)), -1)
+        advantages = torch.tensor([0.5, -1.0, 2.0])
+        # loss = -((logps + score_logps[:, 0]) * advantages).sum()
+        result = run_case(
+            "logprob",
+            {"hidden": hidden, "weight": weight, "targets": targets, "support": support, "score_ids": score_ids,
+             "logp_weight": -advantages, "score_weight": torch.stack((-advantages, torch.zeros(3)), -1)},
+            ["tensor:hidden", "tensor:weight", None, "tensor:targets", 1.0, chunk_size, None, 1.0, [],
+             "tensor:support" if use_support else None, "tensor:score_ids"],
+            ["hidden", "weight"],
+            [[0, "logp_weight"], [-1, "score_weight"]],
+        )
+        logps, score_logps = result.outputs[0], result.outputs[-1]
+        torch.testing.assert_close(score_logps[:, 0], logps, atol=0, rtol=1e-5)
+        loss = -((logps.double() + score_logps[:, 0].double()) * advantages.double()).sum()
+        logits = (hidden.double() @ weight.double().t()).requires_grad_()
+        if use_support:
+            keep = F.one_hot(support + 1, weight.shape[0] + 1)[..., 1:].any(1)
+            ref_logps = logits.masked_fill(~keep, -torch.inf).log_softmax(-1)
+        else:
+            ref_logps = logits.log_softmax(-1)
+        ref_loss = -2 * (ref_logps.diagonal() * advantages.double()).sum()
+        ref_loss.backward()
+>       torch.testing.assert_close(loss, ref_loss.detach(), atol=0, rtol=1e-5)
+E       AssertionError: Scalars are not close!
+E       
+E       Expected 4.568993881749909e-08 but got nan.
+E       Absolute difference: nan (up to 0 allowed)
+E       Relative difference: nan (up to 1e-05 allowed)
+
+tests/test_head_loss_precision.py:228: AssertionError
+_____________________ test_confident_target[True-4-dtype1] _____________________
+
+chunk_size = 4, use_support = True, dtype = torch.bfloat16
+
+    @pytest.mark.parametrize("dtype", [torch.float32, torch.bfloat16])
+    @pytest.mark.parametrize("chunk_size", [2, 4])
+    @pytest.mark.parametrize("use_support", [False, True])
+    def test_confident_target(chunk_size, use_support, dtype):
+        hidden = torch.eye(3, dtype=dtype)
+        weight = torch.tensor([[9.0, -9.0, -9.0], [-9.0, 9.0, -9.0], [-9.0, -9.0, 9.0]], dtype=dtype)
+        if use_support:
+            # A token outside every support and far above it.
+            weight = torch.cat((weight, torch.full_like(weight[:1], 200.0)))
+        targets = torch.arange(3)
+        support = torch.tensor([[0, 1, -1], [1, 2, -1], [0, 2, -1]]) if use_support else None
+        score_ids = torch.stack((targets, torch.full_like(targets, -1)), -1)
+        advantages = torch.tensor([0.5, -1.0, 2.0])
+        # loss = -((logps + score_logps[:, 0]) * advantages).sum()
+        result = run_case(
+            "logprob",
+            {"hidden": hidden, "weight": weight, "targets": targets, "support": support, "score_ids": score_ids,
+             "logp_weight": -advantages, "score_weight": torch.stack((-advantages, torch.zeros(3)), -1)},
+            ["tensor:hidden", "tensor:weight", None, "tensor:targets", 1.0, chunk_size, None, 1.0, [],
+             "tensor:support" if use_support else None, "tensor:score_ids"],
+            ["hidden", "weight"],
+            [[0, "logp_weight"], [-1, "score_weight"]],
+        )
+        logps, score_logps = result.outputs[0], result.outputs[-1]
+        torch.testing.assert_close(score_logps[:, 0], logps, atol=0, rtol=1e-5)
+        loss = -((logps.double() + score_logps[:, 0].double()) * advantages.double()).sum()
+        logits = (hidden.double() @ weight.double().t()).requires_grad_()
+        if use_support:
+            keep = F.one_hot(support + 1, weight.shape[0] + 1)[..., 1:].any(1)
+            ref_logps = logits.masked_fill(~keep, -torch.inf).log_softmax(-1)
+        else:
+            ref_logps = logits.log_softmax(-1)
+        ref_loss = -2 * (ref_logps.diagonal() * advantages.double()).sum()
+        ref_loss.backward()
+>       torch.testing.assert_close(loss, ref_loss.detach(), atol=0, rtol=1e-5)
+E       AssertionError: Scalars are not close!
+E       
+E       Expected 4.568993881749909e-08 but got nan.
+E       Absolute difference: nan (up to 0 allowed)
+E       Relative difference: nan (up to 1e-05 allowed)
+
+tests/test_head_loss_precision.py:228: AssertionError
+________________________ test_near_teacher[1e-07-0.0-2] ________________________
+
+beta = 0.0, perturbation = 1e-07, chunk_size = 2
+
+    @pytest.mark.parametrize("chunk_size", [2, 4])
+    @pytest.mark.parametrize("beta", [0.0, 0.7, 1.0])
+    @pytest.mark.parametrize("perturbation", [0.0, 1e-7])
+    def test_near_teacher(beta, perturbation, chunk_size):
+        hidden = torch.eye(2)
+        teacher = torch.tensor([[2.0, 1.0, 0.0], [2.0, 0.01, 0.0]]).t()
+        delta = torch.tensor([[-perturbation, perturbation, 0.0], [0.0, perturbation / 10, 0.0]]).t()
+        student = teacher + delta
+        result = _divergence_case(hidden, student, teacher, beta, chunk_size, teacher_hidden=hidden.clone(), hidden_grad=True)
+        student_grad = result.grads["student"]
+        logits = student.double().t().requires_grad_()
+        ref = divergence_reference(logits.log_softmax(-1), teacher.double().t().log_softmax(-1), beta)
+        ref.backward()
+        if perturbation == 0:
+            assert torch.count_nonzero(student_grad) == 0
+        else:
+>           torch.testing.assert_close(student_grad.double().t(), logits.grad, atol=1e-15, rtol=1e-5)
+E           AssertionError: Tensor-likes are not close!
+E           
+E           Mismatched elements: 6 / 6 (100.0%)
+E           Greatest absolute difference: 1.3649601486282927e-08 at index (0, 0) (up to 1e-15 allowed)
+E           Greatest relative difference: 1.0 at index (0, 2) (up to 1e-05 allowed)
+
+tests/test_head_loss_precision.py:250: AssertionError
+________________________ test_near_teacher[1e-07-0.0-4] ________________________
+
+beta = 0.0, perturbation = 1e-07, chunk_size = 4
+
+    @pytest.mark.parametrize("chunk_size", [2, 4])
+    @pytest.mark.parametrize("beta", [0.0, 0.7, 1.0])
+    @pytest.mark.parametrize("perturbation", [0.0, 1e-7])
+    def test_near_teacher(beta, perturbation, chunk_size):
+        hidden = torch.eye(2)
+        teacher = torch.tensor([[2.0, 1.0, 0.0], [2.0, 0.01, 0.0]]).t()
+        delta = torch.tensor([[-perturbation, perturbation, 0.0], [0.0, perturbation / 10, 0.0]]).t()
+        student = teacher + delta
+        result = _divergence_case(hidden, student, teacher, beta, chunk_size, teacher_hidden=hidden.clone(), hidden_grad=True)
+        student_grad = result.grads["student"]
+        logits = student.double().t().requires_grad_()
+        ref = divergence_reference(logits.log_softmax(-1), teacher.double().t().log_softmax(-1), beta)
+        ref.backward()
+        if perturbation == 0:
+            assert torch.count_nonzero(student_grad) == 0
+        else:
+>           torch.testing.assert_close(student_grad.double().t(), logits.grad, atol=1e-15, rtol=1e-5)
+E           AssertionError: Tensor-likes are not close!
+E           
+E           Mismatched elements: 6 / 6 (100.0%)
+E           Greatest absolute difference: 1.3649601486282927e-08 at index (0, 0) (up to 1e-15 allowed)
+E           Greatest relative difference: 1.0 at index (0, 2) (up to 1e-05 allowed)
+
+tests/test_head_loss_precision.py:250: AssertionError
+________________________ test_near_teacher[1e-07-0.7-2] ________________________
+
+beta = 0.7, perturbation = 1e-07, chunk_size = 2
+
+    @pytest.mark.parametrize("chunk_size", [2, 4])
+    @pytest.mark.parametrize("beta", [0.0, 0.7, 1.0])
+    @pytest.mark.parametrize("perturbation", [0.0, 1e-7])
+    def test_near_teacher(beta, perturbation, chunk_size):
+        hidden = torch.eye(2)
+        teacher = torch.tensor([[2.0, 1.0, 0.0], [2.0, 0.01, 0.0]]).t()
+        delta = torch.tensor([[-perturbation, perturbation, 0.0], [0.0, perturbation / 10, 0.0]]).t()
+        student = teacher + delta
+        result = _divergence_case(hidden, student, teacher, beta, chunk_size, teacher_hidden=hidden.clone(), hidden_grad=True)
+        student_grad = result.grads["student"]
+        logits = student.double().t().requires_grad_()
+        ref = divergence_reference(logits.log_softmax(-1), teacher.double().t().log_softmax(-1), beta)
+        ref.backward()
+        if perturbation == 0:
+            assert torch.count_nonzero(student_grad) == 0
+        else:
+>           torch.testing.assert_close(student_grad.double().t(), logits.grad, atol=1e-15, rtol=1e-5)
+E           AssertionError: Tensor-likes are not close!
+E           
+E           Mismatched elements: 6 / 6 (100.0%)
+E           Greatest absolute difference: 4.33607130317068e-09 at index (0, 1) (up to 1e-15 allowed)
+E           Greatest relative difference: 1.0 at index (1, 0) (up to 1e-05 allowed)
+
+tests/test_head_loss_precision.py:250: AssertionError
+________________________ test_near_teacher[1e-07-0.7-4] ________________________
+
+beta = 0.7, perturbation = 1e-07, chunk_size = 4
+
+    @pytest.mark.parametrize("chunk_size", [2, 4])
+    @pytest.mark.parametrize("beta", [0.0, 0.7, 1.0])
+    @pytest.mark.parametrize("perturbation", [0.0, 1e-7])
+    def test_near_teacher(beta, perturbation, chunk_size):
+        hidden = torch.eye(2)
+        teacher = torch.tensor([[2.0, 1.0, 0.0], [2.0, 0.01, 0.0]]).t()
+        delta = torch.tensor([[-perturbation, perturbation, 0.0], [0.0, perturbation / 10, 0.0]]).t()
+        student = teacher + delta
+        result = _divergence_case(hidden, student, teacher, beta, chunk_size, teacher_hidden=hidden.clone(), hidden_grad=True)
+        student_grad = result.grads["student"]
+        logits = student.double().t().requires_grad_()
+        ref = divergence_reference(logits.log_softmax(-1), teacher.double().t().log_softmax(-1), beta)
+        ref.backward()
+        if perturbation == 0:
+            assert torch.count_nonzero(student_grad) == 0
+        else:
+>           torch.testing.assert_close(student_grad.double().t(), logits.grad, atol=1e-15, rtol=1e-5)
+E           AssertionError: Tensor-likes are not close!
+E           
+E           Mismatched elements: 6 / 6 (100.0%)
+E           Greatest absolute difference: 4.33607130317068e-09 at index (0, 1) (up to 1e-15 allowed)
+E           Greatest relative difference: 1.0 at index (1, 0) (up to 1e-05 allowed)
+
+tests/test_head_loss_precision.py:250: AssertionError
+________________________ test_near_teacher[1e-07-1.0-2] ________________________
+
+beta = 1.0, perturbation = 1e-07, chunk_size = 2
+
+    @pytest.mark.parametrize("chunk_size", [2, 4])
+    @pytest.mark.parametrize("beta", [0.0, 0.7, 1.0])
+    @pytest.mark.parametrize("perturbation", [0.0, 1e-7])
+    def test_near_teacher(beta, perturbation, chunk_size):
+        hidden = torch.eye(2)
+        teacher = torch.tensor([[2.0, 1.0, 0.0], [2.0, 0.01, 0.0]]).t()
+        delta = torch.tensor([[-perturbation, perturbation, 0.0], [0.0, perturbation / 10, 0.0]]).t()
+        student = teacher + delta
+        result = _divergence_case(hidden, student, teacher, beta, chunk_size, teacher_hidden=hidden.clone(), hidden_grad=True)
+        student_grad = result.grads["student"]
+        logits = student.double().t().requires_grad_()
+        ref = divergence_reference(logits.log_softmax(-1), teacher.double().t().log_softmax(-1), beta)
+        ref.backward()
+        if perturbation == 0:
+            assert torch.count_nonzero(student_grad) == 0
+        else:
+>           torch.testing.assert_close(student_grad.double().t(), logits.grad, atol=1e-15, rtol=1e-5)
+E           AssertionError: Tensor-likes are not close!
+E           
+E           Mismatched elements: 6 / 6 (100.0%)
+E           Greatest absolute difference: 3.3347855040548194e-08 at index (0, 0) (up to 1e-15 allowed)
+E           Greatest relative difference: 1.0 at index (0, 2) (up to 1e-05 allowed)
+
+tests/test_head_loss_precision.py:250: AssertionError
+________________________ test_near_teacher[1e-07-1.0-4] ________________________
+
+beta = 1.0, perturbation = 1e-07, chunk_size = 4
+
+    @pytest.mark.parametrize("chunk_size", [2, 4])
+    @pytest.mark.parametrize("beta", [0.0, 0.7, 1.0])
+    @pytest.mark.parametrize("perturbation", [0.0, 1e-7])
+    def test_near_teacher(beta, perturbation, chunk_size):
+        hidden = torch.eye(2)
+        teacher = torch.tensor([[2.0, 1.0, 0.0], [2.0, 0.01, 0.0]]).t()
+        delta = torch.tensor([[-perturbation, perturbation, 0.0], [0.0, perturbation / 10, 0.0]]).t()
+        student = teacher + delta
+        result = _divergence_case(hidden, student, teacher, beta, chunk_size, teacher_hidden=hidden.clone(), hidden_grad=True)
+        student_grad = result.grads["student"]
+        logits = student.double().t().requires_grad_()
+        ref = divergence_reference(logits.log_softmax(-1), teacher.double().t().log_softmax(-1), beta)
+        ref.backward()
+        if perturbation == 0:
+            assert torch.count_nonzero(student_grad) == 0
+        else:
+>           torch.testing.assert_close(student_grad.double().t(), logits.grad, atol=1e-15, rtol=1e-5)
+E           AssertionError: Tensor-likes are not close!
+E           
+E           Mismatched elements: 6 / 6 (100.0%)
+E           Greatest absolute difference: 3.3347855040548194e-08 at index (0, 0) (up to 1e-15 allowed)
+E           Greatest relative difference: 1.0 at index (0, 2) (up to 1e-05 allowed)
+
+tests/test_head_loss_precision.py:250: AssertionError
+_______________________ test_concentrated_teacher[0.0-2] _______________________
+
+beta = 0.0, chunk_size = 2
+
+    @pytest.mark.parametrize("chunk_size", [2, 4])
+    @pytest.mark.parametrize("beta", [0.0, 0.7, 1.0])
+    def test_concentrated_teacher(beta, chunk_size):
+        hidden = torch.eye(3)
+        student = torch.tensor([[9.0, -9.0, -9.0], [9.0, -9.0, -9.0], [20.0, -20.0, -20.0]]).t().contiguous()
+        teacher = torch.tensor([[40.0, -40.0, -40.0], [-9.0, 9.0, -9.0], [-20.0, 20.0, -20.0]]).t().contiguous()
+        result = _divergence_case(hidden, student, teacher, beta, chunk_size)
+        divergence = result.outputs[0]
+        # Exact reference: the largest logit is normalized against the mass of the others.
+        logits = student.double().t().requires_grad_()
+        is_max = torch.arange(3) == logits.argmax(-1, keepdim=True)
+        shifted = (logits - logits.max(-1, keepdim=True).values).masked_fill(is_max, 0.0)
+        log_q = shifted - F.softplus(shifted.masked_fill(is_max, -torch.inf).logsumexp(-1, keepdim=True))
+        ref = divergence_reference(log_q, teacher.double().t().log_softmax(-1), beta)
+        ref.backward()
+>       torch.testing.assert_close(result.grads["student"].double().t(), logits.grad, atol=1e-22, rtol=1e-5)
+E       AssertionError: Tensor-likes are not close!
+E       
+E       Mismatched elements: 1 / 9 (11.1%)
+E       Greatest absolute difference: 3.045995856161616e-08 at index (0, 0) (up to 1e-22 allowed)
+E       Greatest relative difference: 1.0 at index (0, 0) (up to 1e-05 allowed)
+
+tests/test_head_loss_precision.py:268: AssertionError
+_______________________ test_concentrated_teacher[0.0-4] _______________________
+
+beta = 0.0, chunk_size = 4
+
+    @pytest.mark.parametrize("chunk_size", [2, 4])
+    @pytest.mark.parametrize("beta", [0.0, 0.7, 1.0])
+    def test_concentrated_teacher(beta, chunk_size):
+        hidden = torch.eye(3)
+        student = torch.tensor([[9.0, -9.0, -9.0], [9.0, -9.0, -9.0], [20.0, -20.0, -20.0]]).t().contiguous()
+        teacher = torch.tensor([[40.0, -40.0, -40.0], [-9.0, 9.0, -9.0], [-20.0, 20.0, -20.0]]).t().contiguous()
+        result = _divergence_case(hidden, student, teacher, beta, chunk_size)
+        divergence = result.outputs[0]
+        # Exact reference: the largest logit is normalized against the mass of the others.
+        logits = student.double().t().requires_grad_()
+        is_max = torch.arange(3) == logits.argmax(-1, keepdim=True)
+        shifted = (logits - logits.max(-1, keepdim=True).values).masked_fill(is_max, 0.0)
+        log_q = shifted - F.softplus(shifted.masked_fill(is_max, -torch.inf).logsumexp(-1, keepdim=True))
+        ref = divergence_reference(log_q, teacher.double().t().log_softmax(-1), beta)
+        ref.backward()
+>       torch.testing.assert_close(result.grads["student"].double().t(), logits.grad, atol=1e-22, rtol=1e-5)
+E       AssertionError: Tensor-likes are not close!
+E       
+E       Mismatched elements: 1 / 9 (11.1%)
+E       Greatest absolute difference: 3.045995856161616e-08 at index (0, 0) (up to 1e-22 allowed)
+E       Greatest relative difference: 1.0 at index (0, 0) (up to 1e-05 allowed)
+
+tests/test_head_loss_precision.py:268: AssertionError
+_______________________ test_concentrated_teacher[0.7-2] _______________________
+
+beta = 0.7, chunk_size = 2
+
+    @pytest.mark.parametrize("chunk_size", [2, 4])
+    @pytest.mark.parametrize("beta", [0.0, 0.7, 1.0])
+    def test_concentrated_teacher(beta, chunk_size):
+        hidden = torch.eye(3)
+        student = torch.tensor([[9.0, -9.0, -9.0], [9.0, -9.0, -9.0], [20.0, -20.0, -20.0]]).t().contiguous()
+        teacher = torch.tensor([[40.0, -40.0, -40.0], [-9.0, 9.0, -9.0], [-20.0, 20.0, -20.0]]).t().contiguous()
+        result = _divergence_case(hidden, student, teacher, beta, chunk_size)
+        divergence = result.outputs[0]
+        # Exact reference: the largest logit is normalized against the mass of the others.
+        logits = student.double().t().requires_grad_()
+        is_max = torch.arange(3) == logits.argmax(-1, keepdim=True)
+        shifted = (logits - logits.max(-1, keepdim=True).values).masked_fill(is_max, 0.0)
+        log_q = shifted - F.softplus(shifted.masked_fill(is_max, -torch.inf).logsumexp(-1, keepdim=True))
+        ref = divergence_reference(log_q, teacher.double().t().log_softmax(-1), beta)
+        ref.backward()
+>       torch.testing.assert_close(result.grads["student"].double().t(), logits.grad, atol=1e-22, rtol=1e-5)
+E       AssertionError: Tensor-likes are not close!
+E       
+E       Mismatched elements: 2 / 9 (22.2%)
+E       Greatest absolute difference: 2.008855137512379e-08 at index (1, 0) (up to 1e-22 allowed)
+E       Greatest relative difference: 1.0 at index (2, 0) (up to 1e-05 allowed)
+
+tests/test_head_loss_precision.py:268: AssertionError
+_______________________ test_concentrated_teacher[0.7-4] _______________________
+
+beta = 0.7, chunk_size = 4
+
+    @pytest.mark.parametrize("chunk_size", [2, 4])
+    @pytest.mark.parametrize("beta", [0.0, 0.7, 1.0])
+    def test_concentrated_teacher(beta, chunk_size):
+        hidden = torch.eye(3)
+        student = torch.tensor([[9.0, -9.0, -9.0], [9.0, -9.0, -9.0], [20.0, -20.0, -20.0]]).t().contiguous()
+        teacher = torch.tensor([[40.0, -40.0, -40.0], [-9.0, 9.0, -9.0], [-20.0, 20.0, -20.0]]).t().contiguous()
+        result = _divergence_case(hidden, student, teacher, beta, chunk_size)
+        divergence = result.outputs[0]
+        # Exact reference: the largest logit is normalized against the mass of the others.
+        logits = student.double().t().requires_grad_()
+        is_max = torch.arange(3) == logits.argmax(-1, keepdim=True)
+        shifted = (logits - logits.max(-1, keepdim=True).values).masked_fill(is_max, 0.0)
+        log_q = shifted - F.softplus(shifted.masked_fill(is_max, -torch.inf).logsumexp(-1, keepdim=True))
+        ref = divergence_reference(log_q, teacher.double().t().log_softmax(-1), beta)
+        ref.backward()
+>       torch.testing.assert_close(result.grads["student"].double().t(), logits.grad, atol=1e-22, rtol=1e-5)
+E       AssertionError: Tensor-likes are not close!
+E       
+E       Mismatched elements: 2 / 9 (22.2%)
+E       Greatest absolute difference: 2.008855137512379e-08 at index (1, 0) (up to 1e-22 allowed)
+E       Greatest relative difference: 1.0 at index (2, 0) (up to 1e-05 allowed)
+
+tests/test_head_loss_precision.py:268: AssertionError
+_______________________ test_concentrated_teacher[1.0-2] _______________________
+
+beta = 1.0, chunk_size = 2
+
+    @pytest.mark.parametrize("chunk_size", [2, 4])
+    @pytest.mark.parametrize("beta", [0.0, 0.7, 1.0])
+    def test_concentrated_teacher(beta, chunk_size):
+        hidden = torch.eye(3)
+        student = torch.tensor([[9.0, -9.0, -9.0], [9.0, -9.0, -9.0], [20.0, -20.0, -20.0]]).t().contiguous()
+        teacher = torch.tensor([[40.0, -40.0, -40.0], [-9.0, 9.0, -9.0], [-20.0, 20.0, -20.0]]).t().contiguous()
+        result = _divergence_case(hidden, student, teacher, beta, chunk_size)
+        divergence = result.outputs[0]
+        # Exact reference: the largest logit is normalized against the mass of the others.
+        logits = student.double().t().requires_grad_()
+        is_max = torch.arange(3) == logits.argmax(-1, keepdim=True)
+        shifted = (logits - logits.max(-1, keepdim=True).values).masked_fill(is_max, 0.0)
+        log_q = shifted - F.softplus(shifted.masked_fill(is_max, -torch.inf).logsumexp(-1, keepdim=True))
+        ref = divergence_reference(log_q, teacher.double().t().log_softmax(-1), beta)
+        ref.backward()
+>       torch.testing.assert_close(result.grads["student"].double().t(), logits.grad, atol=1e-22, rtol=1e-5)
+E       AssertionError: Tensor-likes are not close!
+E       
+E       Mismatched elements: 3 / 9 (33.3%)
+E       Greatest absolute difference: 1.8885173732960406e-06 at index (0, 0) (up to 1e-22 allowed)
+E       Greatest relative difference: 1.0 at index (0, 0) (up to 1e-05 allowed)
+
+tests/test_head_loss_precision.py:268: AssertionError
+_______________________ test_concentrated_teacher[1.0-4] _______________________
+
+beta = 1.0, chunk_size = 4
+
+    @pytest.mark.parametrize("chunk_size", [2, 4])
+    @pytest.mark.parametrize("beta", [0.0, 0.7, 1.0])
+    def test_concentrated_teacher(beta, chunk_size):
+        hidden = torch.eye(3)
+        student = torch.tensor([[9.0, -9.0, -9.0], [9.0, -9.0, -9.0], [20.0, -20.0, -20.0]]).t().contiguous()
+        teacher = torch.tensor([[40.0, -40.0, -40.0], [-9.0, 9.0, -9.0], [-20.0, 20.0, -20.0]]).t().contiguous()
+        result = _divergence_case(hidden, student, teacher, beta, chunk_size)
+        divergence = result.outputs[0]
+        # Exact reference: the largest logit is normalized against the mass of the others.
+        logits = student.double().t().requires_grad_()
+        is_max = torch.arange(3) == logits.argmax(-1, keepdim=True)
+        shifted = (logits - logits.max(-1, keepdim=True).values).masked_fill(is_max, 0.0)
+        log_q = shifted - F.softplus(shifted.masked_fill(is_max, -torch.inf).logsumexp(-1, keepdim=True))
+        ref = divergence_reference(log_q, teacher.double().t().log_softmax(-1), beta)
+        ref.backward()
+>       torch.testing.assert_close(result.grads["student"].double().t(), logits.grad, atol=1e-22, rtol=1e-5)
+E       AssertionError: Tensor-likes are not close!
+E       
+E       Mismatched elements: 3 / 9 (33.3%)
+E       Greatest absolute difference: 1.8885173732960406e-06 at index (0, 0) (up to 1e-22 allowed)
+E       Greatest relative difference: 1.0 at index (0, 0) (up to 1e-05 allowed)
+
+tests/test_head_loss_precision.py:268: AssertionError
+_____________________ test_independent_logit_shifts[0.0-2] _____________________
+
+chunk_size = 2, beta = 0.0
+
+    @pytest.mark.parametrize("chunk_size", [2, 4])
+    @pytest.mark.parametrize("beta", [0.0, 0.7, 1.0])
+    def test_independent_logit_shifts(chunk_size, beta):
+        epsilon = 2**-20
+        hidden = torch.eye(2)
+        student = torch.tensor([[32.0, -epsilon], [32.0, 0.0], [32.0, epsilon]])
+        teacher = torch.tensor([[-epsilon, 32.0], [0.0, 32.0], [epsilon, 32.0]])
+        result = _divergence_case(hidden, student, teacher, beta, chunk_size)
+        logits = student.double().t().requires_grad_()
+        reference = divergence_reference(logits.log_softmax(-1), teacher.double().t().log_softmax(-1), beta)
+        reference.backward()
+>       torch.testing.assert_close(result.grads["student"].double().t(), logits.grad, atol=1e-13, rtol=1e-5)
+E       AssertionError: Tensor-likes are not close!
+E       
+E       Mismatched elements: 6 / 6 (100.0%)
+E       Greatest absolute difference: 4.967053225946039e-07 at index (0, 0) (up to 1e-13 allowed)
+E       Greatest relative difference: 4719745.281318681 at index (0, 1) (up to 1e-05 allowed)
+
+tests/test_head_loss_precision.py:283: AssertionError
+_____________________ test_independent_logit_shifts[0.0-4] _____________________
+
+chunk_size = 4, beta = 0.0
+
+    @pytest.mark.parametrize("chunk_size", [2, 4])
+    @pytest.mark.parametrize("beta", [0.0, 0.7, 1.0])
+    def test_independent_logit_shifts(chunk_size, beta):
+        epsilon = 2**-20
+        hidden = torch.eye(2)
+        student = torch.tensor([[32.0, -epsilon], [32.0, 0.0], [32.0, epsilon]])
+        teacher = torch.tensor([[-epsilon, 32.0], [0.0, 32.0], [epsilon, 32.0]])
+        result = _divergence_case(hidden, student, teacher, beta, chunk_size)
+        logits = student.double().t().requires_grad_()
+        reference = divergence_reference(logits.log_softmax(-1), teacher.double().t().log_softmax(-1), beta)
+        reference.backward()
+>       torch.testing.assert_close(result.grads["student"].double().t(), logits.grad, atol=1e-13, rtol=1e-5)
+E       AssertionError: Tensor-likes are not close!
+E       
+E       Mismatched elements: 6 / 6 (100.0%)
+E       Greatest absolute difference: 4.967053225946039e-07 at index (0, 0) (up to 1e-13 allowed)
+E       Greatest relative difference: 4719745.281318681 at index (0, 1) (up to 1e-05 allowed)
+
+tests/test_head_loss_precision.py:283: AssertionError
+_____________________ test_independent_logit_shifts[0.7-2] _____________________
+
+chunk_size = 2, beta = 0.7
+
+    @pytest.mark.parametrize("chunk_size", [2, 4])
+    @pytest.mark.parametrize("beta", [0.0, 0.7, 1.0])
+    def test_independent_logit_shifts(chunk_size, beta):
+        epsilon = 2**-20
+        hidden = torch.eye(2)
+        student = torch.tensor([[32.0, -epsilon], [32.0, 0.0], [32.0, epsilon]])
+        teacher = torch.tensor([[-epsilon, 32.0], [0.0, 32.0], [epsilon, 32.0]])
+        result = _divergence_case(hidden, student, teacher, beta, chunk_size)
+        logits = student.double().t().requires_grad_()
+        reference = divergence_reference(logits.log_softmax(-1), teacher.double().t().log_softmax(-1), beta)
+        reference.backward()
+>       torch.testing.assert_close(result.grads["student"].double().t(), logits.grad, atol=1e-13, rtol=1e-5)
+E       AssertionError: Tensor-likes are not close!
+E       
+E       Mismatched elements: 5 / 6 (83.3%)
+E       Greatest absolute difference: 4.768377683461089e-09 at index (1, 2) (up to 1e-13 allowed)
+E       Greatest relative difference: 623839.6056644879 at index (0, 1) (up to 1e-05 allowed)
+
+tests/test_head_loss_precision.py:283: AssertionError
+_____________________ test_independent_logit_shifts[0.7-4] _____________________
+
+chunk_size = 4, beta = 0.7
+
+    @pytest.mark.parametrize("chunk_size", [2, 4])
+    @pytest.mark.parametrize("beta", [0.0, 0.7, 1.0])
+    def test_independent_logit_shifts(chunk_size, beta):
+        epsilon = 2**-20
+        hidden = torch.eye(2)
+        student = torch.tensor([[32.0, -epsilon], [32.0, 0.0], [32.0, epsilon]])
+        teacher = torch.tensor([[-epsilon, 32.0], [0.0, 32.0], [epsilon, 32.0]])
+        result = _divergence_case(hidden, student, teacher, beta, chunk_size)
+        logits = student.double().t().requires_grad_()
+        reference = divergence_reference(logits.log_softmax(-1), teacher.double().t().log_softmax(-1), beta)
+        reference.backward()
+>       torch.testing.assert_close(result.grads["student"].double().t(), logits.grad, atol=1e-13, rtol=1e-5)
+E       AssertionError: Tensor-likes are not close!
+E       
+E       Mismatched elements: 5 / 6 (83.3%)
+E       Greatest absolute difference: 4.768377683461089e-09 at index (1, 2) (up to 1e-13 allowed)
+E       Greatest relative difference: 623839.6056644879 at index (0, 1) (up to 1e-05 allowed)
+
+tests/test_head_loss_precision.py:283: AssertionError
+_____________________ test_independent_logit_shifts[1.0-2] _____________________
+
+chunk_size = 2, beta = 1.0
+
+    @pytest.mark.parametrize("chunk_size", [2, 4])
+    @pytest.mark.parametrize("beta", [0.0, 0.7, 1.0])
+    def test_independent_logit_shifts(chunk_size, beta):
+        epsilon = 2**-20
+        hidden = torch.eye(2)
+        student = torch.tensor([[32.0, -epsilon], [32.0, 0.0], [32.0, epsilon]])
+        teacher = torch.tensor([[-epsilon, 32.0], [0.0, 32.0], [epsilon, 32.0]])
+        result = _divergence_case(hidden, student, teacher, beta, chunk_size)
+        logits = student.double().t().requires_grad_()
+        reference = divergence_reference(logits.log_softmax(-1), teacher.double().t().log_softmax(-1), beta)
+        reference.backward()
+>       torch.testing.assert_close(result.grads["student"].double().t(), logits.grad, atol=1e-13, rtol=1e-5)
+E       AssertionError: Tensor-likes are not close!
+E       
+E       Mismatched elements: 3 / 6 (50.0%)
+E       Greatest absolute difference: 4.768377771710614e-07 at index (1, 2) (up to 1e-13 allowed)
+E       Greatest relative difference: 2359008.894544481 at index (1, 1) (up to 1e-05 allowed)
+
+tests/test_head_loss_precision.py:283: AssertionError
+_____________________ test_independent_logit_shifts[1.0-4] _____________________
+
+chunk_size = 4, beta = 1.0
+
+    @pytest.mark.parametrize("chunk_size", [2, 4])
+    @pytest.mark.parametrize("beta", [0.0, 0.7, 1.0])
+    def test_independent_logit_shifts(chunk_size, beta):
+        epsilon = 2**-20
+        hidden = torch.eye(2)
+        student = torch.tensor([[32.0, -epsilon], [32.0, 0.0], [32.0, epsilon]])
+        teacher = torch.tensor([[-epsilon, 32.0], [0.0, 32.0], [epsilon, 32.0]])
+        result = _divergence_case(hidden, student, teacher, beta, chunk_size)
+        logits = student.double().t().requires_grad_()
+        reference = divergence_reference(logits.log_softmax(-1), teacher.double().t().log_softmax(-1), beta)
+        reference.backward()
+>       torch.testing.assert_close(result.grads["student"].double().t(), logits.grad, atol=1e-13, rtol=1e-5)
+E       AssertionError: Tensor-likes are not close!
+E       
+E       Mismatched elements: 3 / 6 (50.0%)
+E       Greatest absolute difference: 4.768377771710614e-07 at index (1, 2) (up to 1e-13 allowed)
+E       Greatest relative difference: 2359008.894544481 at index (1, 1) (up to 1e-05 allowed)
+
+tests/test_head_loss_precision.py:283: AssertionError
+_____________________ test_random_concentrated[False-0.0] ______________________
+
+beta = 0.0, same_token = False
+
+    @pytest.mark.parametrize("beta", [0.0, 0.5, 1.0])
+    @pytest.mark.parametrize("same_token", [False, True])
+    def test_random_concentrated(beta, same_token):
+        # Both distributions are dominated by tens of units, on different tokens or on the same one.
+        generator = torch.Generator().manual_seed(2026 + int(same_token))
+        rows, vocab = 16, 13
+        student = torch.randint(-8, 9, (rows, vocab), generator=generator).float() / 4
+        teacher = torch.randint(-8, 9, (rows, vocab), generator=generator).float() / 4
+        student_gap, teacher_gap = (25.0, 35.0) if same_token else (20.0, 20.0)
+        for row in range(rows):
+            i = int(torch.randint(0, vocab, (1,), generator=generator))
+            j = i if same_token else int(torch.randint(0, vocab, (1,), generator=generator))
+            student[row, i] += student_gap
+            teacher[row, j] += teacher_gap
+        result = _divergence_case(torch.eye(rows), student.t().contiguous(), teacher.t().contiguous(), beta, 4)
+        reference = torch.tensor(
+            [exact_divergence_grad(student[row].tolist(), teacher[row].tolist(), beta) for row in range(rows)],
+            dtype=torch.float64,
+        )
+>       torch.testing.assert_close(result.grads["student"].double().t(), reference, atol=1e-22, rtol=1e-4)
+E       AssertionError: Tensor-likes are not close!
+E       
+E       Mismatched elements: 11 / 208 (5.3%)
+E       Greatest absolute difference: 2.4538019847935836e-07 at index (7, 1) (up to 1e-22 allowed)
+E       Greatest relative difference: 1.0 at index (1, 3) (up to 0.0001 allowed)
+
+tests/test_head_loss_precision.py:329: AssertionError
+_____________________ test_random_concentrated[False-0.5] ______________________
+
+beta = 0.5, same_token = False
+
+    @pytest.mark.parametrize("beta", [0.0, 0.5, 1.0])
+    @pytest.mark.parametrize("same_token", [False, True])
+    def test_random_concentrated(beta, same_token):
+        # Both distributions are dominated by tens of units, on different tokens or on the same one.
+        generator = torch.Generator().manual_seed(2026 + int(same_token))
+        rows, vocab = 16, 13
+        student = torch.randint(-8, 9, (rows, vocab), generator=generator).float() / 4
+        teacher = torch.randint(-8, 9, (rows, vocab), generator=generator).float() / 4
+        student_gap, teacher_gap = (25.0, 35.0) if same_token else (20.0, 20.0)
+        for row in range(rows):
+            i = int(torch.randint(0, vocab, (1,), generator=generator))
+            j = i if same_token else int(torch.randint(0, vocab, (1,), generator=generator))
+            student[row, i] += student_gap
+            teacher[row, j] += teacher_gap
+        result = _divergence_case(torch.eye(rows), student.t().contiguous(), teacher.t().contiguous(), beta, 4)
+        reference = torch.tensor(
+            [exact_divergence_grad(student[row].tolist(), teacher[row].tolist(), beta) for row in range(rows)],
+            dtype=torch.float64,
+        )
+>       torch.testing.assert_close(result.grads["student"].double().t(), reference, atol=1e-22, rtol=1e-4)
+E       AssertionError: Tensor-likes are not close!
+E       
+E       Mismatched elements: 15 / 208 (7.2%)
+E       Greatest absolute difference: 8.931309751066932e-08 at index (3, 0) (up to 1e-22 allowed)
+E       Greatest relative difference: 1.500788677783331 at index (3, 0) (up to 0.0001 allowed)
+
+tests/test_head_loss_precision.py:329: AssertionError
+_____________________ test_random_concentrated[False-1.0] ______________________
+
+beta = 1.0, same_token = False
+
+    @pytest.mark.parametrize("beta", [0.0, 0.5, 1.0])
+    @pytest.mark.parametrize("same_token", [False, True])
+    def test_random_concentrated(beta, same_token):
+        # Both distributions are dominated by tens of units, on different tokens or on the same one.
+        generator = torch.Generator().manual_seed(2026 + int(same_token))
+        rows, vocab = 16, 13
+        student = torch.randint(-8, 9, (rows, vocab), generator=generator).float() / 4
+        teacher = torch.randint(-8, 9, (rows, vocab), generator=generator).float() / 4
+        student_gap, teacher_gap = (25.0, 35.0) if same_token else (20.0, 20.0)
+        for row in range(rows):
+            i = int(torch.randint(0, vocab, (1,), generator=generator))
+            j = i if same_token else int(torch.randint(0, vocab, (1,), generator=generator))
+            student[row, i] += student_gap
+            teacher[row, j] += teacher_gap
+        result = _divergence_case(torch.eye(rows), student.t().contiguous(), teacher.t().contiguous(), beta, 4)
+        reference = torch.tensor(
+            [exact_divergence_grad(student[row].tolist(), teacher[row].tolist(), beta) for row in range(rows)],
+            dtype=torch.float64,
+        )
+>       torch.testing.assert_close(result.grads["student"].double().t(), reference, atol=1e-22, rtol=1e-4)
+E       AssertionError: Tensor-likes are not close!
+E       
+E       Mismatched elements: 17 / 208 (8.2%)
+E       Greatest absolute difference: 3.218803102959668e-06 at index (10, 8) (up to 1e-22 allowed)
+E       Greatest relative difference: 1.0 at index (0, 10) (up to 0.0001 allowed)
+
+tests/test_head_loss_precision.py:329: AssertionError
+______________________ test_random_concentrated[True-0.0] ______________________
+
+beta = 0.0, same_token = True
+
+    @pytest.mark.parametrize("beta", [0.0, 0.5, 1.0])
+    @pytest.mark.parametrize("same_token", [False, True])
+    def test_random_concentrated(beta, same_token):
+        # Both distributions are dominated by tens of units, on different tokens or on the same one.
+        generator = torch.Generator().manual_seed(2026 + int(same_token))
+        rows, vocab = 16, 13
+        student = torch.randint(-8, 9, (rows, vocab), generator=generator).float() / 4
+        teacher = torch.randint(-8, 9, (rows, vocab), generator=generator).float() / 4
+        student_gap, teacher_gap = (25.0, 35.0) if same_token else (20.0, 20.0)
+        for row in range(rows):
+            i = int(torch.randint(0, vocab, (1,), generator=generator))
+            j = i if same_token else int(torch.randint(0, vocab, (1,), generator=generator))
+            student[row, i] += student_gap
+            teacher[row, j] += teacher_gap
+        result = _divergence_case(torch.eye(rows), student.t().contiguous(), teacher.t().contiguous(), beta, 4)
+        reference = torch.tensor(
+            [exact_divergence_grad(student[row].tolist(), teacher[row].tolist(), beta) for row in range(rows)],
+            dtype=torch.float64,
+        )
+>       torch.testing.assert_close(result.grads["student"].double().t(), reference, atol=1e-22, rtol=1e-4)
+E       AssertionError: Tensor-likes are not close!
+E       
+E       Mismatched elements: 16 / 208 (7.7%)
+E       Greatest absolute difference: 3.061222964897689e-09 at index (2, 7) (up to 1e-22 allowed)
+E       Greatest relative difference: 1.0 at index (0, 2) (up to 0.0001 allowed)
+
+tests/test_head_loss_precision.py:329: AssertionError
+______________________ test_random_concentrated[True-1.0] ______________________
+
+beta = 1.0, same_token = True
+
+    @pytest.mark.parametrize("beta", [0.0, 0.5, 1.0])
+    @pytest.mark.parametrize("same_token", [False, True])
+    def test_random_concentrated(beta, same_token):
+        # Both distributions are dominated by tens of units, on different tokens or on the same one.
+        generator = torch.Generator().manual_seed(2026 + int(same_token))
+        rows, vocab = 16, 13
+        student = torch.randint(-8, 9, (rows, vocab), generator=generator).float() / 4
+        teacher = torch.randint(-8, 9, (rows, vocab), generator=generator).float() / 4
+        student_gap, teacher_gap = (25.0, 35.0) if same_token else (20.0, 20.0)
+        for row in range(rows):
+            i = int(torch.randint(0, vocab, (1,), generator=generator))
+            j = i if same_token else int(torch.randint(0, vocab, (1,), generator=generator))
+            student[row, i] += student_gap
+            teacher[row, j] += teacher_gap
+        result = _divergence_case(torch.eye(rows), student.t().contiguous(), teacher.t().contiguous(), beta, 4)
+        reference = torch.tensor(
+            [exact_divergence_grad(student[row].tolist(), teacher[row].tolist(), beta) for row in range(rows)],
+            dtype=torch.float64,
+        )
+>       torch.testing.assert_close(result.grads["student"].double().t(), reference, atol=1e-22, rtol=1e-4)
+E       AssertionError: Tensor-likes are not close!
+E       
+E       Mismatched elements: 16 / 208 (7.7%)
+E       Greatest absolute difference: 4.76506706097435e-08 at index (2, 7) (up to 1e-22 allowed)
+E       Greatest relative difference: 1.0 at index (0, 2) (up to 0.0001 allowed)
+
+tests/test_head_loss_precision.py:329: AssertionError
+----------------- generated xml file: /logs/verifier/junit.xml -----------------
+=========================== short test summary info ============================
+FAILED tests/test_head_loss_precision.py::test_confident_target_across_blocks
+FAILED tests/test_head_loss_precision.py::test_confident_target[False-2-dtype0]
+FAILED tests/test_head_loss_precision.py::test_confident_target[False-2-dtype1]
+FAILED tests/test_head_loss_precision.py::test_confident_target[False-4-dtype0]
+FAILED tests/test_head_loss_precision.py::test_confident_target[False-4-dtype1]
+FAILED tests/test_head_loss_precision.py::test_confident_target[True-2-dtype0]
+FAILED tests/test_head_loss_precision.py::test_confident_target[True-2-dtype1]
+FAILED tests/test_head_loss_precision.py::test_confident_target[True-4-dtype0]
+FAILED tests/test_head_loss_precision.py::test_confident_target[True-4-dtype1]
+FAILED tests/test_head_loss_precision.py::test_near_teacher[1e-07-0.0-2] - As...
+FAILED tests/test_head_loss_precision.py::test_near_teacher[1e-07-0.0-4] - As...
+FAILED tests/test_head_loss_precision.py::test_near_teacher[1e-07-0.7-2] - As...
+FAILED tests/test_head_loss_precision.py::test_near_teacher[1e-07-0.7-4] - As...
+FAILED tests/test_head_loss_precision.py::test_near_teacher[1e-07-1.0-2] - As...
+FAILED tests/test_head_loss_precision.py::test_near_teacher[1e-07-1.0-4] - As...
+FAILED tests/test_head_loss_precision.py::test_concentrated_teacher[0.0-2] - ...
+FAILED tests/test_head_loss_precision.py::test_concentrated_teacher[0.0-4] - ...
+FAILED tests/test_head_loss_precision.py::test_concentrated_teacher[0.7-2] - ...
+FAILED tests/test_head_loss_precision.py::test_concentrated_teacher[0.7-4] - ...
+FAILED tests/test_head_loss_precision.py::test_concentrated_teacher[1.0-2] - ...
+FAILED tests/test_head_loss_precision.py::test_concentrated_teacher[1.0-4] - ...
+FAILED tests/test_head_loss_precision.py::test_independent_logit_shifts[0.0-2]
+FAILED tests/test_head_loss_precision.py::test_independent_logit_shifts[0.0-4]
+FAILED tests/test_head_loss_precision.py::test_independent_logit_shifts[0.7-2]
+FAILED tests/test_head_loss_precision.py::test_independent_logit_shifts[0.7-4]
+FAILED tests/test_head_loss_precision.py::test_independent_logit_shifts[1.0-2]
+FAILED tests/test_head_loss_precision.py::test_independent_logit_shifts[1.0-4]
+FAILED tests/test_head_loss_precision.py::test_random_concentrated[False-0.0]
+FAILED tests/test_head_loss_precision.py::test_random_concentrated[False-0.5]
+FAILED tests/test_head_loss_precision.py::test_random_concentrated[False-1.0]
+FAILED tests/test_head_loss_precision.py::test_random_concentrated[True-0.0]
+FAILED tests/test_head_loss_precision.py::test_random_concentrated[True-1.0]
+================== 32 failed, 21 passed in 288.87s (0:04:48) ===================
+Traceback (most recent call last):
+  File "/tests/check_junit.py", line 8, in <module>
+    assert not root.findall(".//failure")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,26 @@
+{
+    "task": {
+        "path": "/home/azureuser/ai-infra-scratch/rollout-task/486163/trl-chunked-loss-precision"
+    },
+    "trial_name": "trl-chunked-loss-precision__vQSGRJL",
+    "trials_dir": "/home/azureuser/ai-infra-scratch/harbor-jobs/rollouts/trl-chunked-loss-precision--copilot-cli-upload--claude-opus-5.5--high--x0.1--20261129-074024",
+    "agent_timeout_multiplier": 0.1,
+    "agent_setup_timeout_multiplier": 1.0,
+    "agent": {
+        "name": "tools.harbor_agents.copilot_upload:CopilotUpload",
+        "model_name": "claude-opus-5.5",
+        "extra_allowed_hosts": [
+            "api.github.com",
+            "api.enterprise.githubcopilot.com"
+        ],
+        "kwargs": {
+            "reasoning_effort": "high"
+        }
+    },
+    "environment": {
+        "type": "docker",
+        "cpu_enforcement_policy": "ignore",
+        "memory_enforcement_policy": "ignore"
+    },
+    "job_id": "fe3562da-558d-4b95-a2af-aebe07f31745"
+}

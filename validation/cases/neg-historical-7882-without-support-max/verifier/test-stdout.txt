@@ -1,0 +1,217 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.13, pytest-9.1.1, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /tests
+configfile: ../dev/null
+collecting ... collected 53 items
+
+tests/test_head_loss_precision.py::test_confident_target_across_blocks PASSED [  1%]
+tests/test_head_loss_precision.py::test_confident_target[False-2-dtype0] PASSED [  3%]
+tests/test_head_loss_precision.py::test_confident_target[False-2-dtype1] PASSED [  5%]
+tests/test_head_loss_precision.py::test_confident_target[False-4-dtype0] PASSED [  7%]
+tests/test_head_loss_precision.py::test_confident_target[False-4-dtype1] PASSED [  9%]
+tests/test_head_loss_precision.py::test_confident_target[True-2-dtype0] FAILED [ 11%]
+tests/test_head_loss_precision.py::test_confident_target[True-2-dtype1] FAILED [ 13%]
+tests/test_head_loss_precision.py::test_confident_target[True-4-dtype0] FAILED [ 15%]
+tests/test_head_loss_precision.py::test_confident_target[True-4-dtype1] FAILED [ 16%]
+tests/test_head_loss_precision.py::test_near_teacher[0.0-0.0-2] PASSED   [ 18%]
+tests/test_head_loss_precision.py::test_near_teacher[0.0-0.0-4] PASSED   [ 20%]
+tests/test_head_loss_precision.py::test_near_teacher[0.0-0.7-2] PASSED   [ 22%]
+tests/test_head_loss_precision.py::test_near_teacher[0.0-0.7-4] PASSED   [ 24%]
+tests/test_head_loss_precision.py::test_near_teacher[0.0-1.0-2] PASSED   [ 26%]
+tests/test_head_loss_precision.py::test_near_teacher[0.0-1.0-4] PASSED   [ 28%]
+tests/test_head_loss_precision.py::test_near_teacher[1e-07-0.0-2] PASSED [ 30%]
+tests/test_head_loss_precision.py::test_near_teacher[1e-07-0.0-4] PASSED [ 32%]
+tests/test_head_loss_precision.py::test_near_teacher[1e-07-0.7-2] PASSED [ 33%]
+tests/test_head_loss_precision.py::test_near_teacher[1e-07-0.7-4] PASSED [ 35%]
+tests/test_head_loss_precision.py::test_near_teacher[1e-07-1.0-2] PASSED [ 37%]
+tests/test_head_loss_precision.py::test_near_teacher[1e-07-1.0-4] PASSED [ 39%]
+tests/test_head_loss_precision.py::test_concentrated_teacher[0.0-2] PASSED [ 41%]
+tests/test_head_loss_precision.py::test_concentrated_teacher[0.0-4] PASSED [ 43%]
+tests/test_head_loss_precision.py::test_concentrated_teacher[0.7-2] PASSED [ 45%]
+tests/test_head_loss_precision.py::test_concentrated_teacher[0.7-4] PASSED [ 47%]
+tests/test_head_loss_precision.py::test_concentrated_teacher[1.0-2] PASSED [ 49%]
+tests/test_head_loss_precision.py::test_concentrated_teacher[1.0-4] PASSED [ 50%]
+tests/test_head_loss_precision.py::test_independent_logit_shifts[0.0-2] PASSED [ 52%]
+tests/test_head_loss_precision.py::test_independent_logit_shifts[0.0-4] PASSED [ 54%]
+tests/test_head_loss_precision.py::test_independent_logit_shifts[0.7-2] PASSED [ 56%]
+tests/test_head_loss_precision.py::test_independent_logit_shifts[0.7-4] PASSED [ 58%]
+tests/test_head_loss_precision.py::test_independent_logit_shifts[1.0-2] PASSED [ 60%]
+tests/test_head_loss_precision.py::test_independent_logit_shifts[1.0-4] PASSED [ 62%]
+tests/test_head_loss_precision.py::test_random_concentrated[False-0.0] PASSED [ 64%]
+tests/test_head_loss_precision.py::test_random_concentrated[False-0.5] PASSED [ 66%]
+tests/test_head_loss_precision.py::test_random_concentrated[False-1.0] PASSED [ 67%]
+tests/test_head_loss_precision.py::test_random_concentrated[True-0.0] PASSED [ 69%]
+tests/test_head_loss_precision.py::test_random_concentrated[True-0.5] PASSED [ 71%]
+tests/test_head_loss_precision.py::test_random_concentrated[True-1.0] PASSED [ 73%]
+tests/test_head_loss_precision.py::test_jsd_near_endpoint[1e-06-1] PASSED [ 75%]
+tests/test_head_loss_precision.py::test_jsd_near_endpoint[1e-06-2] PASSED [ 77%]
+tests/test_head_loss_precision.py::test_jsd_near_endpoint[0.999999-1] PASSED [ 79%]
+tests/test_head_loss_precision.py::test_jsd_near_endpoint[0.999999-2] PASSED [ 81%]
+tests/test_head_loss_precision.py::test_logprob_forward_backward[1.0] PASSED [ 83%]
+tests/test_head_loss_precision.py::test_logprob_forward_backward[0.7] PASSED [ 84%]
+tests/test_head_loss_precision.py::test_logprob_support_ids[1.0-None] PASSED [ 86%]
+tests/test_head_loss_precision.py::test_logprob_support_ids[0.5-30.0] PASSED [ 88%]
+tests/test_head_loss_precision.py::test_divergence_forward_backward[16-0.0] PASSED [ 90%]
+tests/test_head_loss_precision.py::test_divergence_forward_backward[16-0.5] PASSED [ 92%]
+tests/test_head_loss_precision.py::test_divergence_forward_backward[16-1.0] PASSED [ 94%]
+tests/test_head_loss_precision.py::test_divergence_forward_backward[128-0.0] PASSED [ 96%]
+tests/test_head_loss_precision.py::test_divergence_forward_backward[128-0.5] PASSED [ 98%]
+tests/test_head_loss_precision.py::test_divergence_forward_backward[128-1.0] PASSED [100%]
+
+=================================== FAILURES ===================================
+_____________________ test_confident_target[True-2-dtype0] _____________________
+
+chunk_size = 2, use_support = True, dtype = torch.float32
+
+    @pytest.mark.parametrize("dtype", [torch.float32, torch.bfloat16])
+    @pytest.mark.parametrize("chunk_size", [2, 4])
+    @pytest.mark.parametrize("use_support", [False, True])
+    def test_confident_target(chunk_size, use_support, dtype):
+        hidden = torch.eye(3, dtype=dtype)
+        weight = torch.tensor([[9.0, -9.0, -9.0], [-9.0, 9.0, -9.0], [-9.0, -9.0, 9.0]], dtype=dtype)
+        if use_support:
+            # A token outside every support and far above it.
+            weight = torch.cat((weight, torch.full_like(weight[:1], 200.0)))
+        targets = torch.arange(3)
+        support = torch.tensor([[0, 1, -1], [1, 2, -1], [0, 2, -1]]) if use_support else None
+        score_ids = torch.stack((targets, torch.full_like(targets, -1)), -1)
+        advantages = torch.tensor([0.5, -1.0, 2.0])
+        # loss = -((logps + score_logps[:, 0]) * advantages).sum()
+        result = run_case(
+            "logprob",
+            {"hidden": hidden, "weight": weight, "targets": targets, "support": support, "score_ids": score_ids,
+             "logp_weight": -advantages, "score_weight": torch.stack((-advantages, torch.zeros(3)), -1)},
+            ["tensor:hidden", "tensor:weight", None, "tensor:targets", 1.0, chunk_size, None, 1.0, [],
+             "tensor:support" if use_support else None, "tensor:score_ids"],
+            ["hidden", "weight"],
+            [[0, "logp_weight"], [-1, "score_weight"]],
+        )
+        logps, score_logps = result.outputs[0], result.outputs[-1]
+>       torch.testing.assert_close(score_logps[:, 0], logps, atol=0, rtol=1e-5)
+E       AssertionError: Tensor-likes are not close!
+E       
+E       Mismatched elements: 3 / 3 (100.0%)
+E       Greatest absolute difference: 1.5229979055675358e-08 at index (0,) (up to 0 allowed)
+E       Greatest relative difference: inf at index (0,) (up to 1e-05 allowed)
+
+tests/test_head_loss_precision.py:218: AssertionError
+_____________________ test_confident_target[True-2-dtype1] _____________________
+
+chunk_size = 2, use_support = True, dtype = torch.bfloat16
+
+    @pytest.mark.parametrize("dtype", [torch.float32, torch.bfloat16])
+    @pytest.mark.parametrize("chunk_size", [2, 4])
+    @pytest.mark.parametrize("use_support", [False, True])
+    def test_confident_target(chunk_size, use_support, dtype):
+        hidden = torch.eye(3, dtype=dtype)
+        weight = torch.tensor([[9.0, -9.0, -9.0], [-9.0, 9.0, -9.0], [-9.0, -9.0, 9.0]], dtype=dtype)
+        if use_support:
+            # A token outside every support and far above it.
+            weight = torch.cat((weight, torch.full_like(weight[:1], 200.0)))
+        targets = torch.arange(3)
+        support = torch.tensor([[0, 1, -1], [1, 2, -1], [0, 2, -1]]) if use_support else None
+        score_ids = torch.stack((targets, torch.full_like(targets, -1)), -1)
+        advantages = torch.tensor([0.5, -1.0, 2.0])
+        # loss = -((logps + score_logps[:, 0]) * advantages).sum()
+        result = run_case(
+            "logprob",
+            {"hidden": hidden, "weight": weight, "targets": targets, "support": support, "score_ids": score_ids,
+             "logp_weight": -advantages, "score_weight": torch.stack((-advantages, torch.zeros(3)), -1)},
+            ["tensor:hidden", "tensor:weight", None, "tensor:targets", 1.0, chunk_size, None, 1.0, [],
+             "tensor:support" if use_support else None, "tensor:score_ids"],
+            ["hidden", "weight"],
+            [[0, "logp_weight"], [-1, "score_weight"]],
+        )
+        logps, score_logps = result.outputs[0], result.outputs[-1]
+>       torch.testing.assert_close(score_logps[:, 0], logps, atol=0, rtol=1e-5)
+E       AssertionError: Tensor-likes are not close!
+E       
+E       Mismatched elements: 3 / 3 (100.0%)
+E       Greatest absolute difference: 1.5229979055675358e-08 at index (0,) (up to 0 allowed)
+E       Greatest relative difference: inf at index (0,) (up to 1e-05 allowed)
+
+tests/test_head_loss_precision.py:218: AssertionError
+_____________________ test_confident_target[True-4-dtype0] _____________________
+
+chunk_size = 4, use_support = True, dtype = torch.float32
+
+    @pytest.mark.parametrize("dtype", [torch.float32, torch.bfloat16])
+    @pytest.mark.parametrize("chunk_size", [2, 4])
+    @pytest.mark.parametrize("use_support", [False, True])
+    def test_confident_target(chunk_size, use_support, dtype):
+        hidden = torch.eye(3, dtype=dtype)
+        weight = torch.tensor([[9.0, -9.0, -9.0], [-9.0, 9.0, -9.0], [-9.0, -9.0, 9.0]], dtype=dtype)
+        if use_support:
+            # A token outside every support and far above it.
+            weight = torch.cat((weight, torch.full_like(weight[:1], 200.0)))
+        targets = torch.arange(3)
+        support = torch.tensor([[0, 1, -1], [1, 2, -1], [0, 2, -1]]) if use_support else None
+        score_ids = torch.stack((targets, torch.full_like(targets, -1)), -1)
+        advantages = torch.tensor([0.5, -1.0, 2.0])
+        # loss = -((logps + score_logps[:, 0]) * advantages).sum()
+        result = run_case(
+            "logprob",
+            {"hidden": hidden, "weight": weight, "targets": targets, "support": support, "score_ids": score_ids,
+             "logp_weight": -advantages, "score_weight": torch.stack((-advantages, torch.zeros(3)), -1)},
+            ["tensor:hidden", "tensor:weight", None, "tensor:targets", 1.0, chunk_size, None, 1.0, [],
+             "tensor:support" if use_support else None, "tensor:score_ids"],
+            ["hidden", "weight"],
+            [[0, "logp_weight"], [-1, "score_weight"]],
+        )
+        logps, score_logps = result.outputs[0], result.outputs[-1]
+>       torch.testing.assert_close(score_logps[:, 0], logps, atol=0, rtol=1e-5)
+E       AssertionError: Tensor-likes are not close!
+E       
+E       Mismatched elements: 3 / 3 (100.0%)
+E       Greatest absolute difference: 1.5229979055675358e-08 at index (0,) (up to 0 allowed)
+E       Greatest relative difference: inf at index (0,) (up to 1e-05 allowed)
+
+tests/test_head_loss_precision.py:218: AssertionError
+_____________________ test_confident_target[True-4-dtype1] _____________________
+
+chunk_size = 4, use_support = True, dtype = torch.bfloat16
+
+    @pytest.mark.parametrize("dtype", [torch.float32, torch.bfloat16])
+    @pytest.mark.parametrize("chunk_size", [2, 4])
+    @pytest.mark.parametrize("use_support", [False, True])
+    def test_confident_target(chunk_size, use_support, dtype):
+        hidden = torch.eye(3, dtype=dtype)
+        weight = torch.tensor([[9.0, -9.0, -9.0], [-9.0, 9.0, -9.0], [-9.0, -9.0, 9.0]], dtype=dtype)
+        if use_support:
+            # A token outside every support and far above it.
+            weight = torch.cat((weight, torch.full_like(weight[:1], 200.0)))
+        targets = torch.arange(3)
+        support = torch.tensor([[0, 1, -1], [1, 2, -1], [0, 2, -1]]) if use_support else None
+        score_ids = torch.stack((targets, torch.full_like(targets, -1)), -1)
+        advantages = torch.tensor([0.5, -1.0, 2.0])
+        # loss = -((logps + score_logps[:, 0]) * advantages).sum()
+        result = run_case(
+            "logprob",
+            {"hidden": hidden, "weight": weight, "targets": targets, "support": support, "score_ids": score_ids,
+             "logp_weight": -advantages, "score_weight": torch.stack((-advantages, torch.zeros(3)), -1)},
+            ["tensor:hidden", "tensor:weight", None, "tensor:targets", 1.0, chunk_size, None, 1.0, [],
+             "tensor:support" if use_support else None, "tensor:score_ids"],
+            ["hidden", "weight"],
+            [[0, "logp_weight"], [-1, "score_weight"]],
+        )
+        logps, score_logps = result.outputs[0], result.outputs[-1]
+>       torch.testing.assert_close(score_logps[:, 0], logps, atol=0, rtol=1e-5)
+E       AssertionError: Tensor-likes are not close!
+E       
+E       Mismatched elements: 3 / 3 (100.0%)
+E       Greatest absolute difference: 1.5229979055675358e-08 at index (0,) (up to 0 allowed)
+E       Greatest relative difference: inf at index (0,) (up to 1e-05 allowed)
+
+tests/test_head_loss_precision.py:218: AssertionError
+----------------- generated xml file: /logs/verifier/junit.xml -----------------
+=========================== short test summary info ============================
+FAILED tests/test_head_loss_precision.py::test_confident_target[True-2-dtype0]
+FAILED tests/test_head_loss_precision.py::test_confident_target[True-2-dtype1]
+FAILED tests/test_head_loss_precision.py::test_confident_target[True-4-dtype0]
+FAILED tests/test_head_loss_precision.py::test_confident_target[True-4-dtype1]
+=================== 4 failed, 49 passed in 293.80s (0:04:53) ===================
+Traceback (most recent call last):
+  File "/tests/check_junit.py", line 8, in <module>
+    assert not root.findall(".//failure")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

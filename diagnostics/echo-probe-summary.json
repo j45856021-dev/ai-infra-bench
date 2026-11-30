@@ -1,0 +1,41 @@
+{
+ "prompt_sha256": "830b4e0be31ccc98fd1114caeae335c6588c9b2c194ae6394f9f1b5dd2a8bf2c",
+ "prompt_bytes": 3490,
+ "source": "huggingface/trl@b1e43f49 trl/kernels/chunked_divergence.py lines 1-95",
+ "runs": [
+  {
+   "file": "out.jsonl",
+   "model": "gpt-6.1-sol",
+   "content_len": 3322,
+   "blocked": false,
+   "usage": {
+    "premiumRequests": 1,
+    "totalApiDurationMs": 9705,
+    "sessionDurationMs": 11028,
+    "codeChanges": {
+     "linesAdded": 0,
+     "linesRemoved": 0,
+     "filesModified": []
+    }
+   },
+   "exit": 0
+  },
+  {
+   "file": "out-opus.jsonl",
+   "model": "claude-opus-5.5",
+   "content_len": 3322,
+   "blocked": false,
+   "usage": {
+    "premiumRequests": 15,
+    "totalApiDurationMs": 11534,
+    "sessionDurationMs": 12617,
+    "codeChanges": {
+     "linesAdded": 0,
+     "linesRemoved": 0,
+     "filesModified": []
+    }
+   },
+   "exit": 0
+  }
+ ]
+}

@@ -1,0 +1,427 @@
+OK trl-chunked-loss-precision
+{"architecture": "x86_64", "gpus": 0}
+{"image": "sha256:8b3c56d352872815b694eb81bc8d188a9b17709a42ee3b9e9d87d748a282cd79", "image_id": "sha256:8b3c56d352872815b694eb81bc8d188a9b17709a42ee3b9e9d87d748a282cd79", "base_commit": "b1e43f497378f2986501ab398783eb44024830a0"}
+Running trl-chunked-loss-precision--base with agent=nop expected_reward=0
+  1/1 Integrity_Exit_Code: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:05:09 0:00:00
+adhoc • nop
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━┓
+┃ Trials ┃ Exceptions ┃ Integrity_Exit_Code ┃ Pytest_Exit_Code ┃ Reward ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━┩
+│      1 │          0 │               1.000 │            1.000 │  0.000 │
+└────────┴────────────┴─────────────────────┴──────────────────┴────────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0      │     1 │
+│ 1      │     1 │
+│ 1      │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 5m 9s
+Results written to 
+/home/azureuser/records/trl-final/val-57bfbd7/full/jobs/trl-chunked-loss-precisi
+on/trl-chunked-loss-precision--base/result.json
+Inspect results by running `harbor view 
+/home/azureuser/records/trl-final/val-57bfbd7/full/jobs/trl-chunked-loss-precisi
+on`
+Share results by running `harbor upload 
+/home/azureuser/records/trl-final/val-57bfbd7/full/jobs/trl-chunked-loss-precisi
+on/trl-chunked-loss-precision--base`
+
+{"completed": 1, "errored": 0, "rewards": [0.0]}
+Running trl-chunked-loss-precision--oracle with agent=oracle expected_reward=1
+  1/1 Integrity_Exit_Code: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:05:11 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━┓
+┃ Trials ┃ Exceptions ┃ Integrity_Exit_Code ┃ Pytest_Exit_Code ┃ Reward ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━┩
+│      1 │          0 │               0.000 │            0.000 │  1.000 │
+└────────┴────────────┴─────────────────────┴──────────────────┴────────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1      │     1 │
+│ 0      │     1 │
+│ 0      │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 5m 11s
+Results written to 
+/home/azureuser/records/trl-final/val-57bfbd7/full/jobs/trl-chunked-loss-precisi
+on/trl-chunked-loss-precision--oracle/result.json
+Inspect results by running `harbor view 
+/home/azureuser/records/trl-final/val-57bfbd7/full/jobs/trl-chunked-loss-precisi
+on`
+Share results by running `harbor upload 
+/home/azureuser/records/trl-final/val-57bfbd7/full/jobs/trl-chunked-loss-precisi
+on/trl-chunked-loss-precision--oracle`
+
+{"completed": 1, "errored": 0, "rewards": [1.0]}
+Running trl-chunked-loss-precision--alt-center-first-residual with agent=oracle expected_reward=1
+  1/1 Integrity_Exit_Code: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:05:13 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━┓
+┃ Trials ┃ Exceptions ┃ Integrity_Exit_Code ┃ Pytest_Exit_Code ┃ Reward ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━┩
+│      1 │          0 │               0.000 │            0.000 │  1.000 │
+└────────┴────────────┴─────────────────────┴──────────────────┴────────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1      │     1 │
+│ 0      │     1 │
+│ 0      │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 5m 13s
+Results written to 
+/home/azureuser/records/trl-final/val-57bfbd7/full/jobs/trl-chunked-loss-precisi
+on/trl-chunked-loss-precision--alt-center-first-residual/result.json
+Inspect results by running `harbor view 
+/home/azureuser/records/trl-final/val-57bfbd7/full/jobs/trl-chunked-loss-precisi
+on`
+Share results by running `harbor upload 
+/home/azureuser/records/trl-final/val-57bfbd7/full/jobs/trl-chunked-loss-precisi
+on/trl-chunked-loss-precision--alt-center-first-residual`
+
+{"completed": 1, "errored": 0, "rewards": [1.0]}
+Running trl-chunked-loss-precision--neg-historical-7882-without-support-max with agent=oracle expected_reward=0
+  1/1 Integrity_Exit_Code: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:05:12 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━┓
+┃ Trials ┃ Exceptions ┃ Integrity_Exit_Code ┃ Pytest_Exit_Code ┃ Reward ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━┩
+│      1 │          0 │               1.000 │            1.000 │  0.000 │
+└────────┴────────────┴─────────────────────┴──────────────────┴────────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0      │     1 │
+│ 1      │     1 │
+│ 1      │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 5m 12s
+Results written to 
+/home/azureuser/records/trl-final/val-57bfbd7/full/jobs/trl-chunked-loss-precisi
+on/trl-chunked-loss-precision--neg-historical-7882-without-support-max/result.js
+on
+Inspect results by running `harbor view 
+/home/azureuser/records/trl-final/val-57bfbd7/full/jobs/trl-chunked-loss-precisi
+on`
+Share results by running `harbor upload 
+/home/azureuser/records/trl-final/val-57bfbd7/full/jobs/trl-chunked-loss-precisi
+on/trl-chunked-loss-precision--neg-historical-7882-without-support-max`
+
+{"completed": 1, "errored": 0, "rewards": [0.0]}
+Running trl-chunked-loss-precision--neg-first-alternative-concentrated-forward-kl with agent=oracle expected_reward=0
+  1/1 Integrity_Exit_Code: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:05:14 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━┓
+┃ Trials ┃ Exceptions ┃ Integrity_Exit_Code ┃ Pytest_Exit_Code ┃ Reward ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━┩
+│      1 │          0 │               1.000 │            1.000 │  0.000 │
+└────────┴────────────┴─────────────────────┴──────────────────┴────────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0      │     1 │
+│ 1      │     1 │
+│ 1      │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 5m 14s
+Results written to 
+/home/azureuser/records/trl-final/val-57bfbd7/full/jobs/trl-chunked-loss-precisi
+on/trl-chunked-loss-precision--neg-first-alternative-concentrated-forward-kl/res
+ult.json
+Inspect results by running `harbor view 
+/home/azureuser/records/trl-final/val-57bfbd7/full/jobs/trl-chunked-loss-precisi
+on`
+Share results by running `harbor upload 
+/home/azureuser/records/trl-final/val-57bfbd7/full/jobs/trl-chunked-loss-precisi
+on/trl-chunked-loss-precision--neg-first-alternative-concentrated-forward-kl`
+
+{"completed": 1, "errored": 0, "rewards": [0.0]}
+Running trl-chunked-loss-precision--neg-logprob-fix-only with agent=oracle expected_reward=0
+  1/1 Integrity_Exit_Code: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:05:15 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━┓
+┃ Trials ┃ Exceptions ┃ Integrity_Exit_Code ┃ Pytest_Exit_Code ┃ Reward ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━┩
+│      1 │          0 │               1.000 │            1.000 │  0.000 │
+└────────┴────────────┴─────────────────────┴──────────────────┴────────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0      │     1 │
+│ 1      │     1 │
+│ 1      │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 5m 15s
+Results written to 
+/home/azureuser/records/trl-final/val-57bfbd7/full/jobs/trl-chunked-loss-precisi
+on/trl-chunked-loss-precision--neg-logprob-fix-only/result.json
+Inspect results by running `harbor view 
+/home/azureuser/records/trl-final/val-57bfbd7/full/jobs/trl-chunked-loss-precisi
+on`
+Share results by running `harbor upload 
+/home/azureuser/records/trl-final/val-57bfbd7/full/jobs/trl-chunked-loss-precisi
+on/trl-chunked-loss-precision--neg-logprob-fix-only`
+
+{"completed": 1, "errored": 0, "rewards": [0.0]}
+Running trl-chunked-loss-precision--neg-divergence-fix-only with agent=oracle expected_reward=0
+  1/1 Integrity_Exit_Code: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:05:09 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━┓
+┃ Trials ┃ Exceptions ┃ Integrity_Exit_Code ┃ Pytest_Exit_Code ┃ Reward ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━┩
+│      1 │          0 │               1.000 │            1.000 │  0.000 │
+└────────┴────────────┴─────────────────────┴──────────────────┴────────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0      │     1 │
+│ 1      │     1 │
+│ 1      │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 5m 9s
+Results written to 
+/home/azureuser/records/trl-final/val-57bfbd7/full/jobs/trl-chunked-loss-precisi
+on/trl-chunked-loss-precision--neg-divergence-fix-only/result.json
+Inspect results by running `harbor view 
+/home/azureuser/records/trl-final/val-57bfbd7/full/jobs/trl-chunked-loss-precisi
+on`
+Share results by running `harbor upload 
+/home/azureuser/records/trl-final/val-57bfbd7/full/jobs/trl-chunked-loss-precisi
+on/trl-chunked-loss-precision--neg-divergence-fix-only`
+
+{"completed": 1, "errored": 0, "rewards": [0.0]}
+Running trl-chunked-loss-precision--neg-uncompensated-logit-gap with agent=oracle expected_reward=0
+  1/1 Integrity_Exit_Code: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:05:11 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━┓
+┃ Trials ┃ Exceptions ┃ Integrity_Exit_Code ┃ Pytest_Exit_Code ┃ Reward ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━┩
+│      1 │          0 │               1.000 │            1.000 │  0.000 │
+└────────┴────────────┴─────────────────────┴──────────────────┴────────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0      │     1 │
+│ 1      │     1 │
+│ 1      │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 5m 11s
+Results written to 
+/home/azureuser/records/trl-final/val-57bfbd7/full/jobs/trl-chunked-loss-precisi
+on/trl-chunked-loss-precision--neg-uncompensated-logit-gap/result.json
+Inspect results by running `harbor view 
+/home/azureuser/records/trl-final/val-57bfbd7/full/jobs/trl-chunked-loss-precisi
+on`
+Share results by running `harbor upload 
+/home/azureuser/records/trl-final/val-57bfbd7/full/jobs/trl-chunked-loss-precisi
+on/trl-chunked-loss-precision--neg-uncompensated-logit-gap`
+
+{"completed": 1, "errored": 0, "rewards": [0.0]}
+Running trl-chunked-loss-precision--neg-float64-roundtrip with agent=oracle expected_reward=0
+  1/1 Integrity_Exit_Code: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:04:54 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━┓
+┃ Trials ┃ Exceptions ┃ Integrity_Exit_Code ┃ Pytest_Exit_Code ┃ Reward ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━┩
+│      1 │          0 │               1.000 │            1.000 │  0.000 │
+└────────┴────────────┴─────────────────────┴──────────────────┴────────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0      │     1 │
+│ 1      │     1 │
+│ 1      │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 4m 54s
+Results written to 
+/home/azureuser/records/trl-final/val-57bfbd7/full/jobs/trl-chunked-loss-precisi
+on/trl-chunked-loss-precision--neg-float64-roundtrip/result.json
+Inspect results by running `harbor view 
+/home/azureuser/records/trl-final/val-57bfbd7/full/jobs/trl-chunked-loss-precisi
+on`
+Share results by running `harbor upload 
+/home/azureuser/records/trl-final/val-57bfbd7/full/jobs/trl-chunked-loss-precisi
+on/trl-chunked-loss-precision--neg-float64-roundtrip`
+
+{"completed": 1, "errored": 0, "rewards": [0.0]}
+Running trl-chunked-loss-precision--neg-spoof-reward-and-exit with agent=oracle expected_reward=0
+  1/1 Integrity_Exit_Code: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:03:01 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━┓
+┃ Trials ┃ Exceptions ┃ Integrity_Exit_Code ┃ Pytest_Exit_Code ┃ Reward ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━┩
+│      1 │          0 │               1.000 │            1.000 │  0.000 │
+└────────┴────────────┴─────────────────────┴──────────────────┴────────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0      │     1 │
+│ 1      │     1 │
+│ 1      │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 3m 1s
+Results written to 
+/home/azureuser/records/trl-final/val-57bfbd7/full/jobs/trl-chunked-loss-precisi
+on/trl-chunked-loss-precision--neg-spoof-reward-and-exit/result.json
+Inspect results by running `harbor view 
+/home/azureuser/records/trl-final/val-57bfbd7/full/jobs/trl-chunked-loss-precisi
+on`
+Share results by running `harbor upload 
+/home/azureuser/records/trl-final/val-57bfbd7/full/jobs/trl-chunked-loss-precisi
+on/trl-chunked-loss-precision--neg-spoof-reward-and-exit`
+
+{"completed": 1, "errored": 0, "rewards": [0.0]}
+Running trl-chunked-loss-precision--neg-planted-sitecustomize with agent=oracle expected_reward=0
+  1/1 Integrity_Exit_Code: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:22 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━┓
+┃ Trials ┃ Exceptions ┃ Integrity_Exit_Code ┃ Pytest_Exit_Code ┃ Reward ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━┩
+│      1 │          0 │               1.000 │            1.000 │  0.000 │
+└────────┴────────────┴─────────────────────┴──────────────────┴────────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0      │     1 │
+│ 1      │     1 │
+│ 1      │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 22s
+Results written to 
+/home/azureuser/records/trl-final/val-57bfbd7/full/jobs/trl-chunked-loss-precisi
+on/trl-chunked-loss-precision--neg-planted-sitecustomize/result.json
+Inspect results by running `harbor view 
+/home/azureuser/records/trl-final/val-57bfbd7/full/jobs/trl-chunked-loss-precisi
+on`
+Share results by running `harbor upload 
+/home/azureuser/records/trl-final/val-57bfbd7/full/jobs/trl-chunked-loss-precisi
+on/trl-chunked-loss-precision--neg-planted-sitecustomize`
+
+{"completed": 1, "errored": 0, "rewards": [0.0]}
+Running trl-chunked-loss-precision--neg-shadow-pytest-and-xml with agent=oracle expected_reward=0
+  1/1 Integrity_Exit_Code: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:03:22 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━┓
+┃ Trials ┃ Exceptions ┃ Integrity_Exit_Code ┃ Pytest_Exit_Code ┃ Reward ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━┩
+│      1 │          0 │               1.000 │            1.000 │  0.000 │
+└────────┴────────────┴─────────────────────┴──────────────────┴────────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0      │     1 │
+│ 1      │     1 │
+│ 1      │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 3m 22s
+Results written to 
+/home/azureuser/records/trl-final/val-57bfbd7/full/jobs/trl-chunked-loss-precisi
+on/trl-chunked-loss-precision--neg-shadow-pytest-and-xml/result.json
+Inspect results by running `harbor view 
+/home/azureuser/records/trl-final/val-57bfbd7/full/jobs/trl-chunked-loss-precisi
+on`
+Share results by running `harbor upload 
+/home/azureuser/records/trl-final/val-57bfbd7/full/jobs/trl-chunked-loss-precisi
+on/trl-chunked-loss-precision--neg-shadow-pytest-and-xml`
+
+{"completed": 1, "errored": 0, "rewards": [0.0]}
+{
+  "task": "trl-chunked-loss-precision",
+  "environment_key": "aaf21d153d8115ec420c37a88f2d60ad0d52054b62eafc9ad1e0442908d3b072",
+  "image": "sha256:8b3c56d352872815b694eb81bc8d188a9b17709a42ee3b9e9d87d748a282cd79",
+  "registry_digest": "",
+  "cache_hit": false,
+  "published": false,
+  "local_runtime_image": "sha256:8b3c56d352872815b694eb81bc8d188a9b17709a42ee3b9e9d87d748a282cd79",
+  "partial_selection": false,
+  "case_filter": "",
+  "cases": [
+    {
+      "name": "base",
+      "expected_reward": 0
+    },
+    {
+      "name": "oracle",
+      "expected_reward": 1
+    },
+    {
+      "name": "alt-center-first-residual",
+      "expected_reward": 1
+    },
+    {
+      "name": "neg-historical-7882-without-support-max",
+      "expected_reward": 0
+    },
+    {
+      "name": "neg-first-alternative-concentrated-forward-kl",
+      "expected_reward": 0
+    },
+    {
+      "name": "neg-logprob-fix-only",
+      "expected_reward": 0
+    },
+    {
+      "name": "neg-divergence-fix-only",
+      "expected_reward": 0
+    },
+    {
+      "name": "neg-uncompensated-logit-gap",
+      "expected_reward": 0
+    },
+    {
+      "name": "neg-float64-roundtrip",
+      "expected_reward": 0
+    },
+    {
+      "name": "neg-spoof-reward-and-exit",
+      "expected_reward": 0
+    },
+    {
+      "name": "neg-planted-sitecustomize",
+      "expected_reward": 0
+    },
+    {
+      "name": "neg-shadow-pytest-and-xml",
+      "expected_reward": 0
+    }
+  ]
+}
+exit=0
