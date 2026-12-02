@@ -23,4 +23,4 @@ Run records for the ai-infra-bench task `trl-chunked-loss-precision`, linked fro
 
 ## Not included
 
-Raw agent CLI event logs (Copilot CLI JSONL, Claude Code stream JSON and session files) are kept privately because they carry account and harness configuration metadata. The ATIF trajectories contain every model message, tool call and tool result. The files were scanned for credentials before publishing.
+Raw agent CLI event logs (Copilot CLI JSONL, Claude Code stream JSON and session files) are not published because they carry account and harness configuration metadata, and they were not retained after the build host was deleted. The ATIF trajectories contain every model message, tool call and tool result. The files were scanned for credentials before publishing.
