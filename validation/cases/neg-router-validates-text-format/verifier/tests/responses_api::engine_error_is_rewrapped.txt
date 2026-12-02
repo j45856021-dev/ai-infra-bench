@@ -1,0 +1,20 @@
+
+running 1 test
+test responses_api::engine_error_is_rewrapped ... FAILED
+
+failures:
+
+---- responses_api::engine_error_is_rewrapped stdout ----
+
+thread 'responses_api::engine_error_is_rewrapped' (8980) panicked at tests/proxy/responses_api.rs:190:5:
+assertion `left == right` failed
+  left: String("bad request: `text.format.schema` must be a JSON object")
+ right: "invalid json_schema"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    responses_api::engine_error_is_rewrapped
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 266 filtered out; finished in 0.01s
+

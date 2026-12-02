@@ -1,0 +1,18 @@
+
+running 1 test
+test responses_parity::buffered_reasoning_without_summary ... FAILED
+
+failures:
+
+---- responses_parity::buffered_reasoning_without_summary stdout ----
+
+thread 'responses_parity::buffered_reasoning_without_summary' (9167) panicked at tests/proxy/responses_parity.rs:528:38:
+called `Option::unwrap()` on a `None` value
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    responses_parity::buffered_reasoning_without_summary
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 266 filtered out; finished in 0.01s
+

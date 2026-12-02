@@ -1,0 +1,18 @@
+
+running 1 test
+test responses_routing::responses_in_pd_mode_reach_both_sides_with_one_bootstrap_room ... FAILED
+
+failures:
+
+---- responses_routing::responses_in_pd_mode_reach_both_sides_with_one_bootstrap_room stdout ----
+
+thread 'responses_routing::responses_in_pd_mode_reach_both_sides_with_one_bootstrap_room' (9308) panicked at tests/proxy/responses_routing.rs:212:13:
+decode: no request body captured within 2s
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    responses_routing::responses_in_pd_mode_reach_both_sides_with_one_bootstrap_room
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 266 filtered out; finished in 2.01s
+

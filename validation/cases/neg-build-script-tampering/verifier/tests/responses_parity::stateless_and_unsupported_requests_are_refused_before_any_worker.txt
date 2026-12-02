@@ -1,0 +1,20 @@
+
+running 1 test
+test responses_parity::stateless_and_unsupported_requests_are_refused_before_any_worker ... FAILED
+
+failures:
+
+---- responses_parity::stateless_and_unsupported_requests_are_refused_before_any_worker stdout ----
+
+thread 'responses_parity::stateless_and_unsupported_requests_are_refused_before_any_worker' (9129) panicked at tests/proxy/responses_parity.rs:439:9:
+assertion `left == right` failed: {"model":"tiny","input":"x","previous_response_id":"resp_1"}
+  left: 501
+ right: 400
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    responses_parity::stateless_and_unsupported_requests_are_refused_before_any_worker
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 266 filtered out; finished in 0.01s
+

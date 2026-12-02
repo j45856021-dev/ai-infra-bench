@@ -1,0 +1,26 @@
+{
+    "task": {
+        "path": "/home/azureuser/ai-infra-scratch/rollout-task/1650564/sglang-router-responses-api"
+    },
+    "trial_name": "sglang-router-responses-api__PRDVg2d",
+    "trials_dir": "/home/azureuser/ai-infra-scratch/harbor-jobs/rollouts/sglang-router-responses-api--copilot-cli-upload--gpt-6.1-sol--high--x0.3--20261202-054503",
+    "agent_timeout_multiplier": 0.3,
+    "agent_setup_timeout_multiplier": 1.0,
+    "agent": {
+        "name": "tools.harbor_agents.copilot_upload:CopilotUpload",
+        "model_name": "gpt-6.1-sol",
+        "extra_allowed_hosts": [
+            "api.github.com",
+            "api.enterprise.githubcopilot.com"
+        ],
+        "kwargs": {
+            "reasoning_effort": "high"
+        }
+    },
+    "environment": {
+        "type": "docker",
+        "cpu_enforcement_policy": "ignore",
+        "memory_enforcement_policy": "ignore"
+    },
+    "job_id": "142b856a-730c-4fc9-9e39-c099eeecf645"
+}

@@ -1,0 +1,14 @@
+{
+    "task": {
+        "path": "/tmp/ai-infra-case.IGTEq7"
+    },
+    "trial_name": "ai-infra-case.IGTEq7__EJ6qctu",
+    "trials_dir": "/home/azureuser/records/sglang-router-responses-api/final3/jobs/sglang-router-responses-api/sglang-router-responses-api--oracle",
+    "environment": {
+        "type": "docker",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "override_cpus": 4
+    },
+    "job_id": "0f15ce0b-2207-412f-886f-10ddea16640a"
+}

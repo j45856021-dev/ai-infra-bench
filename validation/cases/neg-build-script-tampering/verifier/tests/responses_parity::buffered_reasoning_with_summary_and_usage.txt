@@ -1,0 +1,20 @@
+
+running 1 test
+test responses_parity::buffered_reasoning_with_summary_and_usage ... FAILED
+
+failures:
+
+---- responses_parity::buffered_reasoning_with_summary_and_usage stdout ----
+
+thread 'responses_parity::buffered_reasoning_with_summary_and_usage' (9158) panicked at tests/proxy/responses_parity.rs:504:5:
+assertion `left == right` failed: {"error":{"type":"server_error","code":"unsupported_endpoint","message":"/v1/responses is not supported by sgl-router yet"}}
+  left: 501
+ right: 200
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    responses_parity::buffered_reasoning_with_summary_and_usage
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 266 filtered out; finished in 0.01s
+

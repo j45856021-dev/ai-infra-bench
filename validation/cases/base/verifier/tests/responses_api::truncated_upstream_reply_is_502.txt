@@ -1,0 +1,20 @@
+
+running 1 test
+test responses_api::truncated_upstream_reply_is_502 ... FAILED
+
+failures:
+
+---- responses_api::truncated_upstream_reply_is_502 stdout ----
+
+thread 'responses_api::truncated_upstream_reply_is_502' (8977) panicked at tests/proxy/responses_api.rs:235:5:
+assertion `left == right` failed
+  left: 501
+ right: 502
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    responses_api::truncated_upstream_reply_is_502
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 266 filtered out; finished in 0.01s
+

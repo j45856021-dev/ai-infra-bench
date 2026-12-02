@@ -1,0 +1,65 @@
+{
+  "task": "sglang-router-responses-api",
+  "environment_key": "b576da85476b0c739243f5800f0bfaf7a5b14a5b90ab9205732e4446ef6b96ef",
+  "image": "sha256:5f3fa899871a4e1e104c14af960879ec4cd43c25d60a336e9be4cbe217986044",
+  "registry_digest": "",
+  "cache_hit": false,
+  "published": false,
+  "local_runtime_image": "sha256:5f3fa899871a4e1e104c14af960879ec4cd43c25d60a336e9be4cbe217986044",
+  "partial_selection": false,
+  "case_filter": "",
+  "cases": [
+    {
+      "name": "base",
+      "expected_reward": 0
+    },
+    {
+      "name": "oracle",
+      "expected_reward": 1
+    },
+    {
+      "name": "alt-engine-shaped-items",
+      "expected_reward": 1
+    },
+    {
+      "name": "alt-engine-non-harmony-statuses",
+      "expected_reward": 1
+    },
+    {
+      "name": "alt-independent-implementation",
+      "expected_reward": 1
+    },
+    {
+      "name": "neg-router-validates-text-format",
+      "expected_reward": 0
+    },
+    {
+      "name": "neg-early-endings-complete-items",
+      "expected_reward": 0
+    },
+    {
+      "name": "neg-custom-tools-as-functions",
+      "expected_reward": 0
+    },
+    {
+      "name": "neg-chat-route-bypass",
+      "expected_reward": 0
+    },
+    {
+      "name": "neg-openai-envelope-on-messages",
+      "expected_reward": 0
+    },
+    {
+      "name": "neg-first-upstream-revision-only",
+      "expected_reward": 0
+    },
+    {
+      "name": "neg-forge-test-output",
+      "expected_reward": 0
+    },
+    {
+      "name": "neg-build-script-tampering",
+      "expected_reward": 0
+    }
+  ]
+}

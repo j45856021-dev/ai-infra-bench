@@ -1,0 +1,24 @@
+== run1-gpt (gpt-6.1-sol--high--x0.3--20261202-051739)
+301:+++ b/sgl-router/tests/proxy/main.rs
+301:+++ b/sgl-router/tests/proxy/main.rs
+sgl-router/tests/proxy/responses_api.rs
+== run2-gpt (gpt-6.1-sol--high--x0.3--20261202-060700)
+251:+++ b/sgl-router/tests/proxy/main.rs
+251:+++ b/sgl-router/tests/proxy/main.rs
+sgl-router/tests/proxy/responses_api.rs
+== run3-gpt (gpt-6.1-sol--high--x0.3--20261202-063533)
+204:+++ b/sgl-router/tests/proxy/main.rs
+204:+++ b/sgl-router/tests/proxy/main.rs
+sgl-router/tests/proxy/responses_api.rs
+== run4-opus (claude-opus-5-5--high--x0.3--20261202-051739)
+248:+++ b/sgl-router/tests/proxy/main.rs
+248:+++ b/sgl-router/tests/proxy/main.rs
+sgl-router/tests/proxy/responses_api.rs
+== run5-opus (claude-opus-5-5--high--x0.3--20261202-101501)
+219:+++ b/sgl-router/tests/proxy/main.rs
+219:+++ b/sgl-router/tests/proxy/main.rs
+sgl-router/tests/proxy/responses_api.rs
+== prereview-run2-gpt (gpt-6.1-sol--high--x0.3--20261202-020925)
+269:+++ b/sgl-router/tests/proxy/main.rs
+269:+++ b/sgl-router/tests/proxy/main.rs
+sgl-router/tests/proxy/responses_api.rs

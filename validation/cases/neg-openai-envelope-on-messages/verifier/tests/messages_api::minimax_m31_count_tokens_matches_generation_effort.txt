@@ -1,0 +1,20 @@
+
+running 1 test
+test messages_api::minimax_m31_count_tokens_matches_generation_effort ... FAILED
+
+failures:
+
+---- messages_api::minimax_m31_count_tokens_matches_generation_effort stdout ----
+
+thread 'messages_api::minimax_m31_count_tokens_matches_generation_effort' (10932) panicked at tests/proxy/messages_api.rs:94:5:
+assertion `left == right` failed: {"error":{"type":"invalid_request_error","code":"bad_request","message":"bad request: reasoning_effort \"none\" is not supported for MiniMax-M3.1: thinking is always adaptive; use one of low, medium, high, xhigh, max"}}
+  left: Null
+ right: "error"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    messages_api::minimax_m31_count_tokens_matches_generation_effort
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 266 filtered out; finished in 0.07s
+

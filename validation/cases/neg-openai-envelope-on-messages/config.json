@@ -1,0 +1,14 @@
+{
+    "task": {
+        "path": "/tmp/ai-infra-case.ZM9uLT"
+    },
+    "trial_name": "ai-infra-case.ZM9uLT__9jVmK9V",
+    "trials_dir": "/home/azureuser/records/sglang-router-responses-api/final3/jobs/sglang-router-responses-api/sglang-router-responses-api--neg-openai-envelope-on-messages",
+    "environment": {
+        "type": "docker",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "override_cpus": 4
+    },
+    "job_id": "467824f8-0105-415f-8913-9435fcb9db3a"
+}

@@ -1,0 +1,18 @@
+
+running 1 test
+test responses_parity::reasoning_round_trips_through_encrypted_content ... FAILED
+
+failures:
+
+---- responses_parity::reasoning_round_trips_through_encrypted_content stdout ----
+
+thread 'responses_parity::reasoning_round_trips_through_encrypted_content' (9177) panicked at tests/proxy/responses_parity.rs:230:23:
+called `Option::unwrap()` on a `None` value
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    responses_parity::reasoning_round_trips_through_encrypted_content
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 266 filtered out; finished in 0.01s
+

@@ -1,0 +1,6 @@
+
+running 1 test
+test chat_routing::reorg::cache_aware_routes_tokenized_prompt_and_rechecks_the_next_bucket ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 266 filtered out; finished in 0.02s
+

@@ -1,0 +1,117 @@
+{
+    "id": "8720c2a7-f6ab-42ef-99dd-ac9c60efdadd",
+    "task_name": "ai-infra-bench/sglang-router-responses-api",
+    "trial_name": "ai-infra-case.mQDvCF__sYDHHsm",
+    "trial_uri": "file:///home/azureuser/records/sglang-router-responses-api/final3/jobs/sglang-router-responses-api/sglang-router-responses-api--neg-build-script-tampering/ai-infra-case.mQDvCF__sYDHHsm",
+    "task_id": {
+        "path": "/tmp/ai-infra-case.mQDvCF"
+    },
+    "source": null,
+    "task_checksum": "d263b1a4d82b1fca763f4dcdccf9b01dba8824feccfae7f29bb565152c86a4ee",
+    "config": {
+        "task": {
+            "path": "/tmp/ai-infra-case.mQDvCF",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "ai-infra-case.mQDvCF__sYDHHsm",
+        "trials_dir": "/home/azureuser/records/sglang-router-responses-api/final3/jobs/sglang-router-responses-api/sglang-router-responses-api--neg-build-script-tampering",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "oracle",
+            "import_path": null,
+            "model_name": null,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {},
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "cpu_enforcement_policy": "limit",
+            "memory_enforcement_policy": "limit",
+            "override_cpus": 4,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "87fe0156-2c37-4557-99e6-163fc521d79a",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "oracle",
+        "version": "1.0.0",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0,
+            "build_exit_code": 0,
+            "tests_exit_code": 1,
+            "canary_exit_code": 0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-02T07:37:09.843734Z",
+    "finished_at": "2026-12-02T07:44:06.124542Z",
+    "environment_setup": {
+        "started_at": "2026-12-02T07:37:09.865970Z",
+        "finished_at": "2026-12-02T07:37:13.879945Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-02T07:37:13.879998Z",
+        "finished_at": "2026-12-02T07:37:13.880062Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-02T07:37:13.880142Z",
+        "finished_at": "2026-12-02T07:37:14.144988Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-02T07:37:16.345673Z",
+        "finished_at": "2026-12-02T07:43:54.474926Z"
+    },
+    "step_results": null
+}

@@ -1,0 +1,6 @@
+
+running 1 test
+test bucket_routing::prefill_slo_first_uses_eligible_ttft_bucket_before_lower_rank_bucket ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 266 filtered out; finished in 0.01s
+

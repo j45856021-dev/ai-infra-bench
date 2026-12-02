@@ -1,0 +1,6 @@
+
+running 1 test
+test chat_routing::streaming_mid_body_drop_stays_200_with_no_router_headers ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 266 filtered out; finished in 0.01s
+

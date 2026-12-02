@@ -1,0 +1,18 @@
+
+running 1 test
+test reorg_launch::existing_policy_flags_launch_reorg_routing ... FAILED
+
+failures:
+
+---- reorg_launch::existing_policy_flags_launch_reorg_routing stdout ----
+
+thread 'reorg_launch::existing_policy_flags_launch_reorg_routing' (11350) panicked at tests/proxy/reorg_launch.rs:50:17:
+power_of_two exited
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    reorg_launch::existing_policy_flags_launch_reorg_routing
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 266 filtered out; finished in 0.03s
+

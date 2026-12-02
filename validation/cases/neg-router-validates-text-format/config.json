@@ -1,0 +1,14 @@
+{
+    "task": {
+        "path": "/tmp/ai-infra-case.yNU4s6"
+    },
+    "trial_name": "ai-infra-case.yNU4s6__axor3qD",
+    "trials_dir": "/home/azureuser/records/sglang-router-responses-api/final3/jobs/sglang-router-responses-api/sglang-router-responses-api--neg-router-validates-text-format",
+    "environment": {
+        "type": "docker",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "override_cpus": 4
+    },
+    "job_id": "703c8186-92da-4051-97a9-9e22f9bb0271"
+}

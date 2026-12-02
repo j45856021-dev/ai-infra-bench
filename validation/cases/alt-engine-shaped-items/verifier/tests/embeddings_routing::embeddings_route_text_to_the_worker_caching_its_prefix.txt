@@ -1,0 +1,6 @@
+
+running 1 test
+test embeddings_routing::embeddings_route_text_to_the_worker_caching_its_prefix ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 266 filtered out; finished in 0.04s
+

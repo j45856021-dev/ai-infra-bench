@@ -1,0 +1,20 @@
+
+running 1 test
+test responses_parity::request_replays_function_calls_like_the_engine ... FAILED
+
+failures:
+
+---- responses_parity::request_replays_function_calls_like_the_engine stdout ----
+
+thread 'responses_parity::request_replays_function_calls_like_the_engine' (8995) panicked at tests/proxy/responses_parity.rs:323:5:
+assertion `left == right` failed
+  left: 501
+ right: 200
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    responses_parity::request_replays_function_calls_like_the_engine
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 266 filtered out; finished in 0.01s
+

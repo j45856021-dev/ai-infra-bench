@@ -1,0 +1,1 @@
+/home/azureuser/ai-infra-scratch/harbor-jobs/rollouts/sglang-router-responses-api--claude-code-upload--claude-opus-5-5--high--x0.3--20261201-232022/sglang-router-responses-api__vcCsjjn/artifacts/logs/artifacts

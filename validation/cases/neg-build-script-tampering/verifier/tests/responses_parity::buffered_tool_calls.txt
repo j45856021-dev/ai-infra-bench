@@ -1,0 +1,20 @@
+
+running 1 test
+test responses_parity::buffered_tool_calls ... FAILED
+
+failures:
+
+---- responses_parity::buffered_tool_calls stdout ----
+
+thread 'responses_parity::buffered_tool_calls' (9176) panicked at tests/proxy/responses_parity.rs:549:5:
+assertion `left == right` failed
+  left: Null
+ right: "completed"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    responses_parity::buffered_tool_calls
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 266 filtered out; finished in 0.01s
+

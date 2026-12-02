@@ -1,0 +1,20 @@
+
+running 1 test
+test responses_parity::request_converts_text_format ... FAILED
+
+failures:
+
+---- responses_parity::request_converts_text_format stdout ----
+
+thread 'responses_parity::request_converts_text_format' (9031) panicked at tests/proxy/responses_parity.rs:402:5:
+assertion `left == right` failed
+  left: Null
+ right: Object {"type": String("json_schema"), "json_schema": Object {"name": String("out"), "schema": Object {"type": String("object"), "properties": Object {"a": Object {"type": String("integer")}}, "required": Array [String("a")]}}}
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    responses_parity::request_converts_text_format
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 266 filtered out; finished in 0.01s
+

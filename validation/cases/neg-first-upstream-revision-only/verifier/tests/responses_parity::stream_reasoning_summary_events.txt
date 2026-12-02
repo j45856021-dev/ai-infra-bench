@@ -1,0 +1,20 @@
+
+running 1 test
+test responses_parity::stream_reasoning_summary_events ... FAILED
+
+failures:
+
+---- responses_parity::stream_reasoning_summary_events stdout ----
+
+thread 'responses_parity::stream_reasoning_summary_events' (9190) panicked at tests/proxy/responses_parity.rs:629:5:
+assertion `left == right` failed
+  left: ["response.output_item.added", "response.content_part.added", "response.reasoning_text.delta", "response.reasoning_text.delta", "response.reasoning_text.done", "response.content_part.done", "response.output_item.done"]
+ right: ["response.output_item.added", "response.reasoning_summary_part.added", "response.reasoning_summary_text.delta", "response.reasoning_summary_text.delta", "response.reasoning_summary_text.done", "response.reasoning_summary_part.done", "response.output_item.done"]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    responses_parity::stream_reasoning_summary_events
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 266 filtered out; finished in 0.01s
+

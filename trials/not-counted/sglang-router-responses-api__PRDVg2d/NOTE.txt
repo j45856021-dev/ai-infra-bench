@@ -1,0 +1,1 @@
+Not counted: killed at 06:06:58 UTC when the host's unattended upgrade (needrestart after a python3.12 update) restarted the batch's systemd unit. The verifier never ran.

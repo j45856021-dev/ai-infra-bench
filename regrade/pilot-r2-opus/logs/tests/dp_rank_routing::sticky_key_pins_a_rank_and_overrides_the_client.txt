@@ -1,0 +1,6 @@
+
+running 1 test
+test dp_rank_routing::sticky_key_pins_a_rank_and_overrides_the_client ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 266 filtered out; finished in 0.02s
+

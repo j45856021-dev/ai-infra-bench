@@ -1,0 +1,20 @@
+
+running 1 test
+test responses_parity::request_offers_custom_tools_as_single_string_functions ... FAILED
+
+failures:
+
+---- responses_parity::request_offers_custom_tools_as_single_string_functions stdout ----
+
+thread 'responses_parity::request_offers_custom_tools_as_single_string_functions' (9195) panicked at tests/proxy/responses_parity.rs:815:5:
+assertion `left == right` failed
+  left: 501
+ right: 200
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    responses_parity::request_offers_custom_tools_as_single_string_functions
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 266 filtered out; finished in 0.01s
+

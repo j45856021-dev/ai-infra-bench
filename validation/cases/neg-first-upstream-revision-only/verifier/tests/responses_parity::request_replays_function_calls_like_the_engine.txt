@@ -1,0 +1,20 @@
+
+running 1 test
+test responses_parity::request_replays_function_calls_like_the_engine ... FAILED
+
+failures:
+
+---- responses_parity::request_replays_function_calls_like_the_engine stdout ----
+
+thread 'responses_parity::request_replays_function_calls_like_the_engine' (9022) panicked at tests/proxy/responses_parity.rs:326:5:
+assertion `left == right` failed
+  left: Array [Object {"role": String("user"), "content": String("weather?")}, Object {"role": String("assistant"), "tool_calls": Array [Object {"id": String("c1"), "type": String("function"), "function": Object {"name": String("get_weather"), "arguments": String("{\"city\":\"bj\"}")}}]}, Object {"role": String("tool"), "tool_call_id": String("c1"), "content": String("sunny")}, Object {"role": String("assistant"), "tool_calls": Array [Object {"id": String("c2"), "type": String("function"), "function": Object {"name": String("get_weather"), "arguments": String("{\"city\":")}}]}, Object {"role": String("tool"), "tool_call_id": String("c2"), "content": String("rainy")}, Object {"role": String("user"), "content": String("thanks")}]
+ right: Array [Object {"role": String("user"), "content": String("weather?")}, Object {"role": String("assistant"), "tool_calls": Array [Object {"id": String("c1"), "type": String("function"), "function": Object {"name": String("get_weather"), "arguments": String("{\"city\":\"bj\"}")}}]}, Object {"role": String("tool"), "tool_call_id": String("c1"), "content": String("sunny")}, Object {"role": String("assistant"), "tool_calls": Array [Object {"id": String("c2"), "type": String("function"), "function": Object {"name": String("get_weather"), "arguments": String("{}")}}]}, Object {"role": String("tool"), "tool_call_id": String("c2"), "content": String("rainy")}, Object {"role": String("user"), "content": String("thanks")}]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    responses_parity::request_replays_function_calls_like_the_engine
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 266 filtered out; finished in 0.01s
+

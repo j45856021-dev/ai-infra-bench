@@ -1,0 +1,6 @@
+
+running 1 test
+test pd_bootstrap_injection::pd_mode_disconnect_aborts_decode_but_not_prefill ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 266 filtered out; finished in 0.07s
+

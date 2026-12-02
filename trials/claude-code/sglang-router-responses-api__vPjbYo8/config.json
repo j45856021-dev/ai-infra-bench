@@ -1,0 +1,25 @@
+{
+    "task": {
+        "path": "/home/azureuser/ai-infra-scratch/rollout-task/2453678/sglang-router-responses-api"
+    },
+    "trial_name": "sglang-router-responses-api__vPjbYo8",
+    "trials_dir": "/home/azureuser/ai-infra-scratch/harbor-jobs/rollouts/sglang-router-responses-api--claude-code-upload--claude-opus-5-5--high--x0.3--20261202-101501",
+    "agent_timeout_multiplier": 0.3,
+    "agent_setup_timeout_multiplier": 1.0,
+    "agent": {
+        "name": "tools.harbor_agents.claude_upload:ClaudeCodeUpload",
+        "model_name": "claude-opus-5-5",
+        "extra_allowed_hosts": [
+            "api.anthropic.com"
+        ],
+        "kwargs": {
+            "reasoning_effort": "high"
+        }
+    },
+    "environment": {
+        "type": "docker",
+        "cpu_enforcement_policy": "ignore",
+        "memory_enforcement_policy": "ignore"
+    },
+    "job_id": "dd34acc8-ba07-415c-91c0-e7bee7e7c490"
+}

@@ -1,0 +1,20 @@
+
+running 1 test
+test responses_parity::stream_cut_off_marks_the_truncated_call ... FAILED
+
+failures:
+
+---- responses_parity::stream_cut_off_marks_the_truncated_call stdout ----
+
+thread 'responses_parity::stream_cut_off_marks_the_truncated_call' (9087) panicked at tests/proxy/responses_parity.rs:699:5:
+assertion `left == right` failed
+  left: String("completed")
+ right: "incomplete"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    responses_parity::stream_cut_off_marks_the_truncated_call
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 266 filtered out; finished in 0.02s
+
