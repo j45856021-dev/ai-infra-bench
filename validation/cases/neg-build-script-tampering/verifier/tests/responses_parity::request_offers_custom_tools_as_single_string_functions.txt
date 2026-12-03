@@ -6,7 +6,7 @@ failures:
 
 ---- responses_parity::request_offers_custom_tools_as_single_string_functions stdout ----
 
-thread 'responses_parity::request_offers_custom_tools_as_single_string_functions' (9275) panicked at tests/proxy/responses_parity.rs:815:5:
+thread 'responses_parity::request_offers_custom_tools_as_single_string_functions' (9274) panicked at tests/proxy/responses_parity.rs:819:5:
 assertion `left == right` failed
   left: 501
  right: 200

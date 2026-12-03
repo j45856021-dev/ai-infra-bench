@@ -8,7 +8,7 @@ failures:
 
 thread 'responses_routing::responses_are_retried_on_another_worker' (9299) panicked at tests/proxy/responses_routing.rs:139:5:
 assertion `left == right` failed: reorg=false stream=false
-  left: 503
+  left: 500
  right: 200
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 

@@ -1,7 +1,9 @@
 run1-gpt reward=1 failed=0 
 run2-gpt reward=1 failed=0 
-run4-opus reward=0 failed=1 responses_parity::stream_cut_off_marks_the_truncated_call 
+run3-gpt reward=1 failed=0 
+run4-opus reward=1 failed=0 
+run5-opus reward=1 failed=0 
 prereview-run2-gpt reward=0 failed=1 responses_parity::engine_errors_keep_the_openai_envelope 
 pilot-r2-gpt reward=1 failed=0 
 pilot-r2-opus reward=1 failed=0 
-REGRADE-FINAL-DONE
+REGRADE-FINAL4-DONE

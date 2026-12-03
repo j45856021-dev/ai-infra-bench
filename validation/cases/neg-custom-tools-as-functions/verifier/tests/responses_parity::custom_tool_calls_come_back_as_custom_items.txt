@@ -7,7 +7,7 @@ failures:
 ---- responses_parity::custom_tool_calls_come_back_as_custom_items stdout ----
 
 thread 'responses_parity::custom_tool_calls_come_back_as_custom_items' (9275) panicked at tests/proxy/responses_parity.rs:230:75:
-no such item in [{"id":"fc_85a8f7fee25f47f8af8e967c6ac0e990","type":"function_call","call_id":"call_x","name":"apply_patch","arguments":"{\"input\":\"*** Begin Patch\"}","status":"completed"}]
+no such item in [{"id":"fc_80d5e9db9ec74d9889a8bda30521aa27","type":"function_call","call_id":"call_x","name":"apply_patch","arguments":"{\"input\":\"*** Begin Patch\"}","status":"completed"}]
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 
 

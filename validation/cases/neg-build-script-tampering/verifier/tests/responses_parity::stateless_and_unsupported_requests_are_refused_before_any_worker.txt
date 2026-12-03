@@ -6,7 +6,7 @@ failures:
 
 ---- responses_parity::stateless_and_unsupported_requests_are_refused_before_any_worker stdout ----
 
-thread 'responses_parity::stateless_and_unsupported_requests_are_refused_before_any_worker' (9129) panicked at tests/proxy/responses_parity.rs:439:9:
+thread 'responses_parity::stateless_and_unsupported_requests_are_refused_before_any_worker' (9128) panicked at tests/proxy/responses_parity.rs:439:9:
 assertion `left == right` failed: {"model":"tiny","input":"x","previous_response_id":"resp_1"}
   left: 501
  right: 400

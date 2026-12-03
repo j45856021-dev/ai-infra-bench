@@ -26,15 +26,15 @@
       "expected_reward": 1
     },
     {
+      "name": "alt-engine-untracked-call-statuses",
+      "expected_reward": 1
+    },
+    {
       "name": "alt-independent-implementation",
       "expected_reward": 1
     },
     {
       "name": "neg-router-validates-text-format",
-      "expected_reward": 0
-    },
-    {
-      "name": "neg-early-endings-complete-items",
       "expected_reward": 0
     },
     {

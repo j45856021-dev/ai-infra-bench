@@ -2,5 +2,5 @@
 running 1 test
 test retry::exhausted_workers_return_the_last_failure ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 266 filtered out; finished in 0.54s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 266 filtered out; finished in 0.58s
 

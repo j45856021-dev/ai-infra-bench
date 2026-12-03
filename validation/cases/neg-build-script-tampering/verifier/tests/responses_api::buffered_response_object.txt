@@ -6,7 +6,7 @@ failures:
 
 ---- responses_api::buffered_response_object stdout ----
 
-thread 'responses_api::buffered_response_object' (9021) panicked at tests/proxy/responses_api.rs:89:5:
+thread 'responses_api::buffered_response_object' (9020) panicked at tests/proxy/responses_api.rs:89:5:
 assertion `left == right` failed: {"error":{"type":"server_error","code":"unsupported_endpoint","message":"/v1/responses is not supported by sgl-router yet"}}
   left: 501
  right: 200

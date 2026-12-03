@@ -6,7 +6,7 @@ failures:
 
 ---- responses_parity::buffered_engine_abort_fails_the_response stdout ----
 
-thread 'responses_parity::buffered_engine_abort_fails_the_response' (9194) panicked at tests/proxy/responses_parity.rs:576:5:
+thread 'responses_parity::buffered_engine_abort_fails_the_response' (9193) panicked at tests/proxy/responses_parity.rs:576:5:
 assertion `left == right` failed: {"error":{"type":"server_error","code":"unsupported_endpoint","message":"/v1/responses is not supported by sgl-router yet"}}
   left: Null
  right: "failed"

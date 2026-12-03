@@ -2,5 +2,5 @@
 running 1 test
 test graceful_shutdown::readyz_flips_to_503_during_drain_while_still_serving ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 266 filtered out; finished in 0.36s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 266 filtered out; finished in 0.37s
 

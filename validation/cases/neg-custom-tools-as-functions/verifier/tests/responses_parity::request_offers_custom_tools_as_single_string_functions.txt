@@ -6,7 +6,7 @@ failures:
 
 ---- responses_parity::request_offers_custom_tools_as_single_string_functions stdout ----
 
-thread 'responses_parity::request_offers_custom_tools_as_single_string_functions' (9266) panicked at tests/proxy/responses_parity.rs:821:9:
+thread 'responses_parity::request_offers_custom_tools_as_single_string_functions' (9266) panicked at tests/proxy/responses_parity.rs:825:9:
 assertion `left == right` failed: {"name":"apply_patch","description":"Apply a patch","parameters":{"type":"object","properties":{}}}
   left: Null
  right: "string"

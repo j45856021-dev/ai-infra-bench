@@ -2,5 +2,5 @@
 running 1 test
 test chat_routing::reorg::bucket_config_limits_reject_before_dispatch_and_admit_after_load_drops ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 266 filtered out; finished in 0.02s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 266 filtered out; finished in 0.01s
 

@@ -6,7 +6,7 @@ failures:
 
 ---- responses_parity::request_converts_every_tool_choice_form stdout ----
 
-thread 'responses_parity::request_converts_every_tool_choice_form' (9102) panicked at tests/proxy/responses_parity.rs:376:5:
+thread 'responses_parity::request_converts_every_tool_choice_form' (9101) panicked at tests/proxy/responses_parity.rs:376:5:
 assertion `left == right` failed
   left: Null
  right: "required"

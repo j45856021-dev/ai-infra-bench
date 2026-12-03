@@ -2,5 +2,5 @@
 running 1 test
 test retry::retried_completions_keep_the_openai_response_format ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 266 filtered out; finished in 0.14s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 266 filtered out; finished in 0.10s
 

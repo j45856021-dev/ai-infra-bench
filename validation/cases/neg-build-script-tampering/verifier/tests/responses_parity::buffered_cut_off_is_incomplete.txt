@@ -6,7 +6,7 @@ failures:
 
 ---- responses_parity::buffered_cut_off_is_incomplete stdout ----
 
-thread 'responses_parity::buffered_cut_off_is_incomplete' (9185) panicked at tests/proxy/responses_parity.rs:564:5:
+thread 'responses_parity::buffered_cut_off_is_incomplete' (9184) panicked at tests/proxy/responses_parity.rs:564:5:
 assertion `left == right` failed: {"error":{"type":"server_error","code":"unsupported_endpoint","message":"/v1/responses is not supported by sgl-router yet"}}
   left: Null
  right: "incomplete"

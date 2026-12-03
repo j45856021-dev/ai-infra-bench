@@ -6,7 +6,7 @@ failures:
 
 ---- responses_parity::stream_reasoning_text_events stdout ----
 
-thread 'responses_parity::stream_reasoning_text_events' (9212) panicked at tests/proxy/responses_parity.rs:175:5:
+thread 'responses_parity::stream_reasoning_text_events' (9211) panicked at tests/proxy/responses_parity.rs:175:5:
 assertion `left == right` failed: {"error":{"type":"server_error","code":"unsupported_endpoint","message":"/v1/responses is not supported by sgl-router yet"}}
   left: 501
  right: 200

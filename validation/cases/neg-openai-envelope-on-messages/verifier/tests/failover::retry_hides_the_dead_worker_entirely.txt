@@ -2,5 +2,5 @@
 running 1 test
 test failover::retry_hides_the_dead_worker_entirely ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 266 filtered out; finished in 0.08s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 266 filtered out; finished in 0.09s
 

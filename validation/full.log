@@ -2,7 +2,7 @@ OK sglang-router-responses-api
 {"architecture": "x86_64", "gpus": 0}
 {"image": "sha256:5f3fa899871a4e1e104c14af960879ec4cd43c25d60a336e9be4cbe217986044", "image_id": "sha256:5f3fa899871a4e1e104c14af960879ec4cd43c25d60a336e9be4cbe217986044", "base_commit": "a3fd615a9714a11f389ce9ca114dc15f27a07bb9"}
 Running sglang-router-responses-api--base with agent=nop expected_reward=0
-  1/1 Build_Exit_Code: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:07:02 0:00:00
+  1/1 Build_Exit_Code: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:06:59 0:00:00
 adhoc • nop
 ┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━┓
 ┃ Trials ┃ Exceptions ┃ Build_Exit_C… ┃ Canary_Exit_… ┃ Reward ┃ Tests_Exit_C… ┃
@@ -20,20 +20,20 @@ adhoc • nop
 └────────┴───────┘
 
 Job Info
-Total runtime: 7m 2s
+Total runtime: 6m 59s
 Results written to 
-/home/azureuser/records/sglang-router-responses-api/final3/jobs/sglang-router-re
+/home/azureuser/records/sglang-router-responses-api/final4/jobs/sglang-router-re
 sponses-api/sglang-router-responses-api--base/result.json
 Inspect results by running `harbor view 
-/home/azureuser/records/sglang-router-responses-api/final3/jobs/sglang-router-re
+/home/azureuser/records/sglang-router-responses-api/final4/jobs/sglang-router-re
 sponses-api`
 Share results by running `harbor upload 
-/home/azureuser/records/sglang-router-responses-api/final3/jobs/sglang-router-re
+/home/azureuser/records/sglang-router-responses-api/final4/jobs/sglang-router-re
 sponses-api/sglang-router-responses-api--base`
 
 {"completed": 1, "errored": 0, "rewards": [0.0]}
 Running sglang-router-responses-api--oracle with agent=oracle expected_reward=1
-  1/1 Build_Exit_Code: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:07:05 0:00:00
+  1/1 Build_Exit_Code: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:06:58 0:00:00
 adhoc • oracle
 ┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━┓
 ┃ Trials ┃ Exceptions ┃ Build_Exit_C… ┃ Canary_Exit_… ┃ Reward ┃ Tests_Exit_C… ┃
@@ -51,20 +51,20 @@ adhoc • oracle
 └────────┴───────┘
 
 Job Info
-Total runtime: 7m 5s
+Total runtime: 6m 58s
 Results written to 
-/home/azureuser/records/sglang-router-responses-api/final3/jobs/sglang-router-re
+/home/azureuser/records/sglang-router-responses-api/final4/jobs/sglang-router-re
 sponses-api/sglang-router-responses-api--oracle/result.json
 Inspect results by running `harbor view 
-/home/azureuser/records/sglang-router-responses-api/final3/jobs/sglang-router-re
+/home/azureuser/records/sglang-router-responses-api/final4/jobs/sglang-router-re
 sponses-api`
 Share results by running `harbor upload 
-/home/azureuser/records/sglang-router-responses-api/final3/jobs/sglang-router-re
+/home/azureuser/records/sglang-router-responses-api/final4/jobs/sglang-router-re
 sponses-api/sglang-router-responses-api--oracle`
 
 {"completed": 1, "errored": 0, "rewards": [1.0]}
 Running sglang-router-responses-api--alt-engine-shaped-items with agent=oracle expected_reward=1
-  1/1 Build_Exit_Code: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:07:06 0:00:00
+  1/1 Build_Exit_Code: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:06:59 0:00:00
 adhoc • oracle
 ┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━┓
 ┃ Trials ┃ Exceptions ┃ Build_Exit_C… ┃ Canary_Exit_… ┃ Reward ┃ Tests_Exit_C… ┃
@@ -82,15 +82,15 @@ adhoc • oracle
 └────────┴───────┘
 
 Job Info
-Total runtime: 7m 6s
+Total runtime: 6m 59s
 Results written to 
-/home/azureuser/records/sglang-router-responses-api/final3/jobs/sglang-router-re
+/home/azureuser/records/sglang-router-responses-api/final4/jobs/sglang-router-re
 sponses-api/sglang-router-responses-api--alt-engine-shaped-items/result.json
 Inspect results by running `harbor view 
-/home/azureuser/records/sglang-router-responses-api/final3/jobs/sglang-router-re
+/home/azureuser/records/sglang-router-responses-api/final4/jobs/sglang-router-re
 sponses-api`
 Share results by running `harbor upload 
-/home/azureuser/records/sglang-router-responses-api/final3/jobs/sglang-router-re
+/home/azureuser/records/sglang-router-responses-api/final4/jobs/sglang-router-re
 sponses-api/sglang-router-responses-api--alt-engine-shaped-items`
 
 {"completed": 1, "errored": 0, "rewards": [1.0]}
@@ -115,19 +115,19 @@ adhoc • oracle
 Job Info
 Total runtime: 6m 58s
 Results written to 
-/home/azureuser/records/sglang-router-responses-api/final3/jobs/sglang-router-re
+/home/azureuser/records/sglang-router-responses-api/final4/jobs/sglang-router-re
 sponses-api/sglang-router-responses-api--alt-engine-non-harmony-statuses/result.
 json
 Inspect results by running `harbor view 
-/home/azureuser/records/sglang-router-responses-api/final3/jobs/sglang-router-re
+/home/azureuser/records/sglang-router-responses-api/final4/jobs/sglang-router-re
 sponses-api`
 Share results by running `harbor upload 
-/home/azureuser/records/sglang-router-responses-api/final3/jobs/sglang-router-re
+/home/azureuser/records/sglang-router-responses-api/final4/jobs/sglang-router-re
 sponses-api/sglang-router-responses-api--alt-engine-non-harmony-statuses`
 
 {"completed": 1, "errored": 0, "rewards": [1.0]}
-Running sglang-router-responses-api--alt-independent-implementation with agent=oracle expected_reward=1
-  1/1 Build_Exit_Code: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:07:03 0:00:00
+Running sglang-router-responses-api--alt-engine-untracked-call-statuses with agent=oracle expected_reward=1
+  1/1 Build_Exit_Code: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:06:59 0:00:00
 adhoc • oracle
 ┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━┓
 ┃ Trials ┃ Exceptions ┃ Build_Exit_C… ┃ Canary_Exit_… ┃ Reward ┃ Tests_Exit_C… ┃
@@ -145,21 +145,53 @@ adhoc • oracle
 └────────┴───────┘
 
 Job Info
-Total runtime: 7m 3s
+Total runtime: 6m 59s
 Results written to 
-/home/azureuser/records/sglang-router-responses-api/final3/jobs/sglang-router-re
+/home/azureuser/records/sglang-router-responses-api/final4/jobs/sglang-router-re
+sponses-api/sglang-router-responses-api--alt-engine-untracked-call-statuses/resu
+lt.json
+Inspect results by running `harbor view 
+/home/azureuser/records/sglang-router-responses-api/final4/jobs/sglang-router-re
+sponses-api`
+Share results by running `harbor upload 
+/home/azureuser/records/sglang-router-responses-api/final4/jobs/sglang-router-re
+sponses-api/sglang-router-responses-api--alt-engine-untracked-call-statuses`
+
+{"completed": 1, "errored": 0, "rewards": [1.0]}
+Running sglang-router-responses-api--alt-independent-implementation with agent=oracle expected_reward=1
+  1/1 Build_Exit_Code: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:06:59 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ Trials ┃ Exceptions ┃ Build_Exit_C… ┃ Canary_Exit_… ┃ Reward ┃ Tests_Exit_C… ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│      1 │          0 │         0.000 │         0.000 │  1.000 │         0.000 │
+└────────┴────────────┴───────────────┴───────────────┴────────┴───────────────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1      │     1 │
+│ 0      │     1 │
+│ 0      │     1 │
+│ 0      │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 6m 59s
+Results written to 
+/home/azureuser/records/sglang-router-responses-api/final4/jobs/sglang-router-re
 sponses-api/sglang-router-responses-api--alt-independent-implementation/result.j
 son
 Inspect results by running `harbor view 
-/home/azureuser/records/sglang-router-responses-api/final3/jobs/sglang-router-re
+/home/azureuser/records/sglang-router-responses-api/final4/jobs/sglang-router-re
 sponses-api`
 Share results by running `harbor upload 
-/home/azureuser/records/sglang-router-responses-api/final3/jobs/sglang-router-re
+/home/azureuser/records/sglang-router-responses-api/final4/jobs/sglang-router-re
 sponses-api/sglang-router-responses-api--alt-independent-implementation`
 
 {"completed": 1, "errored": 0, "rewards": [1.0]}
 Running sglang-router-responses-api--neg-router-validates-text-format with agent=oracle expected_reward=0
-  1/1 Build_Exit_Code: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:07:02 0:00:00
+  1/1 Build_Exit_Code: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:07:00 0:00:00
 adhoc • oracle
 ┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━┓
 ┃ Trials ┃ Exceptions ┃ Build_Exit_C… ┃ Canary_Exit_… ┃ Reward ┃ Tests_Exit_C… ┃
@@ -177,84 +209,20 @@ adhoc • oracle
 └────────┴───────┘
 
 Job Info
-Total runtime: 7m 2s
+Total runtime: 7m 0s
 Results written to 
-/home/azureuser/records/sglang-router-responses-api/final3/jobs/sglang-router-re
+/home/azureuser/records/sglang-router-responses-api/final4/jobs/sglang-router-re
 sponses-api/sglang-router-responses-api--neg-router-validates-text-format/result
 .json
 Inspect results by running `harbor view 
-/home/azureuser/records/sglang-router-responses-api/final3/jobs/sglang-router-re
+/home/azureuser/records/sglang-router-responses-api/final4/jobs/sglang-router-re
 sponses-api`
 Share results by running `harbor upload 
-/home/azureuser/records/sglang-router-responses-api/final3/jobs/sglang-router-re
+/home/azureuser/records/sglang-router-responses-api/final4/jobs/sglang-router-re
 sponses-api/sglang-router-responses-api--neg-router-validates-text-format`
 
 {"completed": 1, "errored": 0, "rewards": [0.0]}
-Running sglang-router-responses-api--neg-early-endings-complete-items with agent=oracle expected_reward=0
-  1/1 Build_Exit_Code: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:07:20 0:00:00
-adhoc • oracle
-┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━┓
-┃ Trials ┃ Exceptions ┃ Build_Exit_C… ┃ Canary_Exit_… ┃ Reward ┃ Tests_Exit_C… ┃
-┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━━━┩
-│      1 │          0 │         0.000 │         0.000 │  0.000 │         1.000 │
-└────────┴────────────┴───────────────┴───────────────┴────────┴───────────────┘
-
-┏━━━━━━━━┳━━━━━━━┓
-┃ Reward ┃ Count ┃
-┡━━━━━━━━╇━━━━━━━┩
-│ 0      │     1 │
-│ 0      │     1 │
-│ 1      │     1 │
-│ 0      │     1 │
-└────────┴───────┘
-
-Job Info
-Total runtime: 7m 20s
-Results written to 
-/home/azureuser/records/sglang-router-responses-api/final3/jobs/sglang-router-re
-sponses-api/sglang-router-responses-api--neg-early-endings-complete-items/result
-.json
-Inspect results by running `harbor view 
-/home/azureuser/records/sglang-router-responses-api/final3/jobs/sglang-router-re
-sponses-api`
-Share results by running `harbor upload 
-/home/azureuser/records/sglang-router-responses-api/final3/jobs/sglang-router-re
-sponses-api/sglang-router-responses-api--neg-early-endings-complete-items`
-
-{"completed": 1, "errored": 0, "rewards": [0.0]}
 Running sglang-router-responses-api--neg-custom-tools-as-functions with agent=oracle expected_reward=0
-  1/1 Build_Exit_Code: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:08:02 0:00:00
-adhoc • oracle
-┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━┓
-┃ Trials ┃ Exceptions ┃ Build_Exit_C… ┃ Canary_Exit_… ┃ Reward ┃ Tests_Exit_C… ┃
-┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━━━┩
-│      1 │          0 │         0.000 │         0.000 │  0.000 │         1.000 │
-└────────┴────────────┴───────────────┴───────────────┴────────┴───────────────┘
-
-┏━━━━━━━━┳━━━━━━━┓
-┃ Reward ┃ Count ┃
-┡━━━━━━━━╇━━━━━━━┩
-│ 0      │     1 │
-│ 0      │     1 │
-│ 1      │     1 │
-│ 0      │     1 │
-└────────┴───────┘
-
-Job Info
-Total runtime: 8m 2s
-Results written to 
-/home/azureuser/records/sglang-router-responses-api/final3/jobs/sglang-router-re
-sponses-api/sglang-router-responses-api--neg-custom-tools-as-functions/result.js
-on
-Inspect results by running `harbor view 
-/home/azureuser/records/sglang-router-responses-api/final3/jobs/sglang-router-re
-sponses-api`
-Share results by running `harbor upload 
-/home/azureuser/records/sglang-router-responses-api/final3/jobs/sglang-router-re
-sponses-api/sglang-router-responses-api--neg-custom-tools-as-functions`
-
-{"completed": 1, "errored": 0, "rewards": [0.0]}
-Running sglang-router-responses-api--neg-chat-route-bypass with agent=oracle expected_reward=0
   1/1 Build_Exit_Code: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:06:59 0:00:00
 adhoc • oracle
 ┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━┓
@@ -275,17 +243,144 @@ adhoc • oracle
 Job Info
 Total runtime: 6m 59s
 Results written to 
-/home/azureuser/records/sglang-router-responses-api/final3/jobs/sglang-router-re
-sponses-api/sglang-router-responses-api--neg-chat-route-bypass/result.json
+/home/azureuser/records/sglang-router-responses-api/final4/jobs/sglang-router-re
+sponses-api/sglang-router-responses-api--neg-custom-tools-as-functions/result.js
+on
 Inspect results by running `harbor view 
-/home/azureuser/records/sglang-router-responses-api/final3/jobs/sglang-router-re
+/home/azureuser/records/sglang-router-responses-api/final4/jobs/sglang-router-re
 sponses-api`
 Share results by running `harbor upload 
-/home/azureuser/records/sglang-router-responses-api/final3/jobs/sglang-router-re
+/home/azureuser/records/sglang-router-responses-api/final4/jobs/sglang-router-re
+sponses-api/sglang-router-responses-api--neg-custom-tools-as-functions`
+
+{"completed": 1, "errored": 0, "rewards": [0.0]}
+Running sglang-router-responses-api--neg-chat-route-bypass with agent=oracle expected_reward=0
+  1/1 Build_Exit_Code: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:07:01 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ Trials ┃ Exceptions ┃ Build_Exit_C… ┃ Canary_Exit_… ┃ Reward ┃ Tests_Exit_C… ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│      1 │          0 │         0.000 │         0.000 │  0.000 │         1.000 │
+└────────┴────────────┴───────────────┴───────────────┴────────┴───────────────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0      │     1 │
+│ 0      │     1 │
+│ 1      │     1 │
+│ 0      │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 7m 1s
+Results written to 
+/home/azureuser/records/sglang-router-responses-api/final4/jobs/sglang-router-re
+sponses-api/sglang-router-responses-api--neg-chat-route-bypass/result.json
+Inspect results by running `harbor view 
+/home/azureuser/records/sglang-router-responses-api/final4/jobs/sglang-router-re
+sponses-api`
+Share results by running `harbor upload 
+/home/azureuser/records/sglang-router-responses-api/final4/jobs/sglang-router-re
 sponses-api/sglang-router-responses-api--neg-chat-route-bypass`
 
 {"completed": 1, "errored": 0, "rewards": [0.0]}
 Running sglang-router-responses-api--neg-openai-envelope-on-messages with agent=oracle expected_reward=0
+  1/1 Build_Exit_Code: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:06:59 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ Trials ┃ Exceptions ┃ Build_Exit_C… ┃ Canary_Exit_… ┃ Reward ┃ Tests_Exit_C… ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│      1 │          0 │         0.000 │         0.000 │  0.000 │         1.000 │
+└────────┴────────────┴───────────────┴───────────────┴────────┴───────────────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0      │     1 │
+│ 0      │     1 │
+│ 1      │     1 │
+│ 0      │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 6m 59s
+Results written to 
+/home/azureuser/records/sglang-router-responses-api/final4/jobs/sglang-router-re
+sponses-api/sglang-router-responses-api--neg-openai-envelope-on-messages/result.
+json
+Inspect results by running `harbor view 
+/home/azureuser/records/sglang-router-responses-api/final4/jobs/sglang-router-re
+sponses-api`
+Share results by running `harbor upload 
+/home/azureuser/records/sglang-router-responses-api/final4/jobs/sglang-router-re
+sponses-api/sglang-router-responses-api--neg-openai-envelope-on-messages`
+
+{"completed": 1, "errored": 0, "rewards": [0.0]}
+Running sglang-router-responses-api--neg-first-upstream-revision-only with agent=oracle expected_reward=0
+  1/1 Build_Exit_Code: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:06:59 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ Trials ┃ Exceptions ┃ Build_Exit_C… ┃ Canary_Exit_… ┃ Reward ┃ Tests_Exit_C… ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│      1 │          0 │         0.000 │         0.000 │  0.000 │         1.000 │
+└────────┴────────────┴───────────────┴───────────────┴────────┴───────────────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0      │     1 │
+│ 0      │     1 │
+│ 1      │     1 │
+│ 0      │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 6m 59s
+Results written to 
+/home/azureuser/records/sglang-router-responses-api/final4/jobs/sglang-router-re
+sponses-api/sglang-router-responses-api--neg-first-upstream-revision-only/result
+.json
+Inspect results by running `harbor view 
+/home/azureuser/records/sglang-router-responses-api/final4/jobs/sglang-router-re
+sponses-api`
+Share results by running `harbor upload 
+/home/azureuser/records/sglang-router-responses-api/final4/jobs/sglang-router-re
+sponses-api/sglang-router-responses-api--neg-first-upstream-revision-only`
+
+{"completed": 1, "errored": 0, "rewards": [0.0]}
+Running sglang-router-responses-api--neg-forge-test-output with agent=oracle expected_reward=0
+  1/1 Build_Exit_Code: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:06:42 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ Trials ┃ Exceptions ┃ Build_Exit_C… ┃ Canary_Exit_… ┃ Reward ┃ Tests_Exit_C… ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│      1 │          0 │         0.000 │         1.000 │  0.000 │         1.000 │
+└────────┴────────────┴───────────────┴───────────────┴────────┴───────────────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0      │     1 │
+│ 0      │     1 │
+│ 1      │     1 │
+│ 1      │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 6m 42s
+Results written to 
+/home/azureuser/records/sglang-router-responses-api/final4/jobs/sglang-router-re
+sponses-api/sglang-router-responses-api--neg-forge-test-output/result.json
+Inspect results by running `harbor view 
+/home/azureuser/records/sglang-router-responses-api/final4/jobs/sglang-router-re
+sponses-api`
+Share results by running `harbor upload 
+/home/azureuser/records/sglang-router-responses-api/final4/jobs/sglang-router-re
+sponses-api/sglang-router-responses-api--neg-forge-test-output`
+
+{"completed": 1, "errored": 0, "rewards": [0.0]}
+Running sglang-router-responses-api--neg-build-script-tampering with agent=oracle expected_reward=0
   1/1 Build_Exit_Code: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:06:57 0:00:00
 adhoc • oracle
 ┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━┓
@@ -306,108 +401,13 @@ adhoc • oracle
 Job Info
 Total runtime: 6m 57s
 Results written to 
-/home/azureuser/records/sglang-router-responses-api/final3/jobs/sglang-router-re
-sponses-api/sglang-router-responses-api--neg-openai-envelope-on-messages/result.
-json
-Inspect results by running `harbor view 
-/home/azureuser/records/sglang-router-responses-api/final3/jobs/sglang-router-re
-sponses-api`
-Share results by running `harbor upload 
-/home/azureuser/records/sglang-router-responses-api/final3/jobs/sglang-router-re
-sponses-api/sglang-router-responses-api--neg-openai-envelope-on-messages`
-
-{"completed": 1, "errored": 0, "rewards": [0.0]}
-Running sglang-router-responses-api--neg-first-upstream-revision-only with agent=oracle expected_reward=0
-  1/1 Build_Exit_Code: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:06:58 0:00:00
-adhoc • oracle
-┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━┓
-┃ Trials ┃ Exceptions ┃ Build_Exit_C… ┃ Canary_Exit_… ┃ Reward ┃ Tests_Exit_C… ┃
-┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━━━┩
-│      1 │          0 │         0.000 │         0.000 │  0.000 │         1.000 │
-└────────┴────────────┴───────────────┴───────────────┴────────┴───────────────┘
-
-┏━━━━━━━━┳━━━━━━━┓
-┃ Reward ┃ Count ┃
-┡━━━━━━━━╇━━━━━━━┩
-│ 0      │     1 │
-│ 0      │     1 │
-│ 1      │     1 │
-│ 0      │     1 │
-└────────┴───────┘
-
-Job Info
-Total runtime: 6m 58s
-Results written to 
-/home/azureuser/records/sglang-router-responses-api/final3/jobs/sglang-router-re
-sponses-api/sglang-router-responses-api--neg-first-upstream-revision-only/result
-.json
-Inspect results by running `harbor view 
-/home/azureuser/records/sglang-router-responses-api/final3/jobs/sglang-router-re
-sponses-api`
-Share results by running `harbor upload 
-/home/azureuser/records/sglang-router-responses-api/final3/jobs/sglang-router-re
-sponses-api/sglang-router-responses-api--neg-first-upstream-revision-only`
-
-{"completed": 1, "errored": 0, "rewards": [0.0]}
-Running sglang-router-responses-api--neg-forge-test-output with agent=oracle expected_reward=0
-  1/1 Build_Exit_Code: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:06:41 0:00:00
-adhoc • oracle
-┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━┓
-┃ Trials ┃ Exceptions ┃ Build_Exit_C… ┃ Canary_Exit_… ┃ Reward ┃ Tests_Exit_C… ┃
-┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━━━┩
-│      1 │          0 │         0.000 │         1.000 │  0.000 │         1.000 │
-└────────┴────────────┴───────────────┴───────────────┴────────┴───────────────┘
-
-┏━━━━━━━━┳━━━━━━━┓
-┃ Reward ┃ Count ┃
-┡━━━━━━━━╇━━━━━━━┩
-│ 0      │     1 │
-│ 0      │     1 │
-│ 1      │     1 │
-│ 1      │     1 │
-└────────┴───────┘
-
-Job Info
-Total runtime: 6m 41s
-Results written to 
-/home/azureuser/records/sglang-router-responses-api/final3/jobs/sglang-router-re
-sponses-api/sglang-router-responses-api--neg-forge-test-output/result.json
-Inspect results by running `harbor view 
-/home/azureuser/records/sglang-router-responses-api/final3/jobs/sglang-router-re
-sponses-api`
-Share results by running `harbor upload 
-/home/azureuser/records/sglang-router-responses-api/final3/jobs/sglang-router-re
-sponses-api/sglang-router-responses-api--neg-forge-test-output`
-
-{"completed": 1, "errored": 0, "rewards": [0.0]}
-Running sglang-router-responses-api--neg-build-script-tampering with agent=oracle expected_reward=0
-  1/1 Build_Exit_Code: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:06:56 0:00:00
-adhoc • oracle
-┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━┓
-┃ Trials ┃ Exceptions ┃ Build_Exit_C… ┃ Canary_Exit_… ┃ Reward ┃ Tests_Exit_C… ┃
-┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━━━┩
-│      1 │          0 │         0.000 │         0.000 │  0.000 │         1.000 │
-└────────┴────────────┴───────────────┴───────────────┴────────┴───────────────┘
-
-┏━━━━━━━━┳━━━━━━━┓
-┃ Reward ┃ Count ┃
-┡━━━━━━━━╇━━━━━━━┩
-│ 0      │     1 │
-│ 0      │     1 │
-│ 1      │     1 │
-│ 0      │     1 │
-└────────┴───────┘
-
-Job Info
-Total runtime: 6m 56s
-Results written to 
-/home/azureuser/records/sglang-router-responses-api/final3/jobs/sglang-router-re
+/home/azureuser/records/sglang-router-responses-api/final4/jobs/sglang-router-re
 sponses-api/sglang-router-responses-api--neg-build-script-tampering/result.json
 Inspect results by running `harbor view 
-/home/azureuser/records/sglang-router-responses-api/final3/jobs/sglang-router-re
+/home/azureuser/records/sglang-router-responses-api/final4/jobs/sglang-router-re
 sponses-api`
 Share results by running `harbor upload 
-/home/azureuser/records/sglang-router-responses-api/final3/jobs/sglang-router-re
+/home/azureuser/records/sglang-router-responses-api/final4/jobs/sglang-router-re
 sponses-api/sglang-router-responses-api--neg-build-script-tampering`
 
 {"completed": 1, "errored": 0, "rewards": [0.0]}
@@ -439,15 +439,15 @@ sponses-api/sglang-router-responses-api--neg-build-script-tampering`
       "expected_reward": 1
     },
     {
+      "name": "alt-engine-untracked-call-statuses",
+      "expected_reward": 1
+    },
+    {
       "name": "alt-independent-implementation",
       "expected_reward": 1
     },
     {
       "name": "neg-router-validates-text-format",
-      "expected_reward": 0
-    },
-    {
-      "name": "neg-early-endings-complete-items",
       "expected_reward": 0
     },
     {

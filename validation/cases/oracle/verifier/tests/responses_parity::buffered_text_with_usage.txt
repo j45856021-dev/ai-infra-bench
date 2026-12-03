@@ -6,7 +6,7 @@ failures:
 
 ---- responses_parity::buffered_text_with_usage stdout ----
 
-thread 'responses_parity::buffered_text_with_usage' (11908) panicked at tests/proxy/responses_parity.rs:539:5:
+thread 'responses_parity::buffered_text_with_usage' (11907) panicked at tests/proxy/responses_parity.rs:539:5:
 assertion `left == right` failed
   left: Number(5)
  right: 6

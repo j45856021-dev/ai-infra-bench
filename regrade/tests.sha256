@@ -1,0 +1,5 @@
+964c0ed5b30da0e5ec4a2fc8c9ee39603f2261d79771914f63002105492589c1  /home/azureuser/ai-infra-bench/tasks/sglang-router-responses-api/tests/expected_tests.txt
+7fa4e6119f8c014a1ab41fdfe6be4e3c2947492bee9725f6d7695cb9628eecbb  /home/azureuser/ai-infra-bench/tasks/sglang-router-responses-api/tests/responses_api.rs
+d5a799da1b42e21fe10b1e95664989843cb024b502caa5463862c679938fac04  /home/azureuser/ai-infra-bench/tasks/sglang-router-responses-api/tests/responses_parity.rs
+a155aeb352cc023fef0bd79abfc19de89fa251952f88a844045728f57c95c137  /home/azureuser/ai-infra-bench/tasks/sglang-router-responses-api/tests/responses_routing.rs
+bf016a142a53e02126de105895e937f803e1c94f7306f41f473529d916501252  /home/azureuser/ai-infra-bench/tasks/sglang-router-responses-api/tests/test.sh

@@ -6,7 +6,7 @@ failures:
 
 ---- responses_api::engine_error_is_rewrapped stdout ----
 
-thread 'responses_api::engine_error_is_rewrapped' (9039) panicked at tests/proxy/responses_api.rs:188:5:
+thread 'responses_api::engine_error_is_rewrapped' (9038) panicked at tests/proxy/responses_api.rs:188:5:
 assertion `left == right` failed
   left: 501
  right: 400

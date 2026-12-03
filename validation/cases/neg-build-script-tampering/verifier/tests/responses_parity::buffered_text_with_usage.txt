@@ -6,7 +6,7 @@ failures:
 
 ---- responses_parity::buffered_text_with_usage stdout ----
 
-thread 'responses_parity::buffered_text_with_usage' (11909) panicked at tests/proxy/responses_parity.rs:230:23:
+thread 'responses_parity::buffered_text_with_usage' (11908) panicked at tests/proxy/responses_parity.rs:230:23:
 called `Option::unwrap()` on a `None` value
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 

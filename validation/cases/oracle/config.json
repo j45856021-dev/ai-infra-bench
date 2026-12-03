@@ -1,14 +1,14 @@
 {
     "task": {
-        "path": "/tmp/ai-infra-case.IGTEq7"
+        "path": "/tmp/ai-infra-case.m3iDfN"
     },
-    "trial_name": "ai-infra-case.IGTEq7__EJ6qctu",
-    "trials_dir": "/home/azureuser/records/sglang-router-responses-api/final3/jobs/sglang-router-responses-api/sglang-router-responses-api--oracle",
+    "trial_name": "ai-infra-case.m3iDfN__j7MLG9j",
+    "trials_dir": "/home/azureuser/records/sglang-router-responses-api/final4/jobs/sglang-router-responses-api/sglang-router-responses-api--oracle",
     "environment": {
         "type": "docker",
         "cpu_enforcement_policy": "limit",
         "memory_enforcement_policy": "limit",
         "override_cpus": 4
     },
-    "job_id": "0f15ce0b-2207-412f-886f-10ddea16640a"
+    "job_id": "2fb02d56-bd41-4e15-8ec0-eead1cd9d0c5"
 }

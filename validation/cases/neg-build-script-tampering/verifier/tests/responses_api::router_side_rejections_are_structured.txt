@@ -6,7 +6,7 @@ failures:
 
 ---- responses_api::router_side_rejections_are_structured stdout ----
 
-thread 'responses_api::router_side_rejections_are_structured' (9048) panicked at tests/proxy/responses_api.rs:212:9:
+thread 'responses_api::router_side_rejections_are_structured' (9047) panicked at tests/proxy/responses_api.rs:212:9:
 assertion `left == right` failed: {"model":"tiny","input":"x","previous_response_id":"resp_1"}
   left: 501
  right: 400

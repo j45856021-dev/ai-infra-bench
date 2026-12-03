@@ -6,7 +6,7 @@ failures:
 
 ---- responses_routing::responses_in_pd_mode_reach_both_sides_with_one_bootstrap_room stdout ----
 
-thread 'responses_routing::responses_in_pd_mode_reach_both_sides_with_one_bootstrap_room' (9311) panicked at tests/proxy/responses_routing.rs:139:5:
+thread 'responses_routing::responses_in_pd_mode_reach_both_sides_with_one_bootstrap_room' (9310) panicked at tests/proxy/responses_routing.rs:139:5:
 assertion `left == right` failed: stream=false
   left: 501
  right: 200

@@ -10,9 +10,9 @@
    Compiling anes v0.1.6
    Compiling criterion v0.5.1
    Compiling dirs v5.0.1
-   Compiling sglang-processor v0.1.0 (/opt/verify.9AxvqM/src/rust/sglang-processor)
-   Compiling sgl-router v0.1.0 (/opt/verify.9AxvqM/src/sgl-router)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 2m 02s
+   Compiling sglang-processor v0.1.0 (/opt/verify.FOJIhu/src/rust/sglang-processor)
+   Compiling sgl-router v0.1.0 (/opt/verify.FOJIhu/src/sgl-router)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2m 03s
 ok     responses_api::buffered_response_object
 ok     responses_api::streaming_event_sequence
 ok     responses_api::engine_error_is_rewrapped

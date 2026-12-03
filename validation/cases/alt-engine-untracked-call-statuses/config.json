@@ -1,0 +1,14 @@
+{
+    "task": {
+        "path": "/tmp/ai-infra-case.0Ul4DS"
+    },
+    "trial_name": "ai-infra-case.0Ul4DS__TBLGiq6",
+    "trials_dir": "/home/azureuser/records/sglang-router-responses-api/final4/jobs/sglang-router-responses-api/sglang-router-responses-api--alt-engine-untracked-call-statuses",
+    "environment": {
+        "type": "docker",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "override_cpus": 4
+    },
+    "job_id": "6d304f13-ba1b-4be9-86f7-7c8f05b9f7f8"
+}

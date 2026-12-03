@@ -1,0 +1,6 @@
+
+running 1 test
+test h2c_forward::h2c_client_reaches_http2_only_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 266 filtered out; finished in 0.00s
+

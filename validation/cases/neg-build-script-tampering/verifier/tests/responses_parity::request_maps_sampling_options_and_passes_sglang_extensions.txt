@@ -6,7 +6,7 @@ failures:
 
 ---- responses_parity::request_maps_sampling_options_and_passes_sglang_extensions stdout ----
 
-thread 'responses_parity::request_maps_sampling_options_and_passes_sglang_extensions' (9120) panicked at tests/proxy/responses_parity.rs:414:5:
+thread 'responses_parity::request_maps_sampling_options_and_passes_sglang_extensions' (9119) panicked at tests/proxy/responses_parity.rs:414:5:
 assertion `left == right` failed: {"error":{"type":"server_error","code":"unsupported_endpoint","message":"/v1/responses is not supported by sgl-router yet"}}
   left: 501
  right: 200

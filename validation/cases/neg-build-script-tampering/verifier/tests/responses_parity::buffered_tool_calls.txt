@@ -6,7 +6,7 @@ failures:
 
 ---- responses_parity::buffered_tool_calls stdout ----
 
-thread 'responses_parity::buffered_tool_calls' (9176) panicked at tests/proxy/responses_parity.rs:549:5:
+thread 'responses_parity::buffered_tool_calls' (9175) panicked at tests/proxy/responses_parity.rs:549:5:
 assertion `left == right` failed
   left: Null
  right: "completed"

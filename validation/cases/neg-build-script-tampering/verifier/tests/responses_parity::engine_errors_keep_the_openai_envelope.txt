@@ -6,7 +6,7 @@ failures:
 
 ---- responses_parity::engine_errors_keep_the_openai_envelope stdout ----
 
-thread 'responses_parity::engine_errors_keep_the_openai_envelope' (9149) panicked at tests/proxy/responses_parity.rs:469:5:
+thread 'responses_parity::engine_errors_keep_the_openai_envelope' (9148) panicked at tests/proxy/responses_parity.rs:469:5:
 assertion `left == right` failed
   left: 501
  right: 400

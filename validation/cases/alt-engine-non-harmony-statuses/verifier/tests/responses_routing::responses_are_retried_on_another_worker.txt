@@ -2,5 +2,5 @@
 running 1 test
 test responses_routing::responses_are_retried_on_another_worker ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 266 filtered out; finished in 0.47s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 266 filtered out; finished in 0.58s
 
