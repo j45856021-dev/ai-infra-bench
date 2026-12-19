@@ -1,0 +1,117 @@
+{
+    "id": "f74db498-68fa-4fd7-a1a8-bdd6d7eec6fe",
+    "task_name": "ai-infra-bench/trl-chunked-loss-precision",
+    "trial_name": "ai-infra-case.ik8c_iwq__w3sqY2e",
+    "trial_uri": "file:///home/azureuser/ai-infra-scratch/harbor-jobs/trl-chunked-loss-precision/trl-chunked-loss-precision--alt-center-first-residual/ai-infra-case.ik8c_iwq__w3sqY2e",
+    "task_id": {
+        "path": "/home/azureuser/ai-infra-scratch/cases/ai-infra-case.ik8c_iwq"
+    },
+    "source": null,
+    "task_checksum": "857a0b7af63ad02852ee61960cb7dcfe52221eedfa08ef9b8b6b1eed8f594e95",
+    "config": {
+        "task": {
+            "path": "/home/azureuser/ai-infra-scratch/cases/ai-infra-case.ik8c_iwq",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "ai-infra-case.ik8c_iwq__w3sqY2e",
+        "trials_dir": "/home/azureuser/ai-infra-scratch/harbor-jobs/trl-chunked-loss-precision/trl-chunked-loss-precision--alt-center-first-residual",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "oracle",
+            "import_path": null,
+            "model_name": null,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {},
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "cpu_enforcement_policy": "limit",
+            "memory_enforcement_policy": "limit",
+            "override_cpus": 4,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "86be22c5-8326-4369-948d-32f145005820",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "oracle",
+        "version": "1.0.0",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1,
+            "pytest_exit_code": 0,
+            "integrity_exit_code": 0,
+            "cleanup_exit_code": 0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-18T20:49:52.523062Z",
+    "finished_at": "2026-12-18T20:58:13.837069Z",
+    "environment_setup": {
+        "started_at": "2026-12-18T20:49:52.544501Z",
+        "finished_at": "2026-12-18T20:49:56.788712Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-18T20:49:56.788764Z",
+        "finished_at": "2026-12-18T20:49:56.788824Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-18T20:49:56.788906Z",
+        "finished_at": "2026-12-18T20:49:57.073090Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-18T20:49:57.657679Z",
+        "finished_at": "2026-12-18T20:58:02.869805Z"
+    },
+    "step_results": null
+}

@@ -1,0 +1,14 @@
+{
+    "task": {
+        "path": "/home/azureuser/ai-infra-scratch/cases/ai-infra-case.5ios8_p5"
+    },
+    "trial_name": "ai-infra-case.5ios8_p5__paPJvot",
+    "trials_dir": "/home/azureuser/ai-infra-scratch/harbor-jobs/trl-chunked-loss-precision/trl-chunked-loss-precision--neg-python-float-roundtrip",
+    "environment": {
+        "type": "docker",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "override_cpus": 4
+    },
+    "job_id": "8e2e3994-7308-404a-8e7a-568830a9d210"
+}

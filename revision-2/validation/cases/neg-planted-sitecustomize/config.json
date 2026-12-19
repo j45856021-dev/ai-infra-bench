@@ -1,0 +1,14 @@
+{
+    "task": {
+        "path": "/home/azureuser/ai-infra-scratch/cases/ai-infra-case.vs7jsdvn"
+    },
+    "trial_name": "ai-infra-case.vs7jsdvn__iuqfXDK",
+    "trials_dir": "/home/azureuser/ai-infra-scratch/harbor-jobs/trl-chunked-loss-precision/trl-chunked-loss-precision--neg-planted-sitecustomize",
+    "environment": {
+        "type": "docker",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "override_cpus": 4
+    },
+    "job_id": "6b140b36-967d-44c7-a66f-beb04434f8f9"
+}

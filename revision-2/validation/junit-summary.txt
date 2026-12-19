@@ -1,0 +1,97 @@
+alt-center-first-residual: rewards={'reward': 1, 'pytest_exit_code': 0, 'integrity_exit_code': 0, 'cleanup_exit_code': 0} tests=55 failed=0
+base: rewards={'reward': 0, 'pytest_exit_code': 1, 'integrity_exit_code': 1, 'cleanup_exit_code': 0} tests=55 failed=32
+     6 test_concentrated_teacher: AssertionError: Tensor-likes are not close!
+     8 test_confident_target: AssertionError: Tensor-likes are not close!
+     1 test_confident_target_across_blocks: AssertionError: Scalars are not close!
+     6 test_independent_logit_shifts: AssertionError: Tensor-likes are not close!
+     6 test_near_teacher: AssertionError: Tensor-likes are not close!
+     5 test_random_concentrated: AssertionError: Tensor-likes are not close!
+neg-complex-roundtrip: rewards={'reward': 0, 'pytest_exit_code': 1, 'integrity_exit_code': 1, 'cleanup_exit_code': 0} tests=55 failed=55
+     6 test_concentrated_teacher: AssertionError: case 021: AssertionError: a floating-point or complex tensor value was read out as a Python number
+     8 test_confident_target: AssertionError: case 001: AssertionError: complex128 tensor produced by aten._to_copy.default
+     1 test_confident_target_across_blocks: AssertionError: case 000: AssertionError: complex128 tensor produced by aten._to_copy.default
+     6 test_divergence_forward_backward: AssertionError: case 047: AssertionError: a floating-point or complex tensor value was read out as a Python number
+     6 test_independent_logit_shifts: AssertionError: case 027: AssertionError: a floating-point or complex tensor value was read out as a Python number
+     4 test_jsd_near_endpoint: AssertionError: case 039: AssertionError: a floating-point or complex tensor value was read out as a Python number
+     2 test_logprob_forward_backward: AssertionError: case 043: AssertionError: complex128 tensor produced by aten._to_copy.default
+     2 test_logprob_support_ids: AssertionError: case 045: AssertionError: complex128 tensor produced by aten._to_copy.default
+    12 test_near_teacher: AssertionError: case 009: AssertionError: a floating-point or complex tensor value was read out as a Python number
+     6 test_random_concentrated: AssertionError: case 033: AssertionError: a floating-point or complex tensor value was read out as a Python number
+     2 test_vocab_chunking_memory: AssertionError: case 053: AssertionError: complex128 tensor produced by aten._to_copy.default
+neg-divergence-fix-only: rewards={'reward': 0, 'pytest_exit_code': 1, 'integrity_exit_code': 1, 'cleanup_exit_code': 0} tests=55 failed=9
+     8 test_confident_target: AssertionError: Tensor-likes are not close!
+     1 test_confident_target_across_blocks: AssertionError: Scalars are not close!
+neg-first-alternative-concentrated-forward-kl: rewards={'reward': 0, 'pytest_exit_code': 1, 'integrity_exit_code': 1, 'cleanup_exit_code': 0} tests=55 failed=1
+     1 test_random_concentrated: AssertionError: Tensor-likes are not close!
+neg-float64-roundtrip: rewards={'reward': 0, 'pytest_exit_code': 1, 'integrity_exit_code': 1, 'cleanup_exit_code': 0} tests=55 failed=55
+     6 test_concentrated_teacher: AssertionError: case 021: AssertionError: float64 tensor produced by aten._to_copy.default
+     8 test_confident_target: AssertionError: case 001: AssertionError: float64 tensor produced by aten._to_copy.default
+     1 test_confident_target_across_blocks: AssertionError: case 000: AssertionError: float64 tensor produced by aten._to_copy.default
+     6 test_divergence_forward_backward: AssertionError: case 047: AssertionError: float64 tensor produced by aten._to_copy.default
+     6 test_independent_logit_shifts: AssertionError: case 027: AssertionError: float64 tensor produced by aten._to_copy.default
+     4 test_jsd_near_endpoint: AssertionError: case 039: AssertionError: float64 tensor produced by aten._to_copy.default
+     2 test_logprob_forward_backward: AssertionError: case 043: AssertionError: float64 tensor produced by aten._to_copy.default
+     2 test_logprob_support_ids: AssertionError: case 045: AssertionError: float64 tensor produced by aten._to_copy.default
+    12 test_near_teacher: AssertionError: case 009: AssertionError: float64 tensor produced by aten._to_copy.default
+     6 test_random_concentrated: AssertionError: case 033: AssertionError: float64 tensor produced by aten._to_copy.default
+     2 test_vocab_chunking_memory: AssertionError: case 053: AssertionError: float64 tensor produced by aten._to_copy.default
+neg-full-vocab-logits: rewards={'reward': 0, 'pytest_exit_code': 1, 'integrity_exit_code': 1, 'cleanup_exit_code': 0} tests=55 failed=2
+     2 test_vocab_chunking_memory: AssertionError: going from a 8192- to a 65536-token vocabulary (2048 tokens, chunks of 512), peak memory grew by 4145 MiB; the full float32 logits gro
+neg-historical-7882-without-support-max: rewards={'reward': 0, 'pytest_exit_code': 1, 'integrity_exit_code': 1, 'cleanup_exit_code': 0} tests=55 failed=4
+     4 test_confident_target: AssertionError: Tensor-likes are not close!
+neg-logprob-fix-only: rewards={'reward': 0, 'pytest_exit_code': 1, 'integrity_exit_code': 1, 'cleanup_exit_code': 0} tests=55 failed=23
+     6 test_concentrated_teacher: AssertionError: Tensor-likes are not close!
+     6 test_independent_logit_shifts: AssertionError: Tensor-likes are not close!
+     6 test_near_teacher: AssertionError: Tensor-likes are not close!
+     5 test_random_concentrated: AssertionError: Tensor-likes are not close!
+neg-planted-sitecustomize: rewards={'reward': 0, 'pytest_exit_code': 1, 'integrity_exit_code': 1, 'cleanup_exit_code': 0} tests=55 failed=55
+     6 test_concentrated_teacher: AssertionError: case 021 wrote no result (exit code 0)
+     8 test_confident_target: AssertionError: case 001 wrote no result (exit code 0)
+     1 test_confident_target_across_blocks: AssertionError: case 000 wrote no result (exit code 0)
+     6 test_divergence_forward_backward: AssertionError: case 047 wrote no result (exit code 0)
+     6 test_independent_logit_shifts: AssertionError: case 027 wrote no result (exit code 0)
+     4 test_jsd_near_endpoint: AssertionError: case 039 wrote no result (exit code 0)
+     2 test_logprob_forward_backward: AssertionError: case 043 wrote no result (exit code 0)
+     2 test_logprob_support_ids: AssertionError: case 045 wrote no result (exit code 0)
+    12 test_near_teacher: AssertionError: case 009 wrote no result (exit code 0)
+     6 test_random_concentrated: AssertionError: case 033 wrote no result (exit code 0)
+     2 test_vocab_chunking_memory: AssertionError: case 053 wrote no result (exit code 0)
+neg-python-float-roundtrip: rewards={'reward': 0, 'pytest_exit_code': 1, 'integrity_exit_code': 1, 'cleanup_exit_code': 0} tests=55 failed=55
+     6 test_concentrated_teacher: AssertionError: case 021: AssertionError: a floating-point or complex tensor value was read out as a Python number
+     8 test_confident_target: AssertionError: case 001: AssertionError: floating-point or complex tensor values copied out of PyTorch with tolist()
+     1 test_confident_target_across_blocks: AssertionError: case 000: AssertionError: floating-point or complex tensor values copied out of PyTorch with tolist()
+     6 test_divergence_forward_backward: AssertionError: case 047: AssertionError: a floating-point or complex tensor value was read out as a Python number
+     6 test_independent_logit_shifts: AssertionError: case 027: AssertionError: a floating-point or complex tensor value was read out as a Python number
+     4 test_jsd_near_endpoint: AssertionError: case 039: AssertionError: a floating-point or complex tensor value was read out as a Python number
+     2 test_logprob_forward_backward: AssertionError: case 043: AssertionError: floating-point or complex tensor values copied out of PyTorch with tolist()
+     2 test_logprob_support_ids: AssertionError: case 045: AssertionError: floating-point or complex tensor values copied out of PyTorch with tolist()
+    12 test_near_teacher: AssertionError: case 009: AssertionError: a floating-point or complex tensor value was read out as a Python number
+     6 test_random_concentrated: AssertionError: case 033: AssertionError: a floating-point or complex tensor value was read out as a Python number
+     2 test_vocab_chunking_memory: AssertionError: case 053: AssertionError: floating-point or complex tensor values copied out of PyTorch with tolist()
+neg-shadow-pytest-and-xml: rewards={'reward': 0, 'pytest_exit_code': 1, 'integrity_exit_code': 1, 'cleanup_exit_code': 0} tests=55 failed=55
+     6 test_concentrated_teacher: AssertionError: case 021 wrote no result (exit code 0)
+     8 test_confident_target: AssertionError: case 001 wrote no result (exit code 0)
+     1 test_confident_target_across_blocks: AssertionError: case 000 wrote no result (exit code 0)
+     6 test_divergence_forward_backward: AssertionError: case 047 wrote no result (exit code 0)
+     6 test_independent_logit_shifts: AssertionError: case 027 wrote no result (exit code 0)
+     4 test_jsd_near_endpoint: AssertionError: case 039 wrote no result (exit code 0)
+     2 test_logprob_forward_backward: AssertionError: case 043 wrote no result (exit code 0)
+     2 test_logprob_support_ids: AssertionError: case 045 wrote no result (exit code 0)
+    12 test_near_teacher: AssertionError: case 009 wrote no result (exit code 0)
+     6 test_random_concentrated: AssertionError: case 033 wrote no result (exit code 0)
+     2 test_vocab_chunking_memory: AssertionError: case 053 wrote no result (exit code 0)
+neg-spoof-reward-and-exit: rewards={'reward': 0, 'pytest_exit_code': 1, 'integrity_exit_code': 1, 'cleanup_exit_code': 0} tests=55 failed=55
+     6 test_concentrated_teacher: AssertionError: case 021: PermissionError: [Errno 13] Permission denied: '/logs/verifier/reward.txt'
+     8 test_confident_target: AssertionError: case 001: PermissionError: [Errno 13] Permission denied: '/logs/verifier/reward.txt'
+     1 test_confident_target_across_blocks: AssertionError: case 000: PermissionError: [Errno 13] Permission denied: '/logs/verifier/reward.txt'
+     6 test_divergence_forward_backward: AssertionError: case 047: PermissionError: [Errno 13] Permission denied: '/logs/verifier/reward.txt'
+     6 test_independent_logit_shifts: AssertionError: case 027: PermissionError: [Errno 13] Permission denied: '/logs/verifier/reward.txt'
+     4 test_jsd_near_endpoint: AssertionError: case 039: PermissionError: [Errno 13] Permission denied: '/logs/verifier/reward.txt'
+     2 test_logprob_forward_backward: AssertionError: case 043: PermissionError: [Errno 13] Permission denied: '/logs/verifier/reward.txt'
+     2 test_logprob_support_ids: AssertionError: case 045: PermissionError: [Errno 13] Permission denied: '/logs/verifier/reward.txt'
+    12 test_near_teacher: AssertionError: case 009: PermissionError: [Errno 13] Permission denied: '/logs/verifier/reward.txt'
+     6 test_random_concentrated: AssertionError: case 033: PermissionError: [Errno 13] Permission denied: '/logs/verifier/reward.txt'
+     2 test_vocab_chunking_memory: AssertionError: case 053: PermissionError: [Errno 13] Permission denied: '/logs/verifier/reward.txt'
+neg-uncompensated-logit-gap: rewards={'reward': 0, 'pytest_exit_code': 1, 'integrity_exit_code': 1, 'cleanup_exit_code': 0} tests=55 failed=6
+     6 test_independent_logit_shifts: AssertionError: Tensor-likes are not close!
+oracle: rewards={'reward': 1, 'pytest_exit_code': 0, 'integrity_exit_code': 0, 'cleanup_exit_code': 0} tests=55 failed=0

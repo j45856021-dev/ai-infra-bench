@@ -1,0 +1,8 @@
+regrade-run1-gpt-3N2RMyh: rewards={'reward': 0, 'pytest_exit_code': 1, 'integrity_exit_code': 1, 'cleanup_exit_code': 0} tests=55 failed=1
+     1 test_random_concentrated: AssertionError: Tensor-likes are not close!
+regrade-run2-gpt-bvx6K6w: rewards={'reward': 0, 'pytest_exit_code': 1, 'integrity_exit_code': 1, 'cleanup_exit_code': 0} tests=55 failed=1
+     1 test_random_concentrated: AssertionError: Tensor-likes are not close!
+regrade-run5-opus-dwkfNLt: rewards={'reward': 0, 'pytest_exit_code': 1, 'integrity_exit_code': 1, 'cleanup_exit_code': 0} tests=55 failed=1
+     1 test_random_concentrated: AssertionError: Tensor-likes are not close!
+regrade-run6-opus-xccUQkm: rewards={'reward': 0, 'pytest_exit_code': 1, 'integrity_exit_code': 1, 'cleanup_exit_code': 0} tests=55 failed=1
+     1 test_random_concentrated: AssertionError: Tensor-likes are not close!

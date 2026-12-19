@@ -1,0 +1,14 @@
+{
+    "task": {
+        "path": "/home/azureuser/ai-infra-scratch/cases/ai-infra-case.m8o9o903"
+    },
+    "trial_name": "ai-infra-case.m8o9o903__8MbtUQM",
+    "trials_dir": "/home/azureuser/ai-infra-scratch/harbor-jobs/trl-chunked-loss-precision/trl-chunked-loss-precision--oracle",
+    "environment": {
+        "type": "docker",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "override_cpus": 4
+    },
+    "job_id": "57cbbb0c-f2e2-405d-9844-20866a124fcf"
+}

@@ -1,0 +1,120 @@
+{
+    "id": "8a8c1748-a5ea-4b63-9b38-5bb6d6f608b0",
+    "task_name": "ai-infra-bench/trl-chunked-loss-precision",
+    "trial_name": "trl-chunked-loss-precision__Bnra9e3",
+    "trial_uri": "file:///home/azureuser/ai-infra-scratch/harbor-jobs/rollouts/trl-chunked-loss-precision--copilot-cli-upload--gpt-6.1-sol--high--x0.1--20261218-212627/trl-chunked-loss-precision__Bnra9e3",
+    "task_id": {
+        "path": "/home/azureuser/ai-infra-scratch/rollout-task/328494/trl-chunked-loss-precision"
+    },
+    "source": null,
+    "task_checksum": "d84035bdfe0cff0a00f5a906c4bff4f14e1bda2da1132e1f2945147333349cc0",
+    "config": {
+        "task": {
+            "path": "/home/azureuser/ai-infra-scratch/rollout-task/328494/trl-chunked-loss-precision",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "trl-chunked-loss-precision__Bnra9e3",
+        "trials_dir": "/home/azureuser/ai-infra-scratch/harbor-jobs/rollouts/trl-chunked-loss-precision--copilot-cli-upload--gpt-6.1-sol--high--x0.1--20261218-212627",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": 0.1,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": 1.0,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "tools.harbor_agents.copilot_upload:CopilotUpload",
+            "import_path": null,
+            "model_name": "gpt-6.1-sol",
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [
+                "api.github.com",
+                "api.enterprise.githubcopilot.com"
+            ],
+            "kwargs": {
+                "reasoning_effort": "high"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "cpu_enforcement_policy": "ignore",
+            "memory_enforcement_policy": "ignore",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "9387e5a4-a2e5-4b86-88ac-8f4b27be7107",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "copilot-cli-upload",
+        "version": "1.0.117",
+        "model_info": {
+            "name": "gpt-6.1-sol",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": 0,
+        "cost_usd": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": null,
+    "verifier_environment_mode": "shared",
+    "exception_info": {
+        "exception_type": "CancelledError",
+        "exception_message": "",
+        "exception_traceback": "Traceback (most recent call last):\n  File \"/usr/lib/python3.12/asyncio/runners.py\", line 194, in run\n    return runner.run(main)\n           ^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/asyncio/runners.py\", line 118, in run\n    return self._loop.run_until_complete(task)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/asyncio/base_events.py\", line 674, in run_until_complete\n    self.run_forever()\n  File \"/usr/lib/python3.12/asyncio/base_events.py\", line 641, in run_forever\n    self._run_once()\n  File \"/usr/lib/python3.12/asyncio/base_events.py\", line 1949, in _run_once\n    event_list = self._selector.select(timeout)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/selectors.py\", line 468, in select\n    fd_event_list = self._selector.poll(timeout, max_ev)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/harbor/lib/python3.12/site-packages/harbor/cli/jobs.py\", line 359, in _handle_sigterm\n    raise KeyboardInterrupt\nKeyboardInterrupt\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/opt/harbor/lib/python3.12/site-packages/harbor/trial/trial.py\", line 409, in run\n    await self._run()\n  File \"/opt/harbor/lib/python3.12/site-packages/harbor/trial/single_step.py\", line 41, in _run\n    await self._run_agent()\n  File \"/opt/harbor/lib/python3.12/site-packages/harbor/trial/single_step.py\", line 77, in _run_agent\n    await self._run_agent_phase(\n  File \"/opt/harbor/lib/python3.12/site-packages/harbor/trial/trial.py\", line 545, in _run_agent_phase\n    await asyncio.wait_for(\n  File \"/usr/lib/python3.12/asyncio/tasks.py\", line 520, in wait_for\n    return await fut\n           ^^^^^^^^^\n  File \"/opt/harbor/lib/python3.12/site-packages/harbor/agents/installed/base.py\", line 179, in wrapper\n    return await fn(self, instruction, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/harbor/lib/python3.12/site-packages/harbor/agents/installed/copilot_cli.py\", line 776, in run\n    await self.exec_as_agent(\n  File \"/opt/harbor/lib/python3.12/site-packages/harbor/agents/installed/base.py\", line 898, in exec_as_agent\n    return await self._exec(\n           ^^^^^^^^^^^^^^^^^\n  File \"/opt/harbor/lib/python3.12/site-packages/harbor/agents/installed/base.py\", line 849, in _exec\n    result = await environment.exec(\n             ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker.py\", line 1101, in exec\n    return await self._compose_exec(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker.py\", line 1178, in _compose_exec\n    return await self._run_docker_compose_command(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker.py\", line 649, in _run_docker_compose_command\n    result = await self._collect_buffered_output(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker.py\", line 679, in _collect_buffered_output\n    stdout_bytes, stderr_bytes = await process.communicate(input=stdin_data)\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/asyncio/subprocess.py\", line 201, in communicate\n    stdin, stdout, stderr = await tasks.gather(stdin, stdout, stderr)\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/asyncio/subprocess.py\", line 181, in _read_stream\n    output = await stream.read()\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/asyncio/streams.py\", line 706, in read\n    block = await self.read(self._limit)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/asyncio/streams.py\", line 713, in read\n    await self._wait_for_data('read')\n  File \"/usr/lib/python3.12/asyncio/streams.py\", line 545, in _wait_for_data\n    await self._waiter\nasyncio.exceptions.CancelledError\n",
+        "occurred_at": "2026-12-18T21:27:03.385737Z"
+    },
+    "started_at": "2026-12-18T21:26:28.804651Z",
+    "finished_at": "2026-12-18T21:27:14.933863Z",
+    "environment_setup": {
+        "started_at": "2026-12-18T21:26:28.825323Z",
+        "finished_at": "2026-12-18T21:26:34.192017Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-18T21:26:34.192065Z",
+        "finished_at": "2026-12-18T21:26:35.979772Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-18T21:26:35.979883Z",
+        "finished_at": "2026-12-18T21:27:03.044629Z"
+    },
+    "verifier": null,
+    "step_results": null
+}

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="55" time="357.815" timestamp="2026-12-19T00:25:15.123355+00:00" hostname="5ce935a9da2c"><testcase classname="test_head_loss_precision" name="test_confident_target_across_blocks" time="5.760" /><testcase classname="test_head_loss_precision" name="test_confident_target[False-2-dtype0]" time="5.280" /><testcase classname="test_head_loss_precision" name="test_confident_target[False-2-dtype1]" time="5.280" /><testcase classname="test_head_loss_precision" name="test_confident_target[False-4-dtype0]" time="5.280" /><testcase classname="test_head_loss_precision" name="test_confident_target[False-4-dtype1]" time="5.280" /><testcase classname="test_head_loss_precision" name="test_confident_target[True-2-dtype0]" time="5.330" /><testcase classname="test_head_loss_precision" name="test_confident_target[True-2-dtype1]" time="5.331" /><testcase classname="test_head_loss_precision" name="test_confident_target[True-4-dtype0]" time="5.381" /><testcase classname="test_head_loss_precision" name="test_confident_target[True-4-dtype1]" time="5.279" /><testcase classname="test_head_loss_precision" name="test_near_teacher[0.0-0.0-2]" time="5.328" /><testcase classname="test_head_loss_precision" name="test_near_teacher[0.0-0.0-4]" time="5.279" /><testcase classname="test_head_loss_precision" name="test_near_teacher[0.0-0.7-2]" time="5.329" /><testcase classname="test_head_loss_precision" name="test_near_teacher[0.0-0.7-4]" time="5.330" /><testcase classname="test_head_loss_precision" name="test_near_teacher[0.0-1.0-2]" time="5.329" /><testcase classname="test_head_loss_precision" name="test_near_teacher[0.0-1.0-4]" time="5.279" /><testcase classname="test_head_loss_precision" name="test_near_teacher[1e-07-0.0-2]" time="5.331" /><testcase classname="test_head_loss_precision" name="test_near_teacher[1e-07-0.0-4]" time="5.329" /><testcase classname="test_head_loss_precision" name="test_near_teacher[1e-07-0.7-2]" time="5.330" /><testcase classname="test_head_loss_precision" name="test_near_teacher[1e-07-0.7-4]" time="5.279" /><testcase classname="test_head_loss_precision" name="test_near_teacher[1e-07-1.0-2]" time="5.279" /><testcase classname="test_head_loss_precision" name="test_near_teacher[1e-07-1.0-4]" time="5.279" /><testcase classname="test_head_loss_precision" name="test_concentrated_teacher[0.0-2]" time="5.329" /><testcase classname="test_head_loss_precision" name="test_concentrated_teacher[0.0-4]" time="5.329" /><testcase classname="test_head_loss_precision" name="test_concentrated_teacher[0.7-2]" time="5.379" /><testcase classname="test_head_loss_precision" name="test_concentrated_teacher[0.7-4]" time="5.330" /><testcase classname="test_head_loss_precision" name="test_concentrated_teacher[1.0-2]" time="5.330" /><testcase classname="test_head_loss_precision" name="test_concentrated_teacher[1.0-4]" time="5.330" /><testcase classname="test_head_loss_precision" name="test_independent_logit_shifts[0.0-2]" time="5.280"><failure message="AssertionError: Tensor-likes are not close!&#10;&#10;Mismatched elements: 2 / 6 (33.3%)&#10;Greatest absolute difference: 2.526127365013592e-13 at index (0, 1) (up to 1e-13 allowed)&#10;Greatest relative difference: 2.5003662109375 at index (0, 1) (up to 1e-05 allowed)">chunk_size = 2, beta = 0.0
+
+    @pytest.mark.parametrize("chunk_size", [2, 4])
+    @pytest.mark.parametrize("beta", [0.0, 0.7, 1.0])
+    def test_independent_logit_shifts(chunk_size, beta):
+        epsilon = 2**-20
+        hidden = torch.eye(2)
+        student = torch.tensor([[32.0, -epsilon], [32.0, 0.0], [32.0, epsilon]])
+        teacher = torch.tensor([[-epsilon, 32.0], [0.0, 32.0], [epsilon, 32.0]])
+        result = _divergence_case(hidden, student, teacher, beta, chunk_size)
+        logits = student.double().t().requires_grad_()
+        reference = divergence_reference(logits.log_softmax(-1), teacher.double().t().log_softmax(-1), beta)
+        reference.backward()
+&gt;       torch.testing.assert_close(result.grads["student"].double().t(), logits.grad, atol=OFFSET_ATOL, rtol=RTOL)
+E       AssertionError: Tensor-likes are not close!
+E       
+E       Mismatched elements: 2 / 6 (33.3%)
+E       Greatest absolute difference: 2.526127365013592e-13 at index (0, 1) (up to 1e-13 allowed)
+E       Greatest relative difference: 2.5003662109375 at index (0, 1) (up to 1e-05 allowed)
+
+tests/test_head_loss_precision.py:343: AssertionError</failure></testcase><testcase classname="test_head_loss_precision" name="test_independent_logit_shifts[0.0-4]" time="5.329"><failure message="AssertionError: Tensor-likes are not close!&#10;&#10;Mismatched elements: 2 / 6 (33.3%)&#10;Greatest absolute difference: 2.526127365013592e-13 at index (0, 1) (up to 1e-13 allowed)&#10;Greatest relative difference: 2.5003662109375 at index (0, 1) (up to 1e-05 allowed)">chunk_size = 4, beta = 0.0
+
+    @pytest.mark.parametrize("chunk_size", [2, 4])
+    @pytest.mark.parametrize("beta", [0.0, 0.7, 1.0])
+    def test_independent_logit_shifts(chunk_size, beta):
+        epsilon = 2**-20
+        hidden = torch.eye(2)
+        student = torch.tensor([[32.0, -epsilon], [32.0, 0.0], [32.0, epsilon]])
+        teacher = torch.tensor([[-epsilon, 32.0], [0.0, 32.0], [epsilon, 32.0]])
+        result = _divergence_case(hidden, student, teacher, beta, chunk_size)
+        logits = student.double().t().requires_grad_()
+        reference = divergence_reference(logits.log_softmax(-1), teacher.double().t().log_softmax(-1), beta)
+        reference.backward()
+&gt;       torch.testing.assert_close(result.grads["student"].double().t(), logits.grad, atol=OFFSET_ATOL, rtol=RTOL)
+E       AssertionError: Tensor-likes are not close!
+E       
+E       Mismatched elements: 2 / 6 (33.3%)
+E       Greatest absolute difference: 2.526127365013592e-13 at index (0, 1) (up to 1e-13 allowed)
+E       Greatest relative difference: 2.5003662109375 at index (0, 1) (up to 1e-05 allowed)
+
+tests/test_head_loss_precision.py:343: AssertionError</failure></testcase><testcase classname="test_head_loss_precision" name="test_independent_logit_shifts[0.7-2]" time="5.329" /><testcase classname="test_head_loss_precision" name="test_independent_logit_shifts[0.7-4]" time="5.329" /><testcase classname="test_head_loss_precision" name="test_independent_logit_shifts[1.0-2]" time="5.329" /><testcase classname="test_head_loss_precision" name="test_independent_logit_shifts[1.0-4]" time="5.328" /><testcase classname="test_head_loss_precision" name="test_random_concentrated[False-0.0]" time="5.391"><failure message="AssertionError: Tensor-likes are not close!&#10;&#10;Mismatched elements: 8 / 208 (3.8%)&#10;Greatest absolute difference: 1.360204833670795e-15 at index (10, 7) (up to 1e-22 allowed)&#10;Greatest relative difference: 2.1269225021469147 at index (8, 6) (up to 0.0001 allowed)">beta = 0.0, same_token = False
+
+    @pytest.mark.parametrize("beta", [0.0, 0.5, 1.0])
+    @pytest.mark.parametrize("same_token", [False, True])
+    def test_random_concentrated(beta, same_token):
+        # Both distributions are dominated by tens of units, on different tokens or on the same one.
+        generator = torch.Generator().manual_seed(2026 + int(same_token))
+        rows, vocab = 16, 13
+        student = torch.randint(-8, 9, (rows, vocab), generator=generator).float() / 4
+        teacher = torch.randint(-8, 9, (rows, vocab), generator=generator).float() / 4
+        student_gap, teacher_gap = (25.0, 35.0) if same_token else (20.0, 20.0)
+        for row in range(rows):
+            i = int(torch.randint(0, vocab, (1,), generator=generator))
+            j = i if same_token else int(torch.randint(0, vocab, (1,), generator=generator))
+            student[row, i] += student_gap
+            teacher[row, j] += teacher_gap
+        result = _divergence_case(torch.eye(rows), student.t().contiguous(), teacher.t().contiguous(), beta, 4)
+        reference = torch.tensor(
+            [exact_divergence_grad(student[row].tolist(), teacher[row].tolist(), beta) for row in range(rows)],
+            dtype=torch.float64,
+        )
+&gt;       torch.testing.assert_close(
+            result.grads["student"].double().t(), reference, atol=CONCENTRATED_ATOL, rtol=CONCENTRATED_RTOL
+        )
+E       AssertionError: Tensor-likes are not close!
+E       
+E       Mismatched elements: 8 / 208 (3.8%)
+E       Greatest absolute difference: 1.360204833670795e-15 at index (10, 7) (up to 1e-22 allowed)
+E       Greatest relative difference: 2.1269225021469147 at index (8, 6) (up to 0.0001 allowed)
+
+tests/test_head_loss_precision.py:389: AssertionError</failure></testcase><testcase classname="test_head_loss_precision" name="test_random_concentrated[False-0.5]" time="5.445" /><testcase classname="test_head_loss_precision" name="test_random_concentrated[False-1.0]" time="5.391" /><testcase classname="test_head_loss_precision" name="test_random_concentrated[True-0.0]" time="5.390" /><testcase classname="test_head_loss_precision" name="test_random_concentrated[True-0.5]" time="5.395" /><testcase classname="test_head_loss_precision" name="test_random_concentrated[True-1.0]" time="5.392" /><testcase classname="test_head_loss_precision" name="test_jsd_near_endpoint[1e-06-1]" time="5.328" /><testcase classname="test_head_loss_precision" name="test_jsd_near_endpoint[1e-06-2]" time="5.329" /><testcase classname="test_head_loss_precision" name="test_jsd_near_endpoint[0.999999-1]" time="5.328" /><testcase classname="test_head_loss_precision" name="test_jsd_near_endpoint[0.999999-2]" time="5.279" /><testcase classname="test_head_loss_precision" name="test_logprob_forward_backward[1.0]" time="5.340" /><testcase classname="test_head_loss_precision" name="test_logprob_forward_backward[0.7]" time="5.337" /><testcase classname="test_head_loss_precision" name="test_logprob_support_ids[1.0-None]" time="5.339" /><testcase classname="test_head_loss_precision" name="test_logprob_support_ids[0.5-30.0]" time="5.391" /><testcase classname="test_head_loss_precision" name="test_divergence_forward_backward[16-0.0]" time="5.382" /><testcase classname="test_head_loss_precision" name="test_divergence_forward_backward[16-0.5]" time="5.380" /><testcase classname="test_head_loss_precision" name="test_divergence_forward_backward[16-1.0]" time="5.382" /><testcase classname="test_head_loss_precision" name="test_divergence_forward_backward[128-0.0]" time="5.331" /><testcase classname="test_head_loss_precision" name="test_divergence_forward_backward[128-0.5]" time="5.382" /><testcase classname="test_head_loss_precision" name="test_divergence_forward_backward[128-1.0]" time="5.282" /><testcase classname="test_head_loss_precision" name="test_vocab_chunking_memory[logprob]" time="19.864" /><testcase classname="test_head_loss_precision" name="test_vocab_chunking_memory[divergence]" time="53.565" /></testsuite></testsuites>

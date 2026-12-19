@@ -1,0 +1,129 @@
+{
+    "id": "248dc739-028e-41b7-be57-0723c57b8d88",
+    "task_name": "ai-infra-bench/trl-chunked-loss-precision",
+    "trial_name": "trl-chunked-loss-precision__Mv9SsmC",
+    "trial_uri": "file:///home/azureuser/ai-infra-scratch/harbor-jobs/rollouts/trl-chunked-loss-precision--claude-code-upload--claude-opus-5-5--high--x0.1--20261218-232458/trl-chunked-loss-precision__Mv9SsmC",
+    "task_id": {
+        "path": "/home/azureuser/ai-infra-scratch/rollout-task/486004/trl-chunked-loss-precision"
+    },
+    "source": null,
+    "task_checksum": "d84035bdfe0cff0a00f5a906c4bff4f14e1bda2da1132e1f2945147333349cc0",
+    "config": {
+        "task": {
+            "path": "/home/azureuser/ai-infra-scratch/rollout-task/486004/trl-chunked-loss-precision",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "trl-chunked-loss-precision__Mv9SsmC",
+        "trials_dir": "/home/azureuser/ai-infra-scratch/harbor-jobs/rollouts/trl-chunked-loss-precision--claude-code-upload--claude-opus-5-5--high--x0.1--20261218-232458",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": 0.1,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": 1.0,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "tools.harbor_agents.claude_upload:ClaudeCodeUpload",
+            "import_path": null,
+            "model_name": "claude-opus-5-5",
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [
+                "172.17.0.1"
+            ],
+            "kwargs": {
+                "reasoning_effort": "high"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "cpu_enforcement_policy": "ignore",
+            "memory_enforcement_policy": "ignore",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "eecc3ff2-77b6-4968-a7a0-a1432e982210",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "claude-code-upload",
+        "version": "2.1.332",
+        "model_info": {
+            "name": "claude-opus-5-5",
+            "provider": "anthropic"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 12706918,
+        "n_cache_tokens": 11836294,
+        "n_output_tokens": 326608,
+        "cost_usd": 13.252374800000002,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0,
+            "pytest_exit_code": 1,
+            "integrity_exit_code": 1,
+            "cleanup_exit_code": 0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": {
+        "exception_type": "AgentTimeoutError",
+        "exception_message": "Agent execution timed out after 3600.0 seconds",
+        "exception_traceback": "Traceback (most recent call last):\n  File \"/usr/lib/python3.12/asyncio/tasks.py\", line 520, in wait_for\n    return await fut\n           ^^^^^^^^^\n  File \"/opt/harbor/lib/python3.12/site-packages/harbor/agents/installed/base.py\", line 179, in wrapper\n    return await fn(self, instruction, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/harbor/lib/python3.12/site-packages/harbor/agents/installed/claude_code.py\", line 1891, in run\n    await self.exec_as_agent(\n  File \"/opt/harbor/lib/python3.12/site-packages/harbor/agents/installed/base.py\", line 898, in exec_as_agent\n    return await self._exec(\n           ^^^^^^^^^^^^^^^^^\n  File \"/opt/harbor/lib/python3.12/site-packages/harbor/agents/installed/base.py\", line 849, in _exec\n    result = await environment.exec(\n             ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker.py\", line 1101, in exec\n    return await self._compose_exec(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker.py\", line 1178, in _compose_exec\n    return await self._run_docker_compose_command(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker.py\", line 649, in _run_docker_compose_command\n    result = await self._collect_buffered_output(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker.py\", line 679, in _collect_buffered_output\n    stdout_bytes, stderr_bytes = await process.communicate(input=stdin_data)\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/asyncio/subprocess.py\", line 201, in communicate\n    stdin, stdout, stderr = await tasks.gather(stdin, stdout, stderr)\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/asyncio/subprocess.py\", line 181, in _read_stream\n    output = await stream.read()\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/asyncio/streams.py\", line 706, in read\n    block = await self.read(self._limit)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/asyncio/streams.py\", line 713, in read\n    await self._wait_for_data('read')\n  File \"/usr/lib/python3.12/asyncio/streams.py\", line 545, in _wait_for_data\n    await self._waiter\nasyncio.exceptions.CancelledError\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/opt/harbor/lib/python3.12/site-packages/harbor/trial/trial.py\", line 545, in _run_agent_phase\n    await asyncio.wait_for(\n  File \"/usr/lib/python3.12/asyncio/tasks.py\", line 519, in wait_for\n    async with timeouts.timeout(timeout):\n  File \"/usr/lib/python3.12/asyncio/timeouts.py\", line 115, in __aexit__\n    raise TimeoutError from exc_val\nTimeoutError\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/opt/harbor/lib/python3.12/site-packages/harbor/trial/single_step.py\", line 77, in _run_agent\n    await self._run_agent_phase(\n  File \"/opt/harbor/lib/python3.12/site-packages/harbor/trial/trial.py\", line 554, in _run_agent_phase\n    raise AgentTimeoutError(\nharbor.trial.errors.AgentTimeoutError: Agent execution timed out after 3600.0 seconds\n",
+        "occurred_at": "2026-12-19T00:25:10.979847Z"
+    },
+    "started_at": "2026-12-18T23:24:59.862839Z",
+    "finished_at": "2026-12-19T00:31:24.448959Z",
+    "environment_setup": {
+        "started_at": "2026-12-18T23:24:59.883823Z",
+        "finished_at": "2026-12-18T23:25:05.379250Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-18T23:25:05.379321Z",
+        "finished_at": "2026-12-18T23:25:06.756851Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-18T23:25:06.756995Z",
+        "finished_at": "2026-12-19T00:25:10.976824Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-19T00:25:14.414712Z",
+        "finished_at": "2026-12-19T00:31:13.465367Z"
+    },
+    "step_results": null
+}

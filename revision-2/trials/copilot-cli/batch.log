@@ -1,0 +1,22 @@
+2026-12-18T21:14:49Z START gpt-6.1-sol:high:3 spent=0
+2026-12-18T21:20:09Z live gpt-6.1-sol:high:3 premium=-1
+2026-12-18T21:25:10Z live gpt-6.1-sol:high:3 premium=-1
+2026-12-18T21:26:13Z START gpt-6.1-sol:high:3 spent=0
+2026-12-18T21:28:08Z NOTE operator error: chain v1 (pid 274860) started GPT batch pid 311969 at 21:15:03 (job ...x0.1--20261218-211503, trial f3Ct6zt) right after the matrix ended at 21:14:42; killing chain v1 at 21:25:59 left that batch running. Chain v2 then started a second GPT batch at 21:26:13 (job ...x0.1--20261218-212627, trial Bnra9e3), interrupted by the operator at 21:27:03 after about 30 s of agent work (4 model calls, 14 tool calls); not counted. Gateway setup and a short path test ran on the host between 21:21 and 21:25, during trial f3Ct6zt.
+2026-12-18T21:30:11Z live gpt-6.1-sol:high:3 premium=-1
+2026-12-18T21:35:12Z live gpt-6.1-sol:high:3 premium=-1
+2026-12-18T21:40:13Z live gpt-6.1-sol:high:3 premium=-1
+2026-12-18T21:45:14Z live gpt-6.1-sol:high:3 premium=1
+2026-12-18T21:46:34Z END gpt-6.1-sol:high:3 rc=0 cost=1 spent=1 killed=0
+2026-12-18T21:46:34Z START gpt-6.1-sol:high:3 spent=1
+2026-12-18T21:51:55Z live gpt-6.1-sol:high:3 premium=-1
+2026-12-18T21:56:55Z live gpt-6.1-sol:high:3 premium=-1
+2026-12-18T22:01:56Z live gpt-6.1-sol:high:3 premium=-1
+2026-12-18T22:06:57Z live gpt-6.1-sol:high:3 premium=-1
+2026-12-18T22:11:58Z live gpt-6.1-sol:high:3 premium=-1
+2026-12-18T22:16:59Z live gpt-6.1-sol:high:3 premium=-1
+2026-12-18T22:22:00Z live gpt-6.1-sol:high:3 premium=-1
+2026-12-18T22:27:01Z live gpt-6.1-sol:high:3 premium=-1
+2026-12-18T22:32:02Z live gpt-6.1-sol:high:3 premium=1
+2026-12-18T22:35:03Z END gpt-6.1-sol:high:3 rc=0 cost=1 spent=2 killed=0
+BATCHDONE

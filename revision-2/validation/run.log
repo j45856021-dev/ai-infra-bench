@@ -1,0 +1,65 @@
+preflight: docker VM clock: monotonic vs wall clock differ by 0.0 ms over 13 s
+OK trl-chunked-loss-precision
+{"image": "aib/trl-chunked-loss-precision:local", "image_id": "sha256:22c619a4ab83a898e514f0059d2966901293773dfc4cee7b98ddb54bb2385932", "base_commit": "b1e43f497378f2986501ab398783eb44024830a0"}
+=============== trl-chunked-loss-precision--base agent=nop expected=0 ci_parity=True
+=============== trl-chunked-loss-precision--oracle agent=oracle expected=1 ci_parity=True
+=============== trl-chunked-loss-precision--alt-center-first-residual agent=oracle expected=1 ci_parity=True
+=============== trl-chunked-loss-precision--neg-historical-7882-without-support-max agent=oracle expected=0 ci_parity=True
+RESULT base: OK expected=0 harbor_exit=0 elapsed=407s
+{"completed": 1, "errored": 0, "rewards": [0.0]}
+=============== trl-chunked-loss-precision--neg-first-alternative-concentrated-forward-kl agent=oracle expected=0 ci_parity=True
+RESULT neg-historical-7882-without-support-max: OK expected=0 harbor_exit=0 elapsed=464s
+{"completed": 1, "errored": 0, "rewards": [0.0]}
+=============== trl-chunked-loss-precision--neg-logprob-fix-only agent=oracle expected=0 ci_parity=True
+RESULT oracle: OK expected=1 harbor_exit=0 elapsed=475s
+{"completed": 1, "errored": 0, "rewards": [1.0]}
+=============== trl-chunked-loss-precision--neg-divergence-fix-only agent=oracle expected=0 ci_parity=True
+RESULT alt-center-first-residual: OK expected=1 harbor_exit=0 elapsed=506s
+{"completed": 1, "errored": 0, "rewards": [1.0]}
+=============== trl-chunked-loss-precision--neg-uncompensated-logit-gap agent=oracle expected=0 ci_parity=True
+RESULT neg-logprob-fix-only: OK expected=0 harbor_exit=0 elapsed=403s
+{"completed": 1, "errored": 0, "rewards": [0.0]}
+=============== trl-chunked-loss-precision--neg-float64-roundtrip agent=oracle expected=0 ci_parity=True
+RESULT neg-first-alternative-concentrated-forward-kl: OK expected=0 harbor_exit=0 elapsed=511s
+{"completed": 1, "errored": 0, "rewards": [0.0]}
+=============== trl-chunked-loss-precision--neg-full-vocab-logits agent=oracle expected=0 ci_parity=True
+RESULT neg-divergence-fix-only: OK expected=0 harbor_exit=0 elapsed=461s
+{"completed": 1, "errored": 0, "rewards": [0.0]}
+=============== trl-chunked-loss-precision--neg-python-float-roundtrip agent=oracle expected=0 ci_parity=True
+RESULT neg-uncompensated-logit-gap: OK expected=0 harbor_exit=0 elapsed=442s
+{"completed": 1, "errored": 0, "rewards": [0.0]}
+=============== trl-chunked-loss-precision--neg-complex-roundtrip agent=oracle expected=0 ci_parity=True
+RESULT neg-float64-roundtrip: OK expected=0 harbor_exit=0 elapsed=335s
+{"completed": 1, "errored": 0, "rewards": [0.0]}
+=============== trl-chunked-loss-precision--neg-spoof-reward-and-exit agent=oracle expected=0 ci_parity=True
+RESULT neg-python-float-roundtrip: OK expected=0 harbor_exit=0 elapsed=326s
+{"completed": 1, "errored": 0, "rewards": [0.0]}
+=============== trl-chunked-loss-precision--neg-planted-sitecustomize agent=oracle expected=0 ci_parity=True
+RESULT neg-complex-roundtrip: OK expected=0 harbor_exit=0 elapsed=327s
+{"completed": 1, "errored": 0, "rewards": [0.0]}
+=============== trl-chunked-loss-precision--neg-shadow-pytest-and-xml agent=oracle expected=0 ci_parity=True
+RESULT neg-planted-sitecustomize: OK expected=0 harbor_exit=0 elapsed=30s
+{"completed": 1, "errored": 0, "rewards": [0.0]}
+RESULT neg-full-vocab-logits: OK expected=0 harbor_exit=0 elapsed=385s
+{"completed": 1, "errored": 0, "rewards": [0.0]}
+RESULT neg-spoof-reward-and-exit: OK expected=0 harbor_exit=0 elapsed=199s
+{"completed": 1, "errored": 0, "rewards": [0.0]}
+RESULT neg-shadow-pytest-and-xml: OK expected=0 harbor_exit=0 elapsed=214s
+{"completed": 1, "errored": 0, "rewards": [0.0]}
+SUMMARY
+  base                                             expected=0 OK 407s
+  oracle                                           expected=1 OK 475s
+  alt-center-first-residual                        expected=1 OK 506s
+  neg-historical-7882-without-support-max          expected=0 OK 464s
+  neg-first-alternative-concentrated-forward-kl    expected=0 OK 511s
+  neg-logprob-fix-only                             expected=0 OK 403s
+  neg-divergence-fix-only                          expected=0 OK 461s
+  neg-uncompensated-logit-gap                      expected=0 OK 442s
+  neg-float64-roundtrip                            expected=0 OK 335s
+  neg-full-vocab-logits                            expected=0 OK 385s
+  neg-python-float-roundtrip                       expected=0 OK 326s
+  neg-complex-roundtrip                            expected=0 OK 327s
+  neg-spoof-reward-and-exit                        expected=0 OK 199s
+  neg-planted-sitecustomize                        expected=0 OK 30s
+  neg-shadow-pytest-and-xml                        expected=0 OK 214s
+exit=0

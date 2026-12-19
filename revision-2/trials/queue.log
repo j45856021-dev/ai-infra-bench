@@ -1,0 +1,29 @@
+2026-12-18T21:06:49Z chain start (pid 274860)
+2026-12-18T21:14:49Z matrix matched every case
+2026-12-18T21:14:49Z docker containers before gpt: 0
+2026-12-18T21:14:49Z GPT-6.1-sol x2 start
+2026-12-18T21:25:58Z old chain (pid 274860) stopped before the matrix ended; replaced by rev2-chain-v2.sh (Opus through the Copilot gateway)
+2026-12-18T21:26:12Z chain start (pid 328426)
+2026-12-18T21:26:12Z matrix matched every case
+2026-12-18T21:26:12Z docker containers before gpt: 2
+2026-12-18T21:26:13Z GPT-6.1-sol x2 start
+2026-12-18T21:28:08Z NOTE operator error: chain v1 (pid 274860) started GPT batch pid 311969 at 21:15:03 (job ...x0.1--20261218-211503, trial f3Ct6zt) right after the matrix ended at 21:14:42; killing chain v1 at 21:25:59 left that batch running. Chain v2 then started a second GPT batch at 21:26:13 (job ...x0.1--20261218-212627, trial Bnra9e3), interrupted by the operator at 21:27:03 after about 30 s of agent work (4 model calls, 14 tool calls); not counted. Gateway setup and a short path test ran on the host between 21:21 and 21:25, during trial f3Ct6zt.
+2026-12-18T21:28:08Z chain v3 start (pid 334535); waiting for the running GPT batch (pid 311969) to finish
+2026-12-18T21:46:34Z END gpt-6.1-sol:high:3 rc=0 cost=1 spent=1 killed=0
+2026-12-18T22:35:03Z END gpt-6.1-sol:high:3 rc=0 cost=1 spent=2 killed=0
+2026-12-18T22:35:08Z GPT-6.1-sol x2 end (batch pid 311969 exited)
+2026-12-18T22:35:09Z docker containers before opus-1: 0
+2026-12-18T22:35:10Z Opus 5.5 run 1 start
+2026-12-18T23:24:42Z END claude-opus-5-5:high rc=0
+2026-12-18T23:24:43Z Opus 5.5 run 1 end
+2026-12-18T23:24:43Z docker containers before opus-2: 0
+2026-12-18T23:24:44Z Opus 5.5 run 2 start
+2026-12-19T00:31:26Z END claude-opus-5-5:high rc=0
+2026-12-19T00:31:26Z Opus 5.5 run 2 end
+2026-12-19T00:31:26Z docker containers before regrade: 0
+2026-12-19T00:31:26Z regrade start
+2026-12-19T00:46:25Z regrade end (exit=0)
+2026-12-19T00:46:25Z docker containers before probe: 0
+2026-12-19T00:53:24Z probe base end (exit=0)
+2026-12-19T01:02:17Z probe oracle end (exit=0)
+2026-12-19T01:02:17Z CHAIN DONE

@@ -1,0 +1,14 @@
+{
+    "task": {
+        "path": "/home/azureuser/regrade-scratch/cases/ai-infra-case.bwd7l6_2"
+    },
+    "trial_name": "ai-infra-case.bwd7l6_2__QV2F8Gg",
+    "trials_dir": "/home/azureuser/regrade-scratch/harbor-jobs/trl-chunked-loss-precision/trl-chunked-loss-precision--regrade-run2-gpt-bvx6K6w",
+    "environment": {
+        "type": "docker",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "override_cpus": 4
+    },
+    "job_id": "e4c1a13e-d818-4552-a4b9-74eab99f37c5"
+}

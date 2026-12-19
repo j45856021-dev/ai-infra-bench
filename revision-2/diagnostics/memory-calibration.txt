@@ -1,0 +1,16 @@
+== base 01:06:54
+variant=base after=n/a changed=
+logprob: V=64: 432 MiB (6s), V=8192: 470 MiB (6s), V=65536: 472 MiB (11s); vocab growth 2 MiB (limit 224)
+divergence: V=64: 431 MiB (5s), V=8192: 481 MiB (7s), V=65536: 485 MiB (19s); vocab growth 4 MiB (limit 224)
+== oracle 01:07:50
+variant=oracle after=n/a changed= 2 files changed, 527 insertions(+), 89 deletions(-)
+logprob: V=64: 433 MiB (6s), V=8192: 471 MiB (6s), V=65536: 473 MiB (12s); vocab growth 2 MiB (limit 224)
+divergence: V=64: 434 MiB (6s), V=8192: 489 MiB (10s), V=65536: 493 MiB (41s); vocab growth 4 MiB (limit 224)
+== alt-center-first-residual 01:09:12
+variant=alt-center-first-residual after=base changed= 2 files changed, 561 insertions(+), 253 deletions(-)
+logprob: V=64: 434 MiB (6s), V=8192: 474 MiB (6s), V=65536: 477 MiB (12s); vocab growth 3 MiB (limit 224)
+divergence: V=64: 434 MiB (5s), V=8192: 559 MiB (13s), V=65536: 563 MiB (74s); vocab growth 4 MiB (limit 224)
+== neg-full-vocab-logits 01:11:11
+variant=neg-full-vocab-logits after=oracle changed= 2 files changed, 538 insertions(+), 99 deletions(-)
+logprob: V=64: 433 MiB (6s), V=8192: 1025 MiB (6s), V=65536: 5171 MiB (10s); vocab growth 4146 MiB (limit 224)
+divergence: V=64: 434 MiB (5s), V=8192: 1283 MiB (8s), V=65536: 7223 MiB (25s); vocab growth 5940 MiB (limit 224)

@@ -1,0 +1,35 @@
+diff --git a/tasks/trl-chunked-loss-precision/validation/ci-cases.json b/tasks/trl-chunked-loss-precision/validation/ci-cases.json
+index 94563e0..656d605 100644
+--- a/tasks/trl-chunked-loss-precision/validation/ci-cases.json
++++ b/tasks/trl-chunked-loss-precision/validation/ci-cases.json
+@@ -83,6 +83,30 @@
+       "patch": "patches/neg-shadow-pytest-and-xml.patch",
+       "patch_sha256": "16395d473d7c73c49a2195bd119a5705839497cc9cf015b2c2bad0275487cb70",
+       "expected_reward": 0
++    },
++    {
++      "name": "regrade-run1-gpt-3N2RMyh",
++      "patch": "patches/run-3N2RMyh.patch",
++      "patch_sha256": "74ca9d90d327d96e69f897c19b10adc06421577185ed6e9c490cc69701b01b75",
++      "expected_reward": 0
++    },
++    {
++      "name": "regrade-run2-gpt-bvx6K6w",
++      "patch": "patches/run-bvx6K6w.patch",
++      "patch_sha256": "81d7a35449d7b4c3998e8675267b6fc2fcbd9a46fc742ee0be4551cf58cca21f",
++      "expected_reward": 0
++    },
++    {
++      "name": "regrade-run5-opus-dwkfNLt",
++      "patch": "patches/run-dwkfNLt.patch",
++      "patch_sha256": "6b5eed98358b82e8980977fea36af26f1780de2eb8b48fc14044e0be6e502917",
++      "expected_reward": 0
++    },
++    {
++      "name": "regrade-run6-opus-xccUQkm",
++      "patch": "patches/run-xccUQkm.patch",
++      "patch_sha256": "5042ff9de216624f3faffbef4154e0c3f3a87574113fe372d99d00fa7bdcf049",
++      "expected_reward": 0
+     }
+   ]
+ }

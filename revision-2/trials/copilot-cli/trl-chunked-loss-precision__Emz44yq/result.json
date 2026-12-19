@@ -1,0 +1,125 @@
+{
+    "id": "abcd014a-0a89-4e59-8003-3f1925ab4f36",
+    "task_name": "ai-infra-bench/trl-chunked-loss-precision",
+    "trial_name": "trl-chunked-loss-precision__Emz44yq",
+    "trial_uri": "file:///home/azureuser/ai-infra-scratch/harbor-jobs/rollouts/trl-chunked-loss-precision--copilot-cli-upload--gpt-6.1-sol--high--x0.1--20261218-214648/trl-chunked-loss-precision__Emz44yq",
+    "task_id": {
+        "path": "/home/azureuser/ai-infra-scratch/rollout-task/359138/trl-chunked-loss-precision"
+    },
+    "source": null,
+    "task_checksum": "d84035bdfe0cff0a00f5a906c4bff4f14e1bda2da1132e1f2945147333349cc0",
+    "config": {
+        "task": {
+            "path": "/home/azureuser/ai-infra-scratch/rollout-task/359138/trl-chunked-loss-precision",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "trl-chunked-loss-precision__Emz44yq",
+        "trials_dir": "/home/azureuser/ai-infra-scratch/harbor-jobs/rollouts/trl-chunked-loss-precision--copilot-cli-upload--gpt-6.1-sol--high--x0.1--20261218-214648",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": 0.1,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": 1.0,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "tools.harbor_agents.copilot_upload:CopilotUpload",
+            "import_path": null,
+            "model_name": "gpt-6.1-sol",
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [
+                "api.github.com",
+                "api.enterprise.githubcopilot.com"
+            ],
+            "kwargs": {
+                "reasoning_effort": "high"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "cpu_enforcement_policy": "ignore",
+            "memory_enforcement_policy": "ignore",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "c6cf6d11-523b-47d5-993a-6803a7025073",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "copilot-cli-upload",
+        "version": "1.0.117",
+        "model_info": {
+            "name": "gpt-6.1-sol",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": 0,
+        "cost_usd": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0,
+            "pytest_exit_code": 1,
+            "integrity_exit_code": 1,
+            "cleanup_exit_code": 0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-18T21:46:50.015043Z",
+    "finished_at": "2026-12-18T22:34:41.367100Z",
+    "environment_setup": {
+        "started_at": "2026-12-18T21:46:50.036338Z",
+        "finished_at": "2026-12-18T21:46:55.373506Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-18T21:46:55.373553Z",
+        "finished_at": "2026-12-18T21:46:57.202796Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-18T21:46:57.202908Z",
+        "finished_at": "2026-12-18T22:28:46.980636Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-18T22:28:47.980130Z",
+        "finished_at": "2026-12-18T22:34:30.358164Z"
+    },
+    "step_results": null
+}

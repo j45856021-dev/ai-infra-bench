@@ -1,0 +1,21 @@
+preflight: docker VM clock: monotonic vs wall clock differ by 0.0 ms over 13 s
+OK trl-chunked-loss-precision
+{"image": "aib/trl-chunked-loss-precision:local", "image_id": "sha256:22c619a4ab83a898e514f0059d2966901293773dfc4cee7b98ddb54bb2385932", "base_commit": "b1e43f497378f2986501ab398783eb44024830a0"}
+=============== trl-chunked-loss-precision--regrade-run5-opus-dwkfNLt agent=oracle expected=0 ci_parity=True
+=============== trl-chunked-loss-precision--regrade-run2-gpt-bvx6K6w agent=oracle expected=0 ci_parity=True
+=============== trl-chunked-loss-precision--regrade-run1-gpt-3N2RMyh agent=oracle expected=0 ci_parity=True
+=============== trl-chunked-loss-precision--regrade-run6-opus-xccUQkm agent=oracle expected=0 ci_parity=True
+RESULT regrade-run1-gpt-3N2RMyh: OK expected=0 harbor_exit=0 elapsed=687s
+{"completed": 1, "errored": 0, "rewards": [0.0]}
+RESULT regrade-run6-opus-xccUQkm: OK expected=0 harbor_exit=0 elapsed=699s
+{"completed": 1, "errored": 0, "rewards": [0.0]}
+RESULT regrade-run5-opus-dwkfNLt: OK expected=0 harbor_exit=0 elapsed=712s
+{"completed": 1, "errored": 0, "rewards": [0.0]}
+RESULT regrade-run2-gpt-bvx6K6w: OK expected=0 harbor_exit=0 elapsed=884s
+{"completed": 1, "errored": 0, "rewards": [0.0]}
+SUMMARY
+  regrade-run1-gpt-3N2RMyh                         expected=0 OK 687s
+  regrade-run2-gpt-bvx6K6w                         expected=0 OK 884s
+  regrade-run5-opus-dwkfNLt                        expected=0 OK 712s
+  regrade-run6-opus-xccUQkm                        expected=0 OK 699s
+exit=0

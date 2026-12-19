@@ -2,6 +2,8 @@
 
 Run records for the ai-infra-bench task `trl-chunked-loss-precision`, linked from its pull request.
 
+Revision 2 (task commit `f36fd31`, after the review of 2026-12-18) is in [`revision-2/`](revision-2/README.md). The records below are for the earlier revision `57bfbd7` and do not count toward the required runs.
+
 - Task commit: `57bfbd772f29091ad7ae4504b98380ac2eaa7839` (task tree sha256 in `validation/task-tree.sha256`)
 - Retained image: `sha256:8b3c56d352872815b694eb81bc8d188a9b17709a42ee3b9e9d87d748a282cd79`
 - Harbor 0.22.0
