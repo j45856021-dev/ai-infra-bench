@@ -6,15 +6,97 @@ failures:
 
 ---- responses_routing::responses_in_pd_mode_reach_both_sides_with_one_bootstrap_room stdout ----
 
-thread 'responses_routing::responses_in_pd_mode_reach_both_sides_with_one_bootstrap_room' (9231) panicked at tests/proxy/responses_routing.rs:139:5:
+thread 'responses_routing::responses_in_pd_mode_reach_both_sides_with_one_bootstrap_room' (11157) panicked at responses_routing.rs:54:5:
 assertion `left == right` failed: stream=false
   left: 501
  right: 200
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at ./rustc/ded5c06cf21d2b93bffd5d884aa6e96934ee4234/library/std/src/panicking.rs:698:5
+   1: core::panicking::panic_fmt
+             at ./rustc/ded5c06cf21d2b93bffd5d884aa6e96934ee4234/library/core/src/panicking.rs:80:14
+   2: core::panicking::assert_failed_inner
+             at ./rustc/ded5c06cf21d2b93bffd5d884aa6e96934ee4234/library/core/src/panicking.rs:439:23
+   3: core::panicking::assert_failed
+             at ./rustc/ded5c06cf21d2b93bffd5d884aa6e96934ee4234/library/core/src/panicking.rs:399:5
+   4: responses_verifier::responses_routing::assert_completed
+             at ./opt/verify-harness.lVpZSK/src/responses_routing.rs:54:5
+   5: responses_verifier::responses_routing::responses_in_pd_mode_reach_both_sides_with_one_bootstrap_room::{{closure}}
+             at ./opt/verify-harness.lVpZSK/src/responses_routing.rs:133:9
+   6: <core::pin::Pin<P> as core::future::future::Future>::poll
+             at ./rustc/ded5c06cf21d2b93bffd5d884aa6e96934ee4234/library/core/src/future/future.rs:133:9
+   7: tokio::runtime::scheduler::current_thread::CoreGuard::block_on::{{closure}}::{{closure}}::{{closure}}
+             at ./opt/cargo-vendor/tokio/src/runtime/scheduler/current_thread/mod.rs:830:70
+   8: tokio::task::coop::with_budget
+             at ./opt/cargo-vendor/tokio/src/task/coop/mod.rs:167:5
+   9: tokio::task::coop::budget
+             at ./opt/cargo-vendor/tokio/src/task/coop/mod.rs:133:5
+  10: tokio::runtime::scheduler::current_thread::CoreGuard::block_on::{{closure}}::{{closure}}
+             at ./opt/cargo-vendor/tokio/src/runtime/scheduler/current_thread/mod.rs:830:25
+  11: tokio::runtime::scheduler::current_thread::Context::enter
+             at ./opt/cargo-vendor/tokio/src/runtime/scheduler/current_thread/mod.rs:486:19
+  12: tokio::runtime::scheduler::current_thread::CoreGuard::block_on::{{closure}}
+             at ./opt/cargo-vendor/tokio/src/runtime/scheduler/current_thread/mod.rs:829:44
+  13: tokio::runtime::scheduler::current_thread::CoreGuard::enter::{{closure}}
+             at ./opt/cargo-vendor/tokio/src/runtime/scheduler/current_thread/mod.rs:906:68
+  14: tokio::runtime::context::scoped::Scoped<T>::set
+             at ./opt/cargo-vendor/tokio/src/runtime/context/scoped.rs:40:9
+  15: tokio::runtime::context::set_scheduler::{{closure}}
+             at ./opt/cargo-vendor/tokio/src/runtime/context.rs:186:38
+  16: std::thread::local::LocalKey<T>::try_with
+             at ./rustc/ded5c06cf21d2b93bffd5d884aa6e96934ee4234/library/std/src/thread/local.rs:508:12
+  17: std::thread::local::LocalKey<T>::with
+             at ./rustc/ded5c06cf21d2b93bffd5d884aa6e96934ee4234/library/std/src/thread/local.rs:472:20
+  18: tokio::runtime::context::set_scheduler
+             at ./opt/cargo-vendor/tokio/src/runtime/context.rs:186:17
+  19: tokio::runtime::scheduler::current_thread::CoreGuard::enter
+             at ./opt/cargo-vendor/tokio/src/runtime/scheduler/current_thread/mod.rs:906:27
+  20: tokio::runtime::scheduler::current_thread::CoreGuard::block_on
+             at ./opt/cargo-vendor/tokio/src/runtime/scheduler/current_thread/mod.rs:819:24
+  21: tokio::runtime::scheduler::current_thread::CurrentThread::block_on::{{closure}}
+             at ./opt/cargo-vendor/tokio/src/runtime/scheduler/current_thread/mod.rs:216:33
+  22: tokio::runtime::context::runtime::enter_runtime
+             at ./opt/cargo-vendor/tokio/src/runtime/context/runtime.rs:65:16
+  23: tokio::runtime::scheduler::current_thread::CurrentThread::block_on
+             at ./opt/cargo-vendor/tokio/src/runtime/scheduler/current_thread/mod.rs:204:9
+  24: tokio::runtime::runtime::Runtime::block_on_inner
+             at ./opt/cargo-vendor/tokio/src/runtime/runtime.rs:379:52
+  25: tokio::runtime::runtime::Runtime::block_on
+             at ./opt/cargo-vendor/tokio/src/runtime/runtime.rs:348:18
+  26: responses_verifier::responses_routing::responses_in_pd_mode_reach_both_sides_with_one_bootstrap_room
+             at ./opt/verify-harness.lVpZSK/src/responses_routing.rs:124:33
+  27: responses_verifier::responses_routing::responses_in_pd_mode_reach_both_sides_with_one_bootstrap_room::{{closure}}
+             at ./opt/verify-harness.lVpZSK/src/responses_routing.rs:123:73
+  28: core::ops::function::FnOnce::call_once
+             at ./rustc/ded5c06cf21d2b93bffd5d884aa6e96934ee4234/library/core/src/ops/function.rs:250:5
+  29: core::ops::function::FnOnce::call_once
+             at ./rustc/ded5c06cf21d2b93bffd5d884aa6e96934ee4234/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+---- router log (last 32768 bytes) ----
+[2m2026-12-20T21:16:56.374910Z[0m [32m INFO[0m [2msgl_router::server::routes::chat[0m[2m:[0m request body cap [3mmax_body_bytes[0m[2m=[0m33554432 [3msource[0m[2m=[0m"default"
+[2m2026-12-20T21:16:56.374960Z[0m [33m WARN[0m [2msgl_router[0m[2m:[0m shutdown drain leaves no room under terminationGracePeriodSeconds for the in-flight drain that follows it; raise the grace period to at least the drain plus in-flight request time, or lower the drain. If the grace period is already higher, declare it with --termination-grace-secs [3mshutdown_drain_secs[0m[2m=[0m30 [3mtermination_grace_secs[0m[2m=[0m30 [3mgrace_declared[0m[2m=[0mfalse
+[2m2026-12-20T21:16:56.374978Z[0m [32m INFO[0m [2msgl_router[0m[2m:[0m sgl-router 0.1.0 starting on 127.0.0.1:35171 [3mconfigured_decode_policy[0m[2m=[0mPowerOfTwo
+[2m2026-12-20T21:16:56.376360Z[0m [32m INFO[0m [2msgl_router::tokenizer[0m[2m:[0m tokenizer loaded [3mmodel[0m[2m=[0mtiny [3mbackend[0m[2m=[0m"hf" [3ml1[0m[2m=[0m"off" [3ml1_cache_mb[0m[2m=[0m0
+[2m2026-12-20T21:16:56.379432Z[0m [32m INFO[0m [2msgl_router::tokenizer[0m[2m:[0m no supported chat formatter; chat traffic routes via raw prompt text [3mmodel[0m[2m=[0mtiny
+[2m2026-12-20T21:16:56.380068Z[0m [32m INFO[0m [2msgl_router::workers::manager[0m[2m:[0m discovery: +worker http://127.0.0.1:38865 (Plain)
+[2m2026-12-20T21:16:56.380093Z[0m [32m INFO[0m [2msgl_router[0m[2m:[0m listening on 127.0.0.1:35171
+[2m2026-12-20T21:16:56.380122Z[0m [32m INFO[0m [2msgl_router::workers::manager[0m[2m:[0m discovery: +worker http://127.0.0.1:39453 (Plain)
+[2m2026-12-20T21:16:56.381304Z[0m [33m WARN[0m [2msgl_router::workers::introspect[0m[2m:[0m introspect: returned non-2xx; treating the endpoint as absent [3mworker_url[0m[2m=[0mhttp://127.0.0.1:39453 [3murl[0m[2m=[0mhttp://127.0.0.1:39453/model_info [3mstatus[0m[2m=[0m404 Not Found
+[2m2026-12-20T21:16:56.381588Z[0m [32m INFO[0m [2msgl_router::workers::manager[0m[2m:[0m /server_info overrode discovery-backend classification [3mworker_url[0m[2m=[0mhttp://127.0.0.1:39453 [3mbackend_mode[0m[2m=[0mPlain [3mresolved_mode[0m[2m=[0mDecode [3mbackend_bootstrap_port[0m[2m=[0mNone [3mresolved_bootstrap_port[0m[2m=[0mNone
+[2m2026-12-20T21:16:56.381694Z[0m [32m INFO[0m [2msgl_router::workers::manager[0m[2m:[0m /v1/messages keeps inline system turns in place only while every worker of the model reports supports_inline_system [3mworker_url[0m[2m=[0mhttp://127.0.0.1:39453 [3msupports_inline_system[0m[2m=[0mfalse
+[2m2026-12-20T21:16:56.381709Z[0m [32m INFO[0m [2msgl_router::workers::manager[0m[2m:[0m no --enable-http2 reading from /server_info; using the negotiating client (HTTP/1.1 in cleartext) [3mworker_url[0m[2m=[0mhttp://127.0.0.1:39453
+[2m2026-12-20T21:16:56.382138Z[0m [33m WARN[0m [2msgl_router::workers::introspect[0m[2m:[0m introspect: returned non-2xx; treating the endpoint as absent [3mworker_url[0m[2m=[0mhttp://127.0.0.1:38865 [3murl[0m[2m=[0mhttp://127.0.0.1:38865/model_info [3mstatus[0m[2m=[0m404 Not Found
+[2m2026-12-20T21:16:56.382280Z[0m [32m INFO[0m [2msgl_router::workers::manager[0m[2m:[0m /server_info overrode discovery-backend classification [3mworker_url[0m[2m=[0mhttp://127.0.0.1:38865 [3mbackend_mode[0m[2m=[0mPlain [3mresolved_mode[0m[2m=[0mPrefill [3mbackend_bootstrap_port[0m[2m=[0mNone [3mresolved_bootstrap_port[0m[2m=[0mSome(8997)
+[2m2026-12-20T21:16:56.382372Z[0m [32m INFO[0m [2msgl_router::workers::manager[0m[2m:[0m /v1/messages keeps inline system turns in place only while every worker of the model reports supports_inline_system [3mworker_url[0m[2m=[0mhttp://127.0.0.1:38865 [3msupports_inline_system[0m[2m=[0mfalse
+[2m2026-12-20T21:16:56.382387Z[0m [32m INFO[0m [2msgl_router::workers::manager[0m[2m:[0m no --enable-http2 reading from /server_info; using the negotiating client (HTTP/1.1 in cleartext) [3mworker_url[0m[2m=[0mhttp://127.0.0.1:38865
+[2m2026-12-20T21:16:56.382459Z[0m [32m INFO[0m [2msgl_router::state::kv_events::index[0m[2m:[0m kv-events: worker is not publishing; cache-aware routing disabled for this worker [3mworker_url[0m[2m=[0mhttp://127.0.0.1:39453
+[2m2026-12-20T21:16:56.383098Z[0m [32m INFO[0m [2msgl_router::state::kv_events::index[0m[2m:[0m kv-events: worker is not publishing; cache-aware routing disabled for this worker [3mworker_url[0m[2m=[0mhttp://127.0.0.1:38865
+[2m2026-12-20T21:16:56.392057Z[0m [32m INFO[0m [2msgl_router::server::app[0m[2m:[0m http_request [3mpod_id[0m[2m=[0munknown [3mrequest_id[0m[2m=[0m- [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/v1/responses [3mstatus[0m[2m=[0m501 [3moutcome[0m[2m=[0m"error" [3mworker[0m[2m=[0m"" [3mengine_rid[0m[2m=[0m"" [3mmodel[0m[2m=[0m"" [3mstream[0m[2m=[0mfalse [3mimages[0m[2m=[0m0 [3mvideos[0m[2m=[0m0 [3maudios[0m[2m=[0m0 [3mlatency_ms[0m[2m=[0m0
+
 
 
 failures:
     responses_routing::responses_in_pd_mode_reach_both_sides_with_one_bootstrap_room
 
-test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 266 filtered out; finished in 0.01s
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 70 filtered out; finished in 0.05s
 

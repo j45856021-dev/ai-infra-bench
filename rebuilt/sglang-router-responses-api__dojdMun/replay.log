@@ -1,0 +1,22 @@
+trial sglang-router-responses-api__dojdMun (claude-code-upload): 20 ops
+[0] write create /workspace/sglang/sgl-router/src/protocol/responses/mod.rs ok
+[1] write create /workspace/sglang/sgl-router/src/protocol/responses/request.rs ok
+[2] write create /workspace/sglang/sgl-router/src/protocol/responses/response.rs ok
+[3] write create /workspace/sglang/sgl-router/src/protocol/responses/stream.rs ok
+[4] bash rc=0 sse.rs=hunks :: 'python3 - <<\'EOF\'\nimport re\np=\'src/protocol/sse.rs\'\ns=open(p).read()\ns=s.replace("""pub trait SseTransducer: Send + \'sta'
+[5] write create /workspace/sglang/sgl-router/src/server/routes/responses.rs ok
+[6] bash rc=0 responses.rs=hunks messages.rs=hunks mod.rs=hunks mod.rs=hunks unsupported.rs=hunks Cargo.toml=changed(no hunks logged) :: 'python3 - <<\'EOF\'\np=\'src/server/routes/responses.rs\'\ns=open(p).read()\nold=s[s.index("/// The stored-response routes and '
+[7] bash rc=0 app.rs=hunks :: 'python3 - <<\'EOF\'\np=\'src/server/app.rs\'\ns=open(p).read()\nanchor=\'\'\'        .route(\n            "/v1/completions",\'\'\'\nnew'
+[8] bash rc=0 mod.rs=hunks :: "sed -i 's/pub use request::{to_chat, Converted, Options, Refusal};/pub use request::{to_chat, Options, Refusal};/' src/p"
+[9] write create /workspace/sglang/sgl-router/tests/proxy/responses_api.rs ok
+[10] bash rc=0 main.rs=hunks :: "sed -i 's/^mod reorg_launch;/mod reorg_launch;\\nmod responses_api;/' tests/proxy/main.rs && cargo test --offline --test "
+[11] bash rc=0 responses_api.rs=hunks :: "sed -i 's/use sgl_router::workers::{WireProtocol, WorkerRegistry};/use sgl_router::workers::{EngineProfile, WireProtocol"
+[12] bash rc=0 README.md=hunks REFERENCE.md=hunks :: 'python3 - <<\'EOF\'\np=\'README.md\'\ns=open(p).read()\ns=s.replace("""| `POST /v1/messages`, `/v1/messages/count_tokens` | [An'
+[13] bash rc=0 mod.rs=hunks request.rs=hunks response.rs=hunks stream.rs=hunks app.rs=hunks main.rs=changed(no hunks logged) responses_api.rs=changed(no hunks logged) :: 'cargo fmt && cargo fmt --check && echo FMT_OK; timeout 1800 cargo clippy --offline --all-targets 2>&1 | tail -5'
+[14] bash rc=1 responses.rs=hunks :: 'python3 - <<\'EOF\'\np=\'src/server/routes/responses.rs\'\ns=open(p).read()\ns=s.replace("""    json_response(StatusCode::BAD_R'
+[15] bash rc=0 responses.rs=hunks responses_api.rs=hunks :: 'python3 - <<\'EOF\'\np=\'src/server/routes/responses.rs\'\ns=open(p).read()\nold="""    if !parts.status.is_success() {\n       '
+[16] bash rc=0 responses.rs=hunks responses_api.rs=hunks :: 'python3 - <<\'EOF\'\np=\'src/server/routes/responses.rs\'\ns=open(p).read()\nnew="""    if !parts.status.is_success() {\n       '
+[17] bash rc=0 stream.rs=hunks :: 'python3 - <<\'EOF\'\np=\'src/protocol/responses/stream.rs\'\ns=open(p).read()\nold=s[s.index("        let text = |k: &str| {\\n '
+[18] bash rc=0 mod.rs=hunks request.rs=hunks stream.rs=hunks :: 'python3 - <<\'EOF\'\np=\'src/protocol/responses/mod.rs\'\ns=open(p).read()\nold=s[s.index("    let engine = base64::engine::Gen'
+[19] bash rc=0 REFERENCE.md=hunks :: 'python3 - <<\'EOF\'\np=\'REFERENCE.md\'\ns=open(p).read()\nold="""Built-in tools (`web_search`, `code_interpreter`, ...) are no'
+REPLAY-DONE

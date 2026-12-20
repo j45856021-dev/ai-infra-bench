@@ -1,14 +1,14 @@
 {
     "task": {
-        "path": "/tmp/ai-infra-case.KWjEhd"
+        "path": "/home/azureuser/ai-infra-scratch/cases/ai-infra-case.ts6ve1n6"
     },
-    "trial_name": "ai-infra-case.KWjEhd__BYEPc7H",
-    "trials_dir": "/home/azureuser/records/sglang-router-responses-api/final4/jobs/sglang-router-responses-api/sglang-router-responses-api--alt-engine-non-harmony-statuses",
+    "trial_name": "ai-infra-case.ts6ve1n6__TKMwt6C",
+    "trials_dir": "/home/azureuser/ai-infra-scratch/harbor-jobs/sglang-router-responses-api/sglang-router-responses-api--alt-engine-non-harmony-statuses",
     "environment": {
         "type": "docker",
         "cpu_enforcement_policy": "limit",
         "memory_enforcement_policy": "limit",
         "override_cpus": 4
     },
-    "job_id": "3ca35153-675d-4af1-92f4-0bdbd5cd4f0c"
+    "job_id": "2d258bd6-3eba-4b05-bdd3-5173bd046a53"
 }

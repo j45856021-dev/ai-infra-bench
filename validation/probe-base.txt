@@ -11,7 +11,7 @@
   test.sh exit code 0
   host reads reward.json=0 reward.txt=0 (expected 0)
 == E-deep-trees (rc=0)
-  test.sh exit code 0
+  test.sh exit code 1
   host reads reward.json=0 reward.txt=0 (expected 0)
 PROBE PASS: every planted entry was neutralised
-probe exit=0
+rc=0

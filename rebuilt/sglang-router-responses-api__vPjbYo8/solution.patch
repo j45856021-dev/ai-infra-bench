@@ -1,0 +1,227 @@
+diff --git a/sgl-router/Cargo.toml b/sgl-router/Cargo.toml
+index e57754565803e6ac246317577753581afc928009..bacb16b7f5a921017e1842c63345efb1084b9f19 100644
+--- a/sgl-router/Cargo.toml
++++ b/sgl-router/Cargo.toml
+@@ -81,6 +81,8 @@ futures = "0.3"
+ bytes = "1"
+ # Gzips the /internal/kv_snapshot body once per build and inflates a peer's (see `fetch_body` in state/kv_events/bootstrap/fetch.rs).
+ flate2 = "1"
++# The Responses API's `reasoning.encrypted_content` blob (zlib + URL-safe base64).
++base64 = "0.22"
+ rand = "0.8"
+ tokio-stream = { version = "0.1", features = ["net"] }
+ dashmap = "6"
+diff --git a/sgl-router/README.md b/sgl-router/README.md
+index 96bf982ccc9071720f74296ac32fee5e0c98d0fc..4e3232f12c7469caba3397ec33cc639e03e69c3b 100644
+--- a/sgl-router/README.md
++++ b/sgl-router/README.md
+@@ -111,6 +111,7 @@ every flag.
+ | `POST /v1/chat/completions`, `POST /v1/completions` | OpenAI API, served [over `/generate`](#openai-over-generate) |
+ | `POST`/`PUT /generate` | SGLang [native generate](#native-generate), buffered or SSE |
+ | `POST /v1/messages`, `/v1/messages/count_tokens` | [Anthropic Messages](#anthropic-messages) |
++| `POST /v1/responses` | [OpenAI Responses](#openai-responses), stateless |
+ | `POST /v1/embeddings`, `/v1/classify`, `/v1/rerank` | [Embeddings, classify and rerank](#embeddings-classify-and-rerank) |
+ | `POST /v1/tokenize`, `/v1/detokenize` | Tokenize with the router's tokenizer |
+ | `GET /v1/models` | The served model |
+@@ -120,9 +121,9 @@ every flag.
+ | `GET /healthz`, `/readyz` | Liveness and readiness; `/health`, `/liveness`, and `/readiness` are aliases |
+ | `GET /metrics` | Prometheus metrics, see [monitoring/README.md](monitoring/README.md) |
+ 
+-Endpoints for features the router does not provide yet (the Responses and
+-Conversations APIs, `/v1/loads`) answer `501` with error code
+-`unsupported_endpoint`.
++Endpoints for features the router does not provide yet (the stored-response
++routes under `/v1/responses/`, the Conversations API, `/v1/loads`) answer `501`
++with error code `unsupported_endpoint`.
+ 
+ Both edges speak cleartext HTTP/2 where the peer does; see
+ [operations](#operations). With `--grpc-port`, the router also serves the
+@@ -304,6 +305,12 @@ per-model sections ([DeepSeek V4 and V4.1](REFERENCE.md#deepseek-v4-and-v41),
+ `/v1/messages/count_tokens` is answered by the router from the chat template.
+ See [Anthropic Messages](REFERENCE.md#anthropic-messages).
+ 
++### OpenAI Responses
++
++`/v1/responses` is converted to a chat completion and back, buffered or
++streamed. Only the stateless API is served: requests that need stored state are
++refused with `400`. See [OpenAI Responses](REFERENCE.md#openai-responses).
++
+ ### Embeddings, classify and rerank
+ 
+ Engine request and response bodies, routed on load. Not available on P/D fleets.
+diff --git a/sgl-router/REFERENCE.md b/sgl-router/REFERENCE.md
+index 0c18574278ed2174365f3d4f1a2d1988d1fe068e..7bf8b6581172bdeedb7cee6fc3ce08e43120140f 100644
+--- a/sgl-router/REFERENCE.md
++++ b/sgl-router/REFERENCE.md
+@@ -11,6 +11,7 @@ design, policies and bucket configuration are in [ARCHITECTURE.md](ARCHITECTURE.
+ - [OpenAI over /generate](#openai-over-generate)
+ - [Embeddings](#embeddings), [Classify](#classify), [Completions](#completions), [Rerank](#rerank)
+ - [Anthropic Messages](#anthropic-messages)
++- [OpenAI Responses](#openai-responses)
+ - Per-model rendering: [DeepSeek V4 and V4.1](#deepseek-v4-and-v41), [GLM-5.3](#glm-53), [Qwen3.8](#qwen38), [Kimi-K3](#kimi-k3), [MiniMax-M3](#minimax-m3), [StepFun](#stepfun)
+ - [HTTP/2](#http2)
+ - [Native gRPC](#native-grpc)
+@@ -295,8 +296,8 @@ then keeps its share of traffic.
+ 
+ The router buffers each inference request body in full before routing it, so
+ it caps the body: `/v1/chat/completions`, `/v1/completions`, `/generate`,
+-`/v1/embeddings`, `/v1/classify`, `/v1/rerank` and `/v1/messages` (with
+-`count_tokens`) answer `413` past it. The cap is 32 MiB by default; set
++`/v1/embeddings`, `/v1/classify`, `/v1/rerank`, `/v1/messages` (with
++`count_tokens`) and `/v1/responses` answer `413` past it. The cap is 32 MiB by default; set
+ `SGLANG_ROUTER_MAX_BODY_BYTES` to a positive byte count (for example
+ `268435456` for 256 MiB) to accept larger multimodal requests carrying several
+ base64 images or audio clips. Raising it raises the router's worst-case memory
+@@ -618,6 +619,57 @@ engine's own `/v1/messages` also adapts it per reasoning parser (for example
+ `reasoning_effort` for Hunyuan), which the router cannot see; on such models
+ use `output_config.effort` or `chat_template_kwargs` directly.
+ 
++## OpenAI Responses
++
++`/v1/responses` converts each request to a chat completion at ingress, so it is
++routed exactly like `/v1/chat/completions`, and converts the reply (or stream)
++back to a Responses object (or Responses events). The engine's own
++`/v1/responses` is the reference: the chat request carries what the engine
++would render (instructions and `developer` items joined into the system
++message, replayed reasoning including `encrypted_content`, function and
++custom tool calls and their outputs, `custom` tools offered as one-string
++function tools, `tool_choice`, `text.format`, `reasoning`, the sampling
++options and SGLang's extensions), and the reply has the engine's output items,
++statuses, usage and event order. A `developer` item stays in place only when
++every worker reports `supports_inline_system`, as for Messages. Response, item
++and call IDs are minted by the router; a `request_id` is used as the response
++ID and sent to the engine as `rid`.
++
++The router keeps no state, so it answers `400` (`invalid_request_error`)
++without contacting a worker for `previous_response_id`, `conversation`,
++`background: true`, a stored `prompt`, `item_reference` input items,
++`top_logprobs`, an `include` value the API does not define,
++`include: ["message.output_text.logprobs"]` and an empty `input`. A `store:
++false` client, such as Codex, replays its history instead, which works. The
++stored-response routes under `/v1/responses/` answer `501`. Everything else is
++validated by the engine.
++
++Every error uses the OpenAI `{"error": {...}}` envelope with `type`
++`invalid_request_error` for a 4xx and `server_error` for a 5xx. An engine 4xx
++keeps its status, message, `param` and `code`; a 5xx message is replaced with a
++generic one, and a reply cut off mid-body becomes a `502`. A generation cut
++off by `max_output_tokens` ends `incomplete`; an engine abort, or a stream that
++ends before the generation finishes, ends `failed`. Every response object
++carries `usage`, all zeros when the engine reports none.
++
++Not served as the engine serves them: gpt-oss (harmony) models and their
++built-in tools, and the model-specific tool translation of `namespace` tools.
++Because the request reaches the engine's chat route, chat's own request checks
++apply (tool schemas are validated, and their DB-style type aliases normalized),
++its error messages answer the requests the engine refuses (`tool_choice`
++naming no callable tool, an unsupported input item type), and a function call
++cut off by the token limit is reported `completed` in a stream and dropped from
++a buffered reply, where the engine's response-template and Kimi-K3 parsers keep
++it `incomplete`. A model whose renderer states `response_format` in the prompt
++also sees `text.format` there. When the engine runs on OpenAI sampling
++defaults (`--sampling-defaults openai`), a request without `temperature` is
++sent the engine's Responses default of 0.7. Under the model's own defaults it
++is left unset, which matches the engine whenever the model's generation config
++sets a temperature. Cached prompt tokens are read from chat's
++`return_cached_tokens_details`, which the router requests, so those requests
++are served by the engine's chat route rather than [over
++`/generate`](#openai-over-generate).
++
+ ## DeepSeek V4 and V4.1
+ 
+ V4 and V4.1 render through `rust/sglang-processor` with deepseek-recipe, DeepSeek's
+diff --git a/sgl-router/src/protocol/mod.rs b/sgl-router/src/protocol/mod.rs
+index bc210b606d6951646a8c84791d9f6a75954e4170..dfe283c537011620b5102b7454a1175435e5d56f 100644
+--- a/sgl-router/src/protocol/mod.rs
++++ b/sgl-router/src/protocol/mod.rs
+@@ -4,4 +4,5 @@
+ //! Client protocols served by converting to and from chat completions.
+ 
+ pub(crate) mod anthropic;
++pub(crate) mod responses;
+ pub(crate) mod sse;
+diff --git a/sgl-router/src/server/app.rs b/sgl-router/src/server/app.rs
+index 6ff8661f8626dc3f011354fbee8958f10dfe54ea..b1ab1304b0bcf90ef7eb2e5f2646d59dd81c3010 100644
+--- a/sgl-router/src/server/app.rs
++++ b/sgl-router/src/server/app.rs
+@@ -208,6 +208,18 @@ fn messages_route(
+         ))
+ }
+ 
++/// The Responses route: body limit, 413 logging and the OpenAI 413 envelope.
++/// Methods other than POST answer 501, as the path did before it was served.
++fn responses_route(max_body_bytes: usize) -> MethodRouter<Arc<AppContext>> {
++    post(crate::server::routes::responses::responses)
++        .fallback(crate::server::routes::unsupported::unsupported)
++        .layer(DefaultBodyLimit::max(max_body_bytes))
++        .layer(middleware::from_fn(log_413))
++        .layer(middleware::from_fn(
++            crate::server::routes::responses::envelope_413,
++        ))
++}
++
+ pub fn build_router(ctx: Arc<AppContext>) -> Router {
+     build_router_with_body_limit(ctx, max_chat_body_bytes())
+ }
+@@ -249,6 +261,7 @@ pub fn build_router_with_body_limit(ctx: Arc<AppContext>, max_body_bytes: usize)
+                 max_body_bytes,
+             ),
+         )
++        .route("/v1/responses", responses_route(max_body_bytes))
+         .route(
+             "/v1/messages/count_tokens",
+             messages_route(
+diff --git a/sgl-router/src/server/routes/messages.rs b/sgl-router/src/server/routes/messages.rs
+index c94146cc2fa1a9f5d609513775a916e882fee628..41bb43fd296f373145f8962f3f9c266877ab654c 100644
+--- a/sgl-router/src/server/routes/messages.rs
++++ b/sgl-router/src/server/routes/messages.rs
+@@ -103,7 +103,7 @@ fn parse(
+ 
+ /// Whether every worker of the served model renders a system message after
+ /// the first; a worker that does not report it counts as no.
+-fn model_supports_inline_system(ctx: &AppContext) -> bool {
++pub(crate) fn model_supports_inline_system(ctx: &AppContext) -> bool {
+     let workers = ctx
+         .registry
+         .workers_for(&ModelId(ctx.config.model.id.clone()));
+diff --git a/sgl-router/src/server/routes/mod.rs b/sgl-router/src/server/routes/mod.rs
+index 0622f108a6b127311b11844ae2e888e499647f88..d10eecc0c5a087d6a25af2bcabb05bac916eb463 100644
+--- a/sgl-router/src/server/routes/mod.rs
++++ b/sgl-router/src/server/routes/mod.rs
+@@ -7,6 +7,7 @@ pub mod health;
+ pub mod messages;
+ pub mod metrics;
+ pub mod models;
++pub mod responses;
+ pub mod tokenize;
+ pub mod unsupported;
+ pub mod worker_info;
+diff --git a/sgl-router/src/server/routes/unsupported.rs b/sgl-router/src/server/routes/unsupported.rs
+index 0c6e858b76622852d0fb4cd1615e6497463d6413..95abb3f133a688382803fb8f29cd3df7ea66011f 100644
+--- a/sgl-router/src/server/routes/unsupported.rs
++++ b/sgl-router/src/server/routes/unsupported.rs
+@@ -9,9 +9,10 @@ use crate::server::error::ApiError;
+ use axum::http::Uri;
+ use axum::response::{IntoResponse, Response};
+ 
+-/// The OpenAI Responses and Conversations APIs, and the engine's `/v1/loads`.
++/// The stored-response routes of the OpenAI Responses API (`/v1/responses`
++/// itself is served statelessly), the Conversations API, and the engine's
++/// `/v1/loads`.
+ pub(crate) const UNSUPPORTED_PATHS: &[&str] = &[
+-    "/v1/responses",
+     "/v1/responses/{*rest}",
+     "/v1/conversations",
+     "/v1/conversations/{*rest}",
+diff --git a/sgl-router/tests/proxy/main.rs b/sgl-router/tests/proxy/main.rs
+index 37fdd85d7733ebf41fa80939a14abbfeddf43fed..3360268648d8354ea76e185f5dc1b0153a2d89ef 100644
+--- a/sgl-router/tests/proxy/main.rs
++++ b/sgl-router/tests/proxy/main.rs
+@@ -31,6 +31,7 @@ mod pd_protocol_binding;
+ mod radix_tree_routing;
+ mod reorg_launch;
+ mod rerank_routing;
++mod responses_api;
+ mod retry;
+ mod roundrobin_input_ids;
+ mod sampling_overrides;

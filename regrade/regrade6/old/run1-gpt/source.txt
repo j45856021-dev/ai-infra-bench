@@ -1,0 +1,3 @@
+rebuilt from trial 4izRGJa
+75d602003550800224c39de85c86306a8d0fd7f46b9aac111c353ad3ff542301  4izRGJa/solution.patch
+2a5a433a22132e55d7e446660a72d37d48b71ccd7fa0013f37b41bf4b8d6ff59  4izRGJa/untracked-files.tar.gz

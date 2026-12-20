@@ -1,0 +1,16 @@
+trial sglang-router-responses-api__NrZQd9K (copilot-cli-upload): 14 ops
+[0] v4a step 9: 5 file(s)
+[1] v4a step 10: 6 file(s)
+[2] sh step 11: `cargo fmt --all` rc=1 ::          Specify path to Cargo.toml |       --message-format <message-format> |           Specify message-format: short|json|human |       --all |           Format all packages, and also their local path-based dependencies |       --check |           Run rustfmt in check mode |   -h, --help |           Print help |  | 
+[3] sh step 12: `cd sgl-router && cargo fmt --all` rc=0
+[4] v4a step 16: 5 file(s)
+[5] v4a step 19: 2 file(s)
+[6] sh step 20: `cd sgl-router && cargo fmt --all` rc=0
+[7] v4a step 26: 6 file(s)
+[8] sh step 28: `cd sgl-router && cargo fmt --all` rc=0
+[9] v4a step 33: 4 file(s)
+[10] sh step 34: `cd sgl-router && cargo fmt --all` rc=0
+[11] v4a step 42: 4 file(s)
+[12] v4a step 45: 1 file(s)
+[13] sh step 47: `cd sgl-router && cargo fmt --all` rc=0
+REPLAY-DONE

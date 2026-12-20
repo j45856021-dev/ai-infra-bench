@@ -1,6 +1,99 @@
 
 running 1 test
-test responses_parity::request_messages_follow_the_engine ... ok
+test responses_parity::request_messages_follow_the_engine ... FAILED
+
+failures:
+
+---- responses_parity::request_messages_follow_the_engine stdout ----
+
+thread 'responses_parity::request_messages_follow_the_engine' (10838) panicked at common/router.rs:92:27:
+the router exited (exit status: 0) before it was ready
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at ./rustc/ded5c06cf21d2b93bffd5d884aa6e96934ee4234/library/std/src/panicking.rs:698:5
+   1: core::panicking::panic_fmt
+             at ./rustc/ded5c06cf21d2b93bffd5d884aa6e96934ee4234/library/core/src/panicking.rs:80:14
+   2: responses_verifier::common::router::Router::start_probing::{{closure}}
+             at ./opt/verify-harness.JegClD/src/common/router.rs:92:27
+   3: responses_verifier::common::router::Router::start::{{closure}}
+             at ./opt/verify-harness.JegClD/src/common/router.rs:74:58
+   4: responses_verifier::responses_parity::build_ctx::{{closure}}
+             at ./opt/verify-harness.JegClD/src/responses_parity.rs:13:33
+   5: responses_verifier::responses_parity::convert::{{closure}}
+             at ./opt/verify-harness.JegClD/src/responses_parity.rs:106:58
+   6: responses_verifier::responses_parity::request_messages_follow_the_engine::{{closure}}
+             at ./opt/verify-harness.JegClD/src/responses_parity.rs:246:50
+   7: <core::pin::Pin<P> as core::future::future::Future>::poll
+             at ./rustc/ded5c06cf21d2b93bffd5d884aa6e96934ee4234/library/core/src/future/future.rs:133:9
+   8: tokio::runtime::scheduler::current_thread::CoreGuard::block_on::{{closure}}::{{closure}}::{{closure}}
+             at ./opt/cargo-vendor/tokio/src/runtime/scheduler/current_thread/mod.rs:830:70
+   9: tokio::task::coop::with_budget
+             at ./opt/cargo-vendor/tokio/src/task/coop/mod.rs:167:5
+  10: tokio::task::coop::budget
+             at ./opt/cargo-vendor/tokio/src/task/coop/mod.rs:133:5
+  11: tokio::runtime::scheduler::current_thread::CoreGuard::block_on::{{closure}}::{{closure}}
+             at ./opt/cargo-vendor/tokio/src/runtime/scheduler/current_thread/mod.rs:830:25
+  12: tokio::runtime::scheduler::current_thread::Context::enter
+             at ./opt/cargo-vendor/tokio/src/runtime/scheduler/current_thread/mod.rs:486:19
+  13: tokio::runtime::scheduler::current_thread::CoreGuard::block_on::{{closure}}
+             at ./opt/cargo-vendor/tokio/src/runtime/scheduler/current_thread/mod.rs:829:44
+  14: tokio::runtime::scheduler::current_thread::CoreGuard::enter::{{closure}}
+             at ./opt/cargo-vendor/tokio/src/runtime/scheduler/current_thread/mod.rs:906:68
+  15: tokio::runtime::context::scoped::Scoped<T>::set
+             at ./opt/cargo-vendor/tokio/src/runtime/context/scoped.rs:40:9
+  16: tokio::runtime::context::set_scheduler::{{closure}}
+             at ./opt/cargo-vendor/tokio/src/runtime/context.rs:186:38
+  17: std::thread::local::LocalKey<T>::try_with
+             at ./rustc/ded5c06cf21d2b93bffd5d884aa6e96934ee4234/library/std/src/thread/local.rs:508:12
+  18: std::thread::local::LocalKey<T>::with
+             at ./rustc/ded5c06cf21d2b93bffd5d884aa6e96934ee4234/library/std/src/thread/local.rs:472:20
+  19: tokio::runtime::context::set_scheduler
+             at ./opt/cargo-vendor/tokio/src/runtime/context.rs:186:17
+  20: tokio::runtime::scheduler::current_thread::CoreGuard::enter
+             at ./opt/cargo-vendor/tokio/src/runtime/scheduler/current_thread/mod.rs:906:27
+  21: tokio::runtime::scheduler::current_thread::CoreGuard::block_on
+             at ./opt/cargo-vendor/tokio/src/runtime/scheduler/current_thread/mod.rs:819:24
+  22: tokio::runtime::scheduler::current_thread::CurrentThread::block_on::{{closure}}
+             at ./opt/cargo-vendor/tokio/src/runtime/scheduler/current_thread/mod.rs:216:33
+  23: tokio::runtime::context::runtime::enter_runtime
+             at ./opt/cargo-vendor/tokio/src/runtime/context/runtime.rs:65:16
+  24: tokio::runtime::scheduler::current_thread::CurrentThread::block_on
+             at ./opt/cargo-vendor/tokio/src/runtime/scheduler/current_thread/mod.rs:204:9
+  25: tokio::runtime::runtime::Runtime::block_on_inner
+             at ./opt/cargo-vendor/tokio/src/runtime/runtime.rs:379:52
+  26: tokio::runtime::runtime::Runtime::block_on
+             at ./opt/cargo-vendor/tokio/src/runtime/runtime.rs:348:18
+  27: responses_verifier::responses_parity::request_messages_follow_the_engine
+             at ./opt/verify-harness.JegClD/src/responses_parity.rs:255:40
+  28: responses_verifier::responses_parity::request_messages_follow_the_engine::{{closure}}
+             at ./opt/verify-harness.JegClD/src/responses_parity.rs:239:46
+  29: core::ops::function::FnOnce::call_once
+             at ./rustc/ded5c06cf21d2b93bffd5d884aa6e96934ee4234/library/core/src/ops/function.rs:250:5
+  30: core::ops::function::FnOnce::call_once
+             at ./rustc/ded5c06cf21d2b93bffd5d884aa6e96934ee4234/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+---- router log (last 32768 bytes) ----
+[2m2026-12-20T21:24:37.097800Z[0m [32m INFO[0m [2msgl_router::server::routes::chat[0m[2m:[0m request body cap [3mmax_body_bytes[0m[2m=[0m33554432 [3msource[0m[2m=[0m"default"
+[2m2026-12-20T21:24:37.097854Z[0m [33m WARN[0m [2msgl_router[0m[2m:[0m shutdown drain leaves no room under terminationGracePeriodSeconds for the in-flight drain that follows it; raise the grace period to at least the drain plus in-flight request time, or lower the drain. If the grace period is already higher, declare it with --termination-grace-secs [3mshutdown_drain_secs[0m[2m=[0m30 [3mtermination_grace_secs[0m[2m=[0m30 [3mgrace_declared[0m[2m=[0mfalse
+[2m2026-12-20T21:24:37.097872Z[0m [32m INFO[0m [2msgl_router[0m[2m:[0m sgl-router 0.1.0 starting on 127.0.0.1:42459 [3mconfigured_decode_policy[0m[2m=[0mPowerOfTwo
+[2m2026-12-20T21:24:37.099227Z[0m [32m INFO[0m [2msgl_router::tokenizer[0m[2m:[0m tokenizer loaded [3mmodel[0m[2m=[0mtiny [3mbackend[0m[2m=[0m"hf" [3ml1[0m[2m=[0m"off" [3ml1_cache_mb[0m[2m=[0m0
+[2m2026-12-20T21:24:37.102387Z[0m [32m INFO[0m [2msgl_router::tokenizer[0m[2m:[0m no supported chat formatter; chat traffic routes via raw prompt text [3mmodel[0m[2m=[0mtiny
+[2m2026-12-20T21:24:37.103060Z[0m [32m INFO[0m [2msgl_router[0m[2m:[0m listening on 127.0.0.1:42459
+ok
 
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+[2m2026-12-20T21:24:37.103067Z[0m [32m INFO[0m [2msgl_router::workers::manager[0m[2m:[0m discovery: +worker http://127.0.0.1:41613 (Plain)
+kill: (10837): Operation not permitted
+
+
+
+failures:
+    responses_parity::request_messages_follow_the_engine
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 70 filtered out; finished in 0.05s
 

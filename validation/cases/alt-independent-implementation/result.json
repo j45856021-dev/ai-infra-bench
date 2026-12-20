@@ -1,16 +1,16 @@
 {
-    "id": "9179f5ec-8a80-4345-8dde-d5f66369fae4",
+    "id": "e19964b4-ec34-4c9d-be83-513124392333",
     "task_name": "ai-infra-bench/sglang-router-responses-api",
-    "trial_name": "ai-infra-case.OKG93X__W2bLwBs",
-    "trial_uri": "file:///home/azureuser/records/sglang-router-responses-api/final4/jobs/sglang-router-responses-api/sglang-router-responses-api--alt-independent-implementation/ai-infra-case.OKG93X__W2bLwBs",
+    "trial_name": "ai-infra-case.p5f95767__sHWokTT",
+    "trial_uri": "file:///home/azureuser/ai-infra-scratch/harbor-jobs/sglang-router-responses-api/sglang-router-responses-api--alt-independent-implementation/ai-infra-case.p5f95767__sHWokTT",
     "task_id": {
-        "path": "/tmp/ai-infra-case.OKG93X"
+        "path": "/home/azureuser/ai-infra-scratch/cases/ai-infra-case.p5f95767"
     },
     "source": null,
-    "task_checksum": "413d430eb16381f63c0ab01a700ca27f194f5f4e49d2bc915557d63a02733fd9",
+    "task_checksum": "e0da183927e78ba066cf1f555f9869f4cf0a74176055b02052468e749b927ae4",
     "config": {
         "task": {
-            "path": "/tmp/ai-infra-case.OKG93X",
+            "path": "/home/azureuser/ai-infra-scratch/cases/ai-infra-case.p5f95767",
             "git_url": null,
             "git_commit_id": null,
             "name": null,
@@ -19,8 +19,8 @@
             "download_dir": null,
             "source": null
         },
-        "trial_name": "ai-infra-case.OKG93X__W2bLwBs",
-        "trials_dir": "/home/azureuser/records/sglang-router-responses-api/final4/jobs/sglang-router-responses-api/sglang-router-responses-api--alt-independent-implementation",
+        "trial_name": "ai-infra-case.p5f95767__sHWokTT",
+        "trials_dir": "/home/azureuser/ai-infra-scratch/harbor-jobs/sglang-router-responses-api/sglang-router-responses-api--alt-independent-implementation",
         "install_only": false,
         "timeout_multiplier": 1.0,
         "agent_timeout_multiplier": null,
@@ -69,7 +69,7 @@
         "artifacts": [],
         "extra_instruction_paths": [],
         "extra_instructions": [],
-        "job_id": "40588492-5f3f-47f4-8033-8f428c93da38",
+        "job_id": "d83e1a07-3464-46e3-87ba-7a7b9603d9a2",
         "source_trial": null
     },
     "agent_info": {
@@ -89,29 +89,30 @@
         "rewards": {
             "reward": 1,
             "build_exit_code": 0,
+            "harness_build_exit_code": 0,
             "tests_exit_code": 0,
-            "canary_exit_code": 0
+            "cleanup_exit_code": 0
         }
     },
     "verifier_environment_mode": "shared",
     "exception_info": null,
-    "started_at": "2026-12-03T08:16:33.438713Z",
-    "finished_at": "2026-12-03T08:23:32.471281Z",
+    "started_at": "2026-12-20T21:18:08.563132Z",
+    "finished_at": "2026-12-20T21:22:04.777033Z",
     "environment_setup": {
-        "started_at": "2026-12-03T08:16:33.462050Z",
-        "finished_at": "2026-12-03T08:16:37.449484Z"
+        "started_at": "2026-12-20T21:18:08.585096Z",
+        "finished_at": "2026-12-20T21:18:12.855890Z"
     },
     "agent_setup": {
-        "started_at": "2026-12-03T08:16:37.449554Z",
-        "finished_at": "2026-12-03T08:16:37.449631Z"
+        "started_at": "2026-12-20T21:18:12.855941Z",
+        "finished_at": "2026-12-20T21:18:12.855999Z"
     },
     "agent_execution": {
-        "started_at": "2026-12-03T08:16:37.449735Z",
-        "finished_at": "2026-12-03T08:16:37.728210Z"
+        "started_at": "2026-12-20T21:18:12.856099Z",
+        "finished_at": "2026-12-20T21:18:13.180283Z"
     },
     "verifier": {
-        "started_at": "2026-12-03T08:16:39.933678Z",
-        "finished_at": "2026-12-03T08:23:20.880051Z"
+        "started_at": "2026-12-20T21:18:15.433391Z",
+        "finished_at": "2026-12-20T21:21:12.847288Z"
     },
     "step_results": null
 }

@@ -1,1 +1,1 @@
-{"reward":0,"build_exit_code":0,"tests_exit_code":1,"canary_exit_code":0}
+{"reward":0,"build_exit_code":0,"harness_build_exit_code":0,"tests_exit_code":1,"cleanup_exit_code":0}

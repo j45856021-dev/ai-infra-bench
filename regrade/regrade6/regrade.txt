@@ -1,0 +1,11 @@
+new run1-gpt reward=1 failed=0 
+new run2-gpt reward=1 failed=0 
+new run3-gpt reward=1 failed=0 
+new run4-opus reward=1 failed=0 
+new run5-opus reward=1 failed=0 
+old run1-gpt reward=1 failed=0 
+old run2-gpt reward=1 failed=0 
+old run3-gpt reward=1 failed=0 
+old run4-opus reward=1 failed=0 
+old run5-opus reward=1 failed=0 
+REGRADE6-DONE

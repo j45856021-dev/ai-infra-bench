@@ -1,0 +1,19 @@
+trial sglang-router-responses-api__4izRGJa (copilot-cli-upload): 17 ops
+[0] v4a step 10: 8 file(s)
+[1] v4a step 11: 2 file(s)
+[2] v4a step 12: 1 file(s)
+[3] sh step 13: `cargo fmt --manifest-path sgl-router/Cargo.toml --all` rc=0
+[4] v4a step 14: 3 file(s)
+[5] v4a step 18: 2 file(s)
+[6] sh step 19: `cargo fmt --manifest-path sgl-router/Cargo.toml --all` rc=0
+[7] v4a step 22: 3 file(s)
+[8] sh step 23: `cargo fmt --manifest-path sgl-router/Cargo.toml --all` rc=0
+[9] v4a step 25: 1 file(s)
+[10] sh step 26: `cargo fmt --manifest-path sgl-router/Cargo.toml --all` rc=0
+[11] v4a step 32: 3 file(s)
+[12] sh step 34: `cargo fmt --manifest-path sgl-router/Cargo.toml --all` rc=0
+[13] v4a step 40: 4 file(s)
+[14] sh step 41: `cargo fmt --manifest-path sgl-router/Cargo.toml --all` rc=0
+[15] v4a step 51: 2 file(s)
+[16] sh step 56: `cargo fmt --manifest-path sgl-router/Cargo.toml --all` rc=0
+REPLAY-DONE

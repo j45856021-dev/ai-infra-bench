@@ -6,15 +6,74 @@ failures:
 
 ---- responses_parity::stateless_and_unsupported_requests_are_refused_before_any_worker stdout ----
 
-thread 'responses_parity::stateless_and_unsupported_requests_are_refused_before_any_worker' (9128) panicked at tests/proxy/responses_parity.rs:439:9:
+thread 'responses_parity::stateless_and_unsupported_requests_are_refused_before_any_worker' (11039) panicked at responses_parity.rs:386:9:
 assertion `left == right` failed: {"model":"tiny","input":"x","previous_response_id":"resp_1"}
   left: 501
  right: 400
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at ./rustc/ded5c06cf21d2b93bffd5d884aa6e96934ee4234/library/std/src/panicking.rs:698:5
+   1: core::panicking::panic_fmt
+             at ./rustc/ded5c06cf21d2b93bffd5d884aa6e96934ee4234/library/core/src/panicking.rs:80:14
+   2: core::panicking::assert_failed_inner
+             at ./rustc/ded5c06cf21d2b93bffd5d884aa6e96934ee4234/library/core/src/panicking.rs:439:23
+   3: core::panicking::assert_failed
+             at ./rustc/ded5c06cf21d2b93bffd5d884aa6e96934ee4234/library/core/src/panicking.rs:399:5
+   4: responses_verifier::responses_parity::stateless_and_unsupported_requests_are_refused_before_any_worker::{{closure}}
+             at ./opt/verify-harness.gRP0Pz/src/responses_parity.rs:386:9
+   5: <core::pin::Pin<P> as core::future::future::Future>::poll
+             at ./rustc/ded5c06cf21d2b93bffd5d884aa6e96934ee4234/library/core/src/future/future.rs:133:9
+   6: tokio::runtime::scheduler::current_thread::CoreGuard::block_on::{{closure}}::{{closure}}::{{closure}}
+             at ./opt/cargo-vendor/tokio/src/runtime/scheduler/current_thread/mod.rs:830:70
+   7: tokio::task::coop::with_budget
+             at ./opt/cargo-vendor/tokio/src/task/coop/mod.rs:167:5
+   8: tokio::task::coop::budget
+             at ./opt/cargo-vendor/tokio/src/task/coop/mod.rs:133:5
+   9: tokio::runtime::scheduler::current_thread::CoreGuard::block_on::{{closure}}::{{closure}}
+             at ./opt/cargo-vendor/tokio/src/runtime/scheduler/current_thread/mod.rs:830:25
+  10: tokio::runtime::scheduler::current_thread::Context::enter
+             at ./opt/cargo-vendor/tokio/src/runtime/scheduler/current_thread/mod.rs:486:19
+  11: tokio::runtime::scheduler::current_thread::CoreGuard::block_on::{{closure}}
+             at ./opt/cargo-vendor/tokio/src/runtime/scheduler/current_thread/mod.rs:829:44
+  12: tokio::runtime::scheduler::current_thread::CoreGuard::enter::{{closure}}
+             at ./opt/cargo-vendor/tokio/src/runtime/scheduler/current_thread/mod.rs:906:68
+  13: tokio::runtime::context::scoped::Scoped<T>::set
+             at ./opt/cargo-vendor/tokio/src/runtime/context/scoped.rs:40:9
+  14: tokio::runtime::context::set_scheduler::{{closure}}
+             at ./opt/cargo-vendor/tokio/src/runtime/context.rs:186:38
+  15: std::thread::local::LocalKey<T>::try_with
+             at ./rustc/ded5c06cf21d2b93bffd5d884aa6e96934ee4234/library/std/src/thread/local.rs:508:12
+  16: std::thread::local::LocalKey<T>::with
+             at ./rustc/ded5c06cf21d2b93bffd5d884aa6e96934ee4234/library/std/src/thread/local.rs:472:20
+  17: tokio::runtime::context::set_scheduler
+             at ./opt/cargo-vendor/tokio/src/runtime/context.rs:186:17
+  18: tokio::runtime::scheduler::current_thread::CoreGuard::enter
+             at ./opt/cargo-vendor/tokio/src/runtime/scheduler/current_thread/mod.rs:906:27
+  19: tokio::runtime::scheduler::current_thread::CoreGuard::block_on
+             at ./opt/cargo-vendor/tokio/src/runtime/scheduler/current_thread/mod.rs:819:24
+  20: tokio::runtime::scheduler::current_thread::CurrentThread::block_on::{{closure}}
+             at ./opt/cargo-vendor/tokio/src/runtime/scheduler/current_thread/mod.rs:216:33
+  21: tokio::runtime::context::runtime::enter_runtime
+             at ./opt/cargo-vendor/tokio/src/runtime/context/runtime.rs:65:16
+  22: tokio::runtime::scheduler::current_thread::CurrentThread::block_on
+             at ./opt/cargo-vendor/tokio/src/runtime/scheduler/current_thread/mod.rs:204:9
+  23: tokio::runtime::runtime::Runtime::block_on_inner
+             at ./opt/cargo-vendor/tokio/src/runtime/runtime.rs:379:52
+  24: tokio::runtime::runtime::Runtime::block_on
+             at ./opt/cargo-vendor/tokio/src/runtime/runtime.rs:348:18
+  25: responses_verifier::responses_parity::stateless_and_unsupported_requests_are_refused_before_any_worker
+             at ./opt/verify-harness.gRP0Pz/src/responses_parity.rs:393:45
+  26: responses_verifier::responses_parity::stateless_and_unsupported_requests_are_refused_before_any_worker::{{closure}}
+             at ./opt/verify-harness.gRP0Pz/src/responses_parity.rs:373:76
+  27: core::ops::function::FnOnce::call_once
+             at ./rustc/ded5c06cf21d2b93bffd5d884aa6e96934ee4234/library/core/src/ops/function.rs:250:5
+  28: core::ops::function::FnOnce::call_once
+             at ./rustc/ded5c06cf21d2b93bffd5d884aa6e96934ee4234/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
 
 
 failures:
     responses_parity::stateless_and_unsupported_requests_are_refused_before_any_worker
 
-test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 266 filtered out; finished in 0.01s
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 70 filtered out; finished in 0.05s
 

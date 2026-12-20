@@ -1,0 +1,3 @@
+rebuilt from trial LZpMbkC
+0087856ff36fa0044382142a94eeceff86eae2d4e354ecdef129f899a7d48d16  LZpMbkC/solution.patch
+ecae40bcf3ff20a37081c7801c0e38675648862567271c1b4a5ec505e60ba582  LZpMbkC/untracked-files.tar.gz

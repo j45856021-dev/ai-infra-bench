@@ -1,14 +1,14 @@
 {
     "task": {
-        "path": "/tmp/ai-infra-case.hWOQpo"
+        "path": "/home/azureuser/ai-infra-scratch/cases/ai-infra-case.glsulq18"
     },
-    "trial_name": "ai-infra-case.hWOQpo__os3socZ",
-    "trials_dir": "/home/azureuser/records/sglang-router-responses-api/final4/jobs/sglang-router-responses-api/sglang-router-responses-api--neg-router-validates-text-format",
+    "trial_name": "ai-infra-case.glsulq18__BXggYWz",
+    "trials_dir": "/home/azureuser/ai-infra-scratch/harbor-jobs/sglang-router-responses-api/sglang-router-responses-api--neg-router-validates-text-format",
     "environment": {
         "type": "docker",
         "cpu_enforcement_policy": "limit",
         "memory_enforcement_policy": "limit",
         "override_cpus": 4
     },
-    "job_id": "c66c5a39-b581-4b80-9ae3-4464cc3d810d"
+    "job_id": "3b1b625e-a1bc-48a2-b381-eaeb3648fe47"
 }

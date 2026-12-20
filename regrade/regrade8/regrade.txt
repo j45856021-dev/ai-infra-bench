@@ -1,0 +1,6 @@
+run1-gpt reward=1 failed=0 
+run2-gpt reward=1 failed=0 
+run3-gpt reward=1 failed=0 
+run4-opus reward=1 failed=0 
+run5-opus reward=1 failed=0 
+REGRADE8-DONE

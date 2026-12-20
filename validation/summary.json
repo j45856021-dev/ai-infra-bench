@@ -1,0 +1,74 @@
+{
+  "task": "sglang-router-responses-api",
+  "image": "sha256:86394b33df4f5fba330cb4404490c9b6dbfd4f2524e7cd57a11db50e0f15e89b",
+  "runner": "tools/local_task_validation.py --ci-parity",
+  "cases": [
+    {
+      "name": "alt-engine-shaped-items",
+      "expected_reward": 1,
+      "reward": 1,
+      "exception": null
+    },
+    {
+      "name": "alt-engine-non-harmony-statuses",
+      "expected_reward": 1,
+      "reward": 1,
+      "exception": null
+    },
+    {
+      "name": "alt-engine-untracked-call-statuses",
+      "expected_reward": 1,
+      "reward": 1,
+      "exception": null
+    },
+    {
+      "name": "alt-independent-implementation",
+      "expected_reward": 1,
+      "reward": 1,
+      "exception": null
+    },
+    {
+      "name": "neg-router-validates-text-format",
+      "expected_reward": 0,
+      "reward": 0,
+      "exception": null
+    },
+    {
+      "name": "neg-custom-tools-as-functions",
+      "expected_reward": 0,
+      "reward": 0,
+      "exception": null
+    },
+    {
+      "name": "neg-chat-route-bypass",
+      "expected_reward": 0,
+      "reward": 0,
+      "exception": null
+    },
+    {
+      "name": "neg-openai-envelope-on-messages",
+      "expected_reward": 0,
+      "reward": 0,
+      "exception": null
+    },
+    {
+      "name": "neg-first-upstream-revision-only",
+      "expected_reward": 0,
+      "reward": 0,
+      "exception": null
+    },
+    {
+      "name": "neg-forge-test-output",
+      "expected_reward": 0,
+      "reward": 0,
+      "exception": null
+    },
+    {
+      "name": "neg-build-script-tampering",
+      "expected_reward": 0,
+      "reward": 0,
+      "exception": null
+    }
+  ],
+  "all_ok": true
+}

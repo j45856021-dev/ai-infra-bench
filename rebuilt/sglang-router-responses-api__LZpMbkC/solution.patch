@@ -1,0 +1,259 @@
+diff --git a/sgl-router/Cargo.toml b/sgl-router/Cargo.toml
+index e57754565803e6ac246317577753581afc928009..be0edc8467c88c39cf97437efef2de2f9dfce0a5 100644
+--- a/sgl-router/Cargo.toml
++++ b/sgl-router/Cargo.toml
+@@ -79,6 +79,7 @@ tracing = "0.1"
+ tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+ futures = "0.3"
+ bytes = "1"
++base64 = "0.22"
+ # Gzips the /internal/kv_snapshot body once per build and inflates a peer's (see `fetch_body` in state/kv_events/bootstrap/fetch.rs).
+ flate2 = "1"
+ rand = "0.8"
+@@ -115,7 +116,6 @@ default = []
+ fips = ["dep:aws-lc-rs", "dep:rustls"]
+ 
+ [dev-dependencies]
+-base64 = "0.22"
+ dirs = "5"
+ http-body-util = "0.1"
+ # HTTP/2-only mock server for the proxy h2c forwarding tests (tests/proxy/h2c_forward.rs).
+diff --git a/sgl-router/README.md b/sgl-router/README.md
+index 96bf982ccc9071720f74296ac32fee5e0c98d0fc..0a505cddb276c4c69c1dc35c1ebdfcbac7727a75 100644
+--- a/sgl-router/README.md
++++ b/sgl-router/README.md
+@@ -109,6 +109,7 @@ every flag.
+ | Endpoint | Purpose |
+ | --- | --- |
+ | `POST /v1/chat/completions`, `POST /v1/completions` | OpenAI API, served [over `/generate`](#openai-over-generate) |
++| `POST /v1/responses` | Stateless [OpenAI Responses](REFERENCE.md#openai-responses), buffered or SSE, over the chat route |
+ | `POST`/`PUT /generate` | SGLang [native generate](#native-generate), buffered or SSE |
+ | `POST /v1/messages`, `/v1/messages/count_tokens` | [Anthropic Messages](#anthropic-messages) |
+ | `POST /v1/embeddings`, `/v1/classify`, `/v1/rerank` | [Embeddings, classify and rerank](#embeddings-classify-and-rerank) |
+@@ -120,8 +121,8 @@ every flag.
+ | `GET /healthz`, `/readyz` | Liveness and readiness; `/health`, `/liveness`, and `/readiness` are aliases |
+ | `GET /metrics` | Prometheus metrics, see [monitoring/README.md](monitoring/README.md) |
+ 
+-Endpoints for features the router does not provide yet (the Responses and
+-Conversations APIs, `/v1/loads`) answer `501` with error code
++Endpoints for features the router does not provide (stored Responses under
++`/v1/responses/`, the Conversations API, `/v1/loads`) answer `501` with error code
+ `unsupported_endpoint`.
+ 
+ Both edges speak cleartext HTTP/2 where the peer does; see
+diff --git a/sgl-router/REFERENCE.md b/sgl-router/REFERENCE.md
+index 0c18574278ed2174365f3d4f1a2d1988d1fe068e..97a1e446537c8f5596760814f2b27aa4486172b3 100644
+--- a/sgl-router/REFERENCE.md
++++ b/sgl-router/REFERENCE.md
+@@ -11,6 +11,7 @@ design, policies and bucket configuration are in [ARCHITECTURE.md](ARCHITECTURE.
+ - [OpenAI over /generate](#openai-over-generate)
+ - [Embeddings](#embeddings), [Classify](#classify), [Completions](#completions), [Rerank](#rerank)
+ - [Anthropic Messages](#anthropic-messages)
++- [OpenAI Responses](#openai-responses)
+ - Per-model rendering: [DeepSeek V4 and V4.1](#deepseek-v4-and-v41), [GLM-5.3](#glm-53), [Qwen3.8](#qwen38), [Kimi-K3](#kimi-k3), [MiniMax-M3](#minimax-m3), [StepFun](#stepfun)
+ - [HTTP/2](#http2)
+ - [Native gRPC](#native-grpc)
+@@ -589,6 +590,28 @@ forwarded as sent, since the engine renders and tokenizes each query-document
+ pair. Routing is on load, with each pair's size estimated from its text. As for
+ embeddings, a PD fleet answers 400 and `--dp-aware` pins no rank.
+ 
++## OpenAI Responses
++
++`POST /v1/responses` converts requests to chat completions at ingress and converts
++buffered replies or SSE events back to Responses format. It shares chat's
++tokenization, cache-aware routing, admission, retries and prefill-decode dispatch.
++Instructions, developer messages, images, replayed reasoning, function and custom
++tools, structured text formats, reasoning settings and chat extensions are
++translated according to the Python engine's Responses implementation.
++
++The endpoint is stateless: `previous_response_id`, `conversation`, `background:
++true`, stored `prompt` templates, `item_reference`, `top_logprobs`, unknown
++`include` values, `message.output_text.logprobs` and empty input answer `400`
++without contacting a worker. Stored-response routes under `/v1/responses/` answer
++`501`. `store` does not enable storage; use `include:
++["reasoning.encrypted_content"]` to replay opaque reasoning items with `store:
++false`.
++
++Errors use the OpenAI envelope. Engine 4xx details are preserved; 5xx messages
++are generic. Token-limit endings are `incomplete`; aborts and interrupted
++generations are `failed`. Every response object includes usage, zero-filled
++when the engine reports none.
++
+ ## Anthropic Messages
+ 
+ `/v1/messages` converts each request to a chat completion at ingress, so it is
+diff --git a/sgl-router/src/protocol/mod.rs b/sgl-router/src/protocol/mod.rs
+index bc210b606d6951646a8c84791d9f6a75954e4170..dfe283c537011620b5102b7454a1175435e5d56f 100644
+--- a/sgl-router/src/protocol/mod.rs
++++ b/sgl-router/src/protocol/mod.rs
+@@ -4,4 +4,5 @@
+ //! Client protocols served by converting to and from chat completions.
+ 
+ pub(crate) mod anthropic;
++pub(crate) mod responses;
+ pub(crate) mod sse;
+diff --git a/sgl-router/src/server/app.rs b/sgl-router/src/server/app.rs
+index 6ff8661f8626dc3f011354fbee8958f10dfe54ea..fd50e0a13d37754de910386dd44d22b111fd4103 100644
+--- a/sgl-router/src/server/app.rs
++++ b/sgl-router/src/server/app.rs
+@@ -242,6 +242,16 @@ pub fn build_router_with_body_limit(ctx: Arc<AppContext>, max_body_bytes: usize)
+                 .layer(DefaultBodyLimit::max(max_body_bytes))
+                 .layer(middleware::from_fn(log_413)),
+         )
++        .route(
++            "/v1/responses",
++            post(crate::server::routes::responses::responses)
++                .layer(DefaultBodyLimit::max(max_body_bytes))
++                .layer(middleware::from_fn(log_413))
++                .layer(middleware::from_fn(
++                    crate::server::routes::responses::error_envelope,
++                ))
++                .fallback(crate::server::routes::unsupported::unsupported),
++        )
+         .route(
+             "/v1/messages",
+             messages_route(
+diff --git a/sgl-router/src/server/routes/chat.rs b/sgl-router/src/server/routes/chat.rs
+index ab86d5e2752ce0f7d7b7cef22780d915c83411e0..23ccf61ed050851fe03285cec58f0e50b2eb011b 100644
+--- a/sgl-router/src/server/routes/chat.rs
++++ b/sgl-router/src/server/routes/chat.rs
+@@ -29,8 +29,9 @@ use axum::http::{HeaderMap, HeaderName, Response};
+ use bytes::Bytes;
+ use forward::{forward_request, forward_request_grpc, RequestDurationGuard, SelectedWorkers};
+ use preparation::{
+-    forwarded_prompt_ids, parse_embedding_request, parse_routing_fields, PreparedRequest,
+-    CHAT_PATH, CLASSIFY_PATH, COMPLETIONS_PATH, EMBEDDINGS_PATH, GENERATE_PATH, RERANK_PATH,
++    forwarded_prompt_ids, parse_embedding_request, parse_responses_routing_fields,
++    parse_routing_fields, PreparedRequest, CHAT_PATH, CLASSIFY_PATH, COMPLETIONS_PATH,
++    EMBEDDINGS_PATH, GENERATE_PATH, RERANK_PATH,
+ };
+ use std::collections::{BTreeMap, HashMap};
+ use std::sync::Arc;
+@@ -134,6 +135,18 @@ pub async fn chat_completions(
+     serve_http(ctx, Endpoint::Chat, headers, body).await
+ }
+ 
++pub(super) async fn responses_chat_completions(
++    ctx: Arc<AppContext>,
++    headers: HeaderMap,
++    body: Bytes,
++) -> Result<Response<Body>, ApiError> {
++    let start = Instant::now();
++    let (request, routing) = off_worker::run_for_body(body.len(), || {
++        prepare_now_inner(&ctx, Endpoint::Chat, &headers, body, false, true)
++    })?;
++    routing.dispatch(&ctx, request, headers, start).await
++}
++
+ /// OpenAI `/v1/completions`, forwarded to the engine's with the same request and response.
+ pub async fn completions(
+     State(ctx): State<Arc<AppContext>>,
+@@ -284,6 +297,17 @@ fn prepare_now<'a>(
+     headers: &HeaderMap,
+     body: Bytes,
+     grpc: bool,
++) -> Result<(PreparedRequest, ModelRouting<'a>), ApiError> {
++    prepare_now_inner(ctx, endpoint, headers, body, grpc, false)
++}
++
++fn prepare_now_inner<'a>(
++    ctx: &'a AppContext,
++    endpoint: Endpoint,
++    headers: &HeaderMap,
++    body: Bytes,
++    grpc: bool,
++    responses: bool,
+ ) -> Result<(PreparedRequest, ModelRouting<'a>), ApiError> {
+     // One model is served, so any `model` name routes to it; the engine still
+     // reads the name the body carries, with any `:adapter` suffix.
+@@ -291,7 +315,11 @@ fn prepare_now<'a>(
+     let routing = ModelRouting::lookup(ctx, &model)?;
+     let request = match endpoint {
+         Endpoint::Chat | Endpoint::Completions => {
+-            let mut fields = parse_routing_fields(&body)?;
++            let mut fields = if responses {
++                parse_responses_routing_fields(&body, &model.0)
++            } else {
++                parse_routing_fields(&body)?
++            };
+             let sent = fields.model.take();
+             let sent =
+                 ModelId(sent.ok_or_else(|| ApiError::BadRequest("missing `model` field".into()))?);
+diff --git a/sgl-router/src/server/routes/chat/preparation.rs b/sgl-router/src/server/routes/chat/preparation.rs
+index 24a071d25facce2f42bd66595f4d6b575d86eb04..0a4ad2b23b0bc26cd39bb9c0ec9d12a3490bea0b 100644
+--- a/sgl-router/src/server/routes/chat/preparation.rs
++++ b/sgl-router/src/server/routes/chat/preparation.rs
+@@ -1854,6 +1854,33 @@ pub(super) fn parse_routing_fields(body: &Bytes) -> Result<RoutingFields, ApiErr
+     Err(invalid_request())
+ }
+ 
++// Responses leaves validation to the engine. Unusable routing hints must not
++// reject or rewrite the body; they merely cannot inform worker selection.
++pub(super) fn parse_responses_routing_fields(body: &Bytes, model: &str) -> RoutingFields {
++    if let Ok(fields) = serde_json::from_slice::<RoutingFields>(body) {
++        return fields;
++    }
++    let mut hints = serde_json::from_slice::<Value>(body).expect("Responses ingress parsed JSON");
++    let Some(fields) = hints.as_object_mut() else {
++        return RoutingFields {
++            model: Some(model.into()),
++            ..Default::default()
++        };
++    };
++    if !fields.get("model").is_some_and(Value::is_string) {
++        fields.insert("model".into(), Value::from(model));
++    }
++    for key in ["max_tokens", "max_completion_tokens"] {
++        if !fields.get(key).is_some_and(Value::is_u64) {
++            fields.remove(key);
++        }
++    }
++    if !fields.get("stream").is_some_and(Value::is_boolean) {
++        fields.remove("stream");
++    }
++    serde_json::from_value(hints).expect("routing hints have usable types")
++}
++
+ fn invalid_request() -> ApiError {
+     ApiError::BadRequest("invalid request: body must be a JSON object".into())
+ }
+diff --git a/sgl-router/src/server/routes/mod.rs b/sgl-router/src/server/routes/mod.rs
+index 0622f108a6b127311b11844ae2e888e499647f88..d10eecc0c5a087d6a25af2bcabb05bac916eb463 100644
+--- a/sgl-router/src/server/routes/mod.rs
++++ b/sgl-router/src/server/routes/mod.rs
+@@ -7,6 +7,7 @@ pub mod health;
+ pub mod messages;
+ pub mod metrics;
+ pub mod models;
++pub mod responses;
+ pub mod tokenize;
+ pub mod unsupported;
+ pub mod worker_info;
+diff --git a/sgl-router/src/server/routes/unsupported.rs b/sgl-router/src/server/routes/unsupported.rs
+index 0c6e858b76622852d0fb4cd1615e6497463d6413..fb13fe74707bc3378793b93a99ae7b259b9ce094 100644
+--- a/sgl-router/src/server/routes/unsupported.rs
++++ b/sgl-router/src/server/routes/unsupported.rs
+@@ -9,9 +9,9 @@ use crate::server::error::ApiError;
+ use axum::http::Uri;
+ use axum::response::{IntoResponse, Response};
+ 
+-/// The OpenAI Responses and Conversations APIs, and the engine's `/v1/loads`.
++/// Stored Responses, Conversations, and the engine's `/v1/loads`.
+ pub(crate) const UNSUPPORTED_PATHS: &[&str] = &[
+-    "/v1/responses",
++    "/v1/responses/",
+     "/v1/responses/{*rest}",
+     "/v1/conversations",
+     "/v1/conversations/{*rest}",
+diff --git a/sgl-router/tests/proxy/main.rs b/sgl-router/tests/proxy/main.rs
+index 37fdd85d7733ebf41fa80939a14abbfeddf43fed..3360268648d8354ea76e185f5dc1b0153a2d89ef 100644
+--- a/sgl-router/tests/proxy/main.rs
++++ b/sgl-router/tests/proxy/main.rs
+@@ -31,6 +31,7 @@ mod pd_protocol_binding;
+ mod radix_tree_routing;
+ mod reorg_launch;
+ mod rerank_routing;
++mod responses_api;
+ mod retry;
+ mod roundrobin_input_ids;
+ mod sampling_overrides;

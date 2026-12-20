@@ -1,0 +1,25 @@
+trial sglang-router-responses-api__vPjbYo8 (claude-code-upload): 23 ops
+[0] write create /workspace/sglang/sgl-router/src/protocol/responses/codec.rs ok
+[1] bash rc=0 codec.rs=hunks :: 'sed -i \'s/eJzLyAQAAXUA2Q==/eJzLyAQAATsA0g==/\' src/protocol/responses/codec.rs && grep -n "base64" Cargo.toml'
+[2] edit /workspace/sglang/sgl-router/Cargo.toml ok
+[3] write create /workspace/sglang/sgl-router/src/protocol/responses/mod.rs ok
+[4] write create /workspace/sglang/sgl-router/src/protocol/responses/request.rs ok
+[5] bash rc=0 request.rs=hunks :: "python3 - <<'EOF'\np='src/protocol/responses/request.rs'\ns=open(p).read()\ns=s.replace('''        Value::String(s) if !cal"
+[6] write create /workspace/sglang/sgl-router/src/protocol/responses/response.rs ok
+[7] write create /workspace/sglang/sgl-router/src/protocol/responses/stream.rs ok
+[8] write create /workspace/sglang/sgl-router/src/server/routes/responses.rs ok
+[9] bash rc=0 messages.rs=hunks mod.rs=hunks mod.rs=hunks unsupported.rs=hunks :: 'python3 - <<\'EOF\'\nimport re\np=\'src/server/routes/messages.rs\'\ns=open(p).read()\ns=s.replace("fn model_supports_inline_sys'
+[10] bash rc=0 app.rs=hunks :: "python3 - <<'EOF'\np='src/server/app.rs'\ns=open(p).read()\ns=s.replace('''pub fn build_router(ctx: Arc<AppContext>) -> Rou"
+[11] bash rc=0 mod.rs=hunks :: "sed -i 's/pub use request::{to_chat, Converted, Options, Refusal};/pub use request::{to_chat, Options, Refusal};/' src/p"
+[12] write create /workspace/sglang/sgl-router/tests/proxy/responses_api.rs ok
+[13] bash rc=0 main.rs=hunks :: "sed -i 's/^mod radix_tree_routing;/mod radix_tree_routing;\\nmod responses_api;/' tests/proxy/main.rs && cargo test --tes"
+[14] bash rc=0 responses_api.rs=hunks :: "sed -i 's/\\.add_with_cb(spec, None, WireProtocol::default().into())/.add_with_cb(spec, None, WireProtocol::default())/' "
+[15] bash rc=0 request.rs=hunks :: "cd /workspace/sglang/sgl-router && python3 - <<'EOF'\np='src/protocol/responses/request.rs'\ns=open(p).read()\ns=s.replace("
+[16] bash rc=0 request.rs=hunks codec.rs=hunks mod.rs=hunks response.rs=hunks stream.rs=hunks main.rs=changed(no hunks logged) responses_api.rs=changed(no hunks logged) :: "python3 - <<'EOF'\np='src/protocol/responses/request.rs'\ns=open(p).read()\nimport re\ni=s.index('        for req in [\\n    "
+[17] bash rc=0 README.md=hunks REFERENCE.md=hunks :: "python3 - <<'EOF'\np='README.md'\ns=open(p).read()\ns=s.replace('''| `POST /v1/messages`, `/v1/messages/count_tokens` | [An"
+[18] bash rc=0 request.rs=hunks mod.rs=hunks :: 'python3 - <<\'EOF\'\np=\'src/protocol/responses/request.rs\'\ns=open(p).read()\nold=s[s.index(\'        Some("json_schema") => {'
+[19] bash rc=0 mod.rs=hunks response.rs=hunks :: "python3 - <<'EOF'\np='src/protocol/responses/mod.rs'\ns=open(p).read()\ns=s.replace('''/// The Responses usage object for a"
+[20] bash rc=0 stream.rs=hunks mod.rs=hunks response.rs=hunks :: "python3 - <<'EOF'\np='src/protocol/responses/stream.rs'\ns=open(p).read()\ndef rep(a,b):\n    global s\n    assert a in s, a\n"
+[21] bash rc=0 responses_api.rs=hunks :: 'python3 - <<\'EOF\'\np=\'tests/proxy/responses_api.rs\'\ns=open(p).read()\na=\'\'\'    assert_eq!(sent["stream_options"], json!({"'
+[22] bash rc=0 REFERENCE.md=hunks :: "python3 - <<'EOF'\np='REFERENCE.md'\ns=open(p).read()\na='''Not served as the engine serves them: gpt-oss (harmony) models "
+REPLAY-DONE

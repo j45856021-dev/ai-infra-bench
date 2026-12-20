@@ -1,0 +1,3 @@
+rebuilt from trial vPjbYo8
+059e6f8328e4e138931bd35eef97176072b17acd87f28b2ad7d36585c5e6be37  vPjbYo8/solution.patch
+1b688fa1b9ae0b7aa4d3400dc982c785a78099b22733bf5a9c47ea1ce7705e28  vPjbYo8/untracked-files.tar.gz

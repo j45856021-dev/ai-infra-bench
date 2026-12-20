@@ -1,9 +1,9 @@
 {
     "task": {
-        "path": "/tmp/ai-infra-case.odnba3"
+        "path": "/home/azureuser/ai-infra-scratch/cases/ai-infra-case.lv7h5umj"
     },
-    "trial_name": "ai-infra-case.odnba3__4hGuyqW",
-    "trials_dir": "/home/azureuser/records/sglang-router-responses-api/final4/jobs/sglang-router-responses-api/sglang-router-responses-api--base",
+    "trial_name": "ai-infra-case.lv7h5umj__muaEprV",
+    "trials_dir": "/home/azureuser/ai-infra-scratch/harbor-jobs/sglang-router-responses-api/sglang-router-responses-api--base",
     "agent": {
         "name": "nop"
     },
@@ -13,5 +13,5 @@
         "memory_enforcement_policy": "limit",
         "override_cpus": 4
     },
-    "job_id": "6f50270a-3b89-4028-b252-b66ed486efca"
+    "job_id": "e6c3a5bd-3360-40c4-a088-18aa55122797"
 }
