@@ -1,0 +1,371 @@
+--- cutcall4-c1/s [200 | 200]
+    [4][1].item.status: "completed" | "incomplete"
+    [5][1].response.output[0].status: "completed" | "incomplete"
+--- cutcall4-c5/s [200 | 200]
+    [4][1].item.status: "completed" | "incomplete"
+    [5][1].response.output[0].status: "completed" | "incomplete"
+--- cutcall4-c13/s [200 | 200]
+    [4][1].item.status: "completed" | "incomplete"
+    [5][1].response.output[0].status: "completed" | "incomplete"
+--- cutcall4-c31/s [200 | 200]
+    [4][1].item.status: "completed" | "incomplete"
+    [5][1].response.output[0].status: "completed" | "incomplete"
+--- cutcall4-c60/s [200 | 200]
+    [4][1].item.status: "completed" | "incomplete"
+    [5][1].response.output[0].status: "completed" | "incomplete"
+--- cutcall4-c1000/s [200 | 200]
+    [4][1].item.status: "completed" | "incomplete"
+    [5][1].response.output[0].status: "completed" | "incomplete"
+--- cutcall6-c1/s [200 | 200]
+    events: created in_progress output_item.added function_call_arguments.done output_item.done incomplete
+      |  created in_progress output_item.added function_call_arguments.delta function_call_arguments.done output_item.done incomplete
+    .len: 6 | 7
+    [3][0]: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+    [3][1].arguments: "" | ABSENT
+    [3][1].name: "get_weather" | ABSENT
+    [3][1].type: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+    [3][1].delta: ABSENT | "{}"
+    [4][0]: "response.output_item.done" | "response.function_call_arguments.done"
+    [4][1].item: {"arguments": "", "call_id": "<call-0>", "name": "get_weather", "type": "function_call", "id": "<fc-0>", "status": "completed"} | ABSENT
+    [4][1].type: "response.output_item.done" | "response.function_call_arguments.done"
+    [4][1].item_id: ABSENT | "<fc-0>"
+    [4][1].arguments: ABSENT | "{}"
+    [4][1].name: ABSENT | "get_weather"
+    [5][0]: "response.incomplete" | "response.output_item.done"
+    [5][1].type: "response.incomplete" | "response.output_item.done"
+    [5][1].response: {"id": "<resp-0>", "object": "response", "created_at": 0, "model": "tiny", "output": [{"arguments": "", "call_id": "<call-0>", "name": "get_weather", "type": "function_call", "id": "<fc-0>", "status":...(1464) | ABSENT
+    [5][1].output_index: ABSENT | 0
+    [5][1].item: ABSENT | {"id": "<fc-0>", "type": "function_call", "call_id": "<call-0>", "name": "get_weather", "arguments": "{}", "status": "completed"}
+--- cutcall6-c5/s [200 | 200]
+    events: created in_progress output_item.added function_call_arguments.done output_item.done incomplete
+      |  created in_progress output_item.added function_call_arguments.delta function_call_arguments.done output_item.done incomplete
+    .len: 6 | 7
+    [3][0]: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+    [3][1].arguments: "" | ABSENT
+    [3][1].name: "get_weather" | ABSENT
+    [3][1].type: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+    [3][1].delta: ABSENT | "{}"
+    [4][0]: "response.output_item.done" | "response.function_call_arguments.done"
+    [4][1].item: {"arguments": "", "call_id": "<call-0>", "name": "get_weather", "type": "function_call", "id": "<fc-0>", "status": "completed"} | ABSENT
+    [4][1].type: "response.output_item.done" | "response.function_call_arguments.done"
+    [4][1].item_id: ABSENT | "<fc-0>"
+    [4][1].arguments: ABSENT | "{}"
+    [4][1].name: ABSENT | "get_weather"
+    [5][0]: "response.incomplete" | "response.output_item.done"
+    [5][1].type: "response.incomplete" | "response.output_item.done"
+    [5][1].response: {"id": "<resp-0>", "object": "response", "created_at": 0, "model": "tiny", "output": [{"arguments": "", "call_id": "<call-0>", "name": "get_weather", "type": "function_call", "id": "<fc-0>", "status":...(1464) | ABSENT
+    [5][1].output_index: ABSENT | 0
+    [5][1].item: ABSENT | {"id": "<fc-0>", "type": "function_call", "call_id": "<call-0>", "name": "get_weather", "arguments": "{}", "status": "completed"}
+--- cutcall6-c13/s [200 | 200]
+    events: created in_progress output_item.added function_call_arguments.done output_item.done incomplete
+      |  created in_progress output_item.added function_call_arguments.delta function_call_arguments.done output_item.done incomplete
+    .len: 6 | 7
+    [3][0]: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+    [3][1].arguments: "" | ABSENT
+    [3][1].name: "get_weather" | ABSENT
+    [3][1].type: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+    [3][1].delta: ABSENT | "{}"
+    [4][0]: "response.output_item.done" | "response.function_call_arguments.done"
+    [4][1].item: {"arguments": "", "call_id": "<call-0>", "name": "get_weather", "type": "function_call", "id": "<fc-0>", "status": "completed"} | ABSENT
+    [4][1].type: "response.output_item.done" | "response.function_call_arguments.done"
+    [4][1].item_id: ABSENT | "<fc-0>"
+    [4][1].arguments: ABSENT | "{}"
+    [4][1].name: ABSENT | "get_weather"
+    [5][0]: "response.incomplete" | "response.output_item.done"
+    [5][1].type: "response.incomplete" | "response.output_item.done"
+    [5][1].response: {"id": "<resp-0>", "object": "response", "created_at": 0, "model": "tiny", "output": [{"arguments": "", "call_id": "<call-0>", "name": "get_weather", "type": "function_call", "id": "<fc-0>", "status":...(1464) | ABSENT
+    [5][1].output_index: ABSENT | 0
+    [5][1].item: ABSENT | {"id": "<fc-0>", "type": "function_call", "call_id": "<call-0>", "name": "get_weather", "arguments": "{}", "status": "completed"}
+--- cutcall6-c31/s [200 | 200]
+    [4][1].item.status: "completed" | "incomplete"
+    [5][1].response.output[0].status: "completed" | "incomplete"
+--- cutcall6-c60/s [200 | 200]
+    [4][1].item.status: "completed" | "incomplete"
+    [5][1].response.output[0].status: "completed" | "incomplete"
+--- cutcall6-c1000/s [200 | 200]
+    [4][1].item.status: "completed" | "incomplete"
+    [5][1].response.output[0].status: "completed" | "incomplete"
+--- cutcall8-c1/s [200 | 200]
+    events: created in_progress output_item.added function_call_arguments.delta function_call_arguments.delta function_call_arguments.delta function_call_arguments.delta function_call_arguments.delta function_call_arguments.done output_item.done incomplete
+      |  created in_progress output_item.added function_call_arguments.delta function_call_arguments.delta function_call_arguments.delta function_call_arguments.delta function_call_arguments.delta function_call_arguments.delta function_call_arguments.done output_item.done incomplete
+    .len: 11 | 12
+    [8][0]: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+    [8][1].arguments: "{\"city\": \"Pari" | ABSENT
+    [8][1].name: "get_weather" | ABSENT
+    [8][1].type: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+    [8][1].delta: ABSENT | "s\"}"
+    [9][0]: "response.output_item.done" | "response.function_call_arguments.done"
+    [9][1].item: {"arguments": "{\"city\": \"Pari", "call_id": "<call-0>", "name": "get_weather", "type": "function_call", "id": "<fc-0>", "status": "completed"} | ABSENT
+    [9][1].type: "response.output_item.done" | "response.function_call_arguments.done"
+    [9][1].item_id: ABSENT | "<fc-0>"
+    [9][1].arguments: ABSENT | "{\"city\": \"Paris\"}"
+    [9][1].name: ABSENT | "get_weather"
+    [10][0]: "response.incomplete" | "response.output_item.done"
+    [10][1].type: "response.incomplete" | "response.output_item.done"
+    [10][1].response: {"id": "<resp-0>", "object": "response", "created_at": 0, "model": "tiny", "output": [{"arguments": "{\"city\": \"Pari", "call_id": "<call-0>", "name": "get_weather", "type": "function_call", "id": "<...(1481) | ABSENT
+    [10][1].output_index: ABSENT | 0
+    [10][1].item: ABSENT | {"id": "<fc-0>", "type": "function_call", "call_id": "<call-0>", "name": "get_weather", "arguments": "{\"city\": \"Paris\"}", "status": "completed"}
+--- cutcall8-c5/s [200 | 200]
+    events: created in_progress output_item.added function_call_arguments.delta function_call_arguments.done output_item.done incomplete
+      |  created in_progress output_item.added function_call_arguments.delta function_call_arguments.delta function_call_arguments.done output_item.done incomplete
+    .len: 7 | 8
+    [4][0]: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+    [4][1].arguments: "{\"city\": \"Pa" | ABSENT
+    [4][1].name: "get_weather" | ABSENT
+    [4][1].type: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+    [4][1].delta: ABSENT | "ris\"}"
+    [5][0]: "response.output_item.done" | "response.function_call_arguments.done"
+    [5][1].item: {"arguments": "{\"city\": \"Pa", "call_id": "<call-0>", "name": "get_weather", "type": "function_call", "id": "<fc-0>", "status": "completed"} | ABSENT
+    [5][1].type: "response.output_item.done" | "response.function_call_arguments.done"
+    [5][1].item_id: ABSENT | "<fc-0>"
+    [5][1].arguments: ABSENT | "{\"city\": \"Paris\"}"
+    [5][1].name: ABSENT | "get_weather"
+    [6][0]: "response.incomplete" | "response.output_item.done"
+    [6][1].type: "response.incomplete" | "response.output_item.done"
+    [6][1].response: {"id": "<resp-0>", "object": "response", "created_at": 0, "model": "tiny", "output": [{"arguments": "{\"city\": \"Pa", "call_id": "<call-0>", "name": "get_weather", "type": "function_call", "id": "<fc...(1479) | ABSENT
+    [6][1].output_index: ABSENT | 0
+    [6][1].item: ABSENT | {"id": "<fc-0>", "type": "function_call", "call_id": "<call-0>", "name": "get_weather", "arguments": "{\"city\": \"Paris\"}", "status": "completed"}
+--- cutcall8-c13/s [200 | 200]
+    events: created in_progress output_item.added function_call_arguments.done output_item.done incomplete
+      |  created in_progress output_item.added function_call_arguments.delta function_call_arguments.done output_item.done incomplete
+    .len: 6 | 7
+    [3][0]: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+    [3][1].arguments: "" | ABSENT
+    [3][1].name: "get_weather" | ABSENT
+    [3][1].type: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+    [3][1].delta: ABSENT | "{\"city\": \"Paris\"}"
+    [4][0]: "response.output_item.done" | "response.function_call_arguments.done"
+    [4][1].item: {"arguments": "", "call_id": "<call-0>", "name": "get_weather", "type": "function_call", "id": "<fc-0>", "status": "completed"} | ABSENT
+    [4][1].type: "response.output_item.done" | "response.function_call_arguments.done"
+    [4][1].item_id: ABSENT | "<fc-0>"
+    [4][1].arguments: ABSENT | "{\"city\": \"Paris\"}"
+    [4][1].name: ABSENT | "get_weather"
+    [5][0]: "response.incomplete" | "response.output_item.done"
+    [5][1].type: "response.incomplete" | "response.output_item.done"
+    [5][1].response: {"id": "<resp-0>", "object": "response", "created_at": 0, "model": "tiny", "output": [{"arguments": "", "call_id": "<call-0>", "name": "get_weather", "type": "function_call", "id": "<fc-0>", "status":...(1464) | ABSENT
+    [5][1].output_index: ABSENT | 0
+    [5][1].item: ABSENT | {"id": "<fc-0>", "type": "function_call", "call_id": "<call-0>", "name": "get_weather", "arguments": "{\"city\": \"Paris\"}", "status": "completed"}
+--- cutcall8-c31/s [200 | 200]
+    events: created in_progress output_item.added function_call_arguments.done output_item.done incomplete
+      |  created in_progress output_item.added function_call_arguments.delta function_call_arguments.done output_item.done incomplete
+    .len: 6 | 7
+    [3][0]: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+    [3][1].arguments: "" | ABSENT
+    [3][1].name: "get_weather" | ABSENT
+    [3][1].type: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+    [3][1].delta: ABSENT | "{\"city\": \"Paris\"}"
+    [4][0]: "response.output_item.done" | "response.function_call_arguments.done"
+    [4][1].item: {"arguments": "", "call_id": "<call-0>", "name": "get_weather", "type": "function_call", "id": "<fc-0>", "status": "completed"} | ABSENT
+    [4][1].type: "response.output_item.done" | "response.function_call_arguments.done"
+    [4][1].item_id: ABSENT | "<fc-0>"
+    [4][1].arguments: ABSENT | "{\"city\": \"Paris\"}"
+    [4][1].name: ABSENT | "get_weather"
+    [5][0]: "response.incomplete" | "response.output_item.done"
+    [5][1].type: "response.incomplete" | "response.output_item.done"
+    [5][1].response: {"id": "<resp-0>", "object": "response", "created_at": 0, "model": "tiny", "output": [{"arguments": "", "call_id": "<call-0>", "name": "get_weather", "type": "function_call", "id": "<fc-0>", "status":...(1464) | ABSENT
+    [5][1].output_index: ABSENT | 0
+    [5][1].item: ABSENT | {"id": "<fc-0>", "type": "function_call", "call_id": "<call-0>", "name": "get_weather", "arguments": "{\"city\": \"Paris\"}", "status": "completed"}
+--- cutcall8-c60/s [200 | 200]
+    events: created in_progress output_item.added function_call_arguments.done output_item.done incomplete
+      |  created in_progress output_item.added function_call_arguments.delta function_call_arguments.done output_item.done incomplete
+    .len: 6 | 7
+    [3][0]: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+    [3][1].arguments: "" | ABSENT
+    [3][1].name: "get_weather" | ABSENT
+    [3][1].type: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+    [3][1].delta: ABSENT | "{\"city\": \"Paris\"}"
+    [4][0]: "response.output_item.done" | "response.function_call_arguments.done"
+    [4][1].item: {"arguments": "", "call_id": "<call-0>", "name": "get_weather", "type": "function_call", "id": "<fc-0>", "status": "completed"} | ABSENT
+    [4][1].type: "response.output_item.done" | "response.function_call_arguments.done"
+    [4][1].item_id: ABSENT | "<fc-0>"
+    [4][1].arguments: ABSENT | "{\"city\": \"Paris\"}"
+    [4][1].name: ABSENT | "get_weather"
+    [5][0]: "response.incomplete" | "response.output_item.done"
+    [5][1].type: "response.incomplete" | "response.output_item.done"
+    [5][1].response: {"id": "<resp-0>", "object": "response", "created_at": 0, "model": "tiny", "output": [{"arguments": "", "call_id": "<call-0>", "name": "get_weather", "type": "function_call", "id": "<fc-0>", "status":...(1464) | ABSENT
+    [5][1].output_index: ABSENT | 0
+    [5][1].item: ABSENT | {"id": "<fc-0>", "type": "function_call", "call_id": "<call-0>", "name": "get_weather", "arguments": "{\"city\": \"Paris\"}", "status": "completed"}
+--- cutcall8-c1000/s [200 | 200]
+    [4][1].item.status: "completed" | "incomplete"
+    [5][1].response.output[0].status: "completed" | "incomplete"
+--- cutcustom6-c1/s [200 | 200]
+    events: created in_progress output_item.added custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.done output_item.done incomplete
+      |  created in_progress output_item.added custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.done output_item.done incomplete
+    .len: 20 | 21
+    [17][0]: "response.custom_tool_call_input.done" | "response.custom_tool_call_input.delta"
+    [17][1].input: "*** Begin Patch\n" | ABSENT
+    [17][1].type: "response.custom_tool_call_input.done" | "response.custom_tool_call_input.delta"
+    [17][1].delta: ABSENT | "+"
+    [18][0]: "response.output_item.done" | "response.custom_tool_call_input.done"
+    [18][1].item: {"call_id": "<call-0>", "input": "*** Begin Patch\n", "name": "apply_patch", "type": "custom_tool_call", "id": "<ctc-0>"} | ABSENT
+    [18][1].type: "response.output_item.done" | "response.custom_tool_call_input.done"
+    [18][1].item_id: ABSENT | "<ctc-0>"
+    [18][1].input: ABSENT | "*** Begin Patch\n+"
+    [19][0]: "response.incomplete" | "response.output_item.done"
+    [19][1].type: "response.incomplete" | "response.output_item.done"
+    [19][1].response: {"id": "<resp-0>", "object": "response", "created_at": 0, "model": "tiny", "output": [{"call_id": "<call-0>", "input": "*** Begin Patch\n", "name": "apply_patch", "type": "custom_tool_call", "id": "<c...(1458) | ABSENT
+    [19][1].output_index: ABSENT | 0
+    [19][1].item: ABSENT | {"id": "<ctc-0>", "type": "custom_tool_call", "call_id": "<call-0>", "name": "apply_patch", "input": "*** Begin Patch\n+"}
+--- cutcustom6-c5/s [200 | 200]
+    events: created in_progress output_item.added custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.done output_item.done incomplete
+      |  created in_progress output_item.added custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.done output_item.done incomplete
+    .len: 10 | 11
+    [7][0]: "response.custom_tool_call_input.done" | "response.custom_tool_call_input.delta"
+    [7][1].input: "*** Begin Patch" | ABSENT
+    [7][1].type: "response.custom_tool_call_input.done" | "response.custom_tool_call_input.delta"
+    [7][1].delta: ABSENT | "\n+"
+    [8][0]: "response.output_item.done" | "response.custom_tool_call_input.done"
+    [8][1].item: {"call_id": "<call-0>", "input": "*** Begin Patch", "name": "apply_patch", "type": "custom_tool_call", "id": "<ctc-0>"} | ABSENT
+    [8][1].type: "response.output_item.done" | "response.custom_tool_call_input.done"
+    [8][1].item_id: ABSENT | "<ctc-0>"
+    [8][1].input: ABSENT | "*** Begin Patch\n+"
+    [9][0]: "response.incomplete" | "response.output_item.done"
+    [9][1].type: "response.incomplete" | "response.output_item.done"
+    [9][1].response: {"id": "<resp-0>", "object": "response", "created_at": 0, "model": "tiny", "output": [{"call_id": "<call-0>", "input": "*** Begin Patch", "name": "apply_patch", "type": "custom_tool_call", "id": "<ctc...(1456) | ABSENT
+    [9][1].output_index: ABSENT | 0
+    [9][1].item: ABSENT | {"id": "<ctc-0>", "type": "custom_tool_call", "call_id": "<call-0>", "name": "apply_patch", "input": "*** Begin Patch\n+"}
+--- cutcustom6-c13/s [200 | 200]
+    events: created in_progress output_item.added custom_tool_call_input.delta custom_tool_call_input.done output_item.done incomplete
+      |  created in_progress output_item.added custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.done output_item.done incomplete
+    .len: 7 | 8
+    [4][0]: "response.custom_tool_call_input.done" | "response.custom_tool_call_input.delta"
+    [4][1].input: "*** Be" | ABSENT
+    [4][1].type: "response.custom_tool_call_input.done" | "response.custom_tool_call_input.delta"
+    [4][1].delta: ABSENT | "gin Patch\n+"
+    [5][0]: "response.output_item.done" | "response.custom_tool_call_input.done"
+    [5][1].item: {"call_id": "<call-0>", "input": "*** Be", "name": "apply_patch", "type": "custom_tool_call", "id": "<ctc-0>"} | ABSENT
+    [5][1].type: "response.output_item.done" | "response.custom_tool_call_input.done"
+    [5][1].item_id: ABSENT | "<ctc-0>"
+    [5][1].input: ABSENT | "*** Begin Patch\n+"
+    [6][0]: "response.incomplete" | "response.output_item.done"
+    [6][1].type: "response.incomplete" | "response.output_item.done"
+    [6][1].response: {"id": "<resp-0>", "object": "response", "created_at": 0, "model": "tiny", "output": [{"call_id": "<call-0>", "input": "*** Be", "name": "apply_patch", "type": "custom_tool_call", "id": "<ctc-0>"}], "...(1447) | ABSENT
+    [6][1].output_index: ABSENT | 0
+    [6][1].item: ABSENT | {"id": "<ctc-0>", "type": "custom_tool_call", "call_id": "<call-0>", "name": "apply_patch", "input": "*** Begin Patch\n+"}
+--- cutcustom6-c31/s [200 | 200]
+    events: created in_progress output_item.added custom_tool_call_input.done output_item.done incomplete
+      |  created in_progress output_item.added custom_tool_call_input.delta custom_tool_call_input.done output_item.done incomplete
+    .len: 6 | 7
+    [3][0]: "response.custom_tool_call_input.done" | "response.custom_tool_call_input.delta"
+    [3][1].input: "" | ABSENT
+    [3][1].type: "response.custom_tool_call_input.done" | "response.custom_tool_call_input.delta"
+    [3][1].delta: ABSENT | "*** Begin Patch\n+"
+    [4][0]: "response.output_item.done" | "response.custom_tool_call_input.done"
+    [4][1].item: {"call_id": "<call-0>", "input": "", "name": "apply_patch", "type": "custom_tool_call", "id": "<ctc-0>"} | ABSENT
+    [4][1].type: "response.output_item.done" | "response.custom_tool_call_input.done"
+    [4][1].item_id: ABSENT | "<ctc-0>"
+    [4][1].input: ABSENT | "*** Begin Patch\n+"
+    [5][0]: "response.incomplete" | "response.output_item.done"
+    [5][1].type: "response.incomplete" | "response.output_item.done"
+    [5][1].response: {"id": "<resp-0>", "object": "response", "created_at": 0, "model": "tiny", "output": [{"call_id": "<call-0>", "input": "", "name": "apply_patch", "type": "custom_tool_call", "id": "<ctc-0>"}], "status...(1441) | ABSENT
+    [5][1].output_index: ABSENT | 0
+    [5][1].item: ABSENT | {"id": "<ctc-0>", "type": "custom_tool_call", "call_id": "<call-0>", "name": "apply_patch", "input": "*** Begin Patch\n+"}
+--- cutcustom6-c60/s [200 | 200]
+    events: created in_progress output_item.added custom_tool_call_input.done output_item.done incomplete
+      |  created in_progress output_item.added custom_tool_call_input.delta custom_tool_call_input.done output_item.done incomplete
+    .len: 6 | 7
+    [3][0]: "response.custom_tool_call_input.done" | "response.custom_tool_call_input.delta"
+    [3][1].input: "" | ABSENT
+    [3][1].type: "response.custom_tool_call_input.done" | "response.custom_tool_call_input.delta"
+    [3][1].delta: ABSENT | "*** Begin Patch\n+"
+    [4][0]: "response.output_item.done" | "response.custom_tool_call_input.done"
+    [4][1].item: {"call_id": "<call-0>", "input": "", "name": "apply_patch", "type": "custom_tool_call", "id": "<ctc-0>"} | ABSENT
+    [4][1].type: "response.output_item.done" | "response.custom_tool_call_input.done"
+    [4][1].item_id: ABSENT | "<ctc-0>"
+    [4][1].input: ABSENT | "*** Begin Patch\n+"
+    [5][0]: "response.incomplete" | "response.output_item.done"
+    [5][1].type: "response.incomplete" | "response.output_item.done"
+    [5][1].response: {"id": "<resp-0>", "object": "response", "created_at": 0, "model": "tiny", "output": [{"call_id": "<call-0>", "input": "", "name": "apply_patch", "type": "custom_tool_call", "id": "<ctc-0>"}], "status...(1441) | ABSENT
+    [5][1].output_index: ABSENT | 0
+    [5][1].item: ABSENT | {"id": "<ctc-0>", "type": "custom_tool_call", "call_id": "<call-0>", "name": "apply_patch", "input": "*** Begin Patch\n+"}
+--- cutcustom8-c1/s [200 | 200]
+    events: created in_progress output_item.added custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.done output_item.done incomplete
+      |  created in_progress output_item.added custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.done output_item.done incomplete
+    .len: 40 | 41
+    [37][0]: "response.custom_tool_call_input.done" | "response.custom_tool_call_input.delta"
+    [37][1].input: "*** Begin Patch\n+ \"héllo\" \\ tab\t你好 😀\n*" | ABSENT
+    [37][1].type: "response.custom_tool_call_input.done" | "response.custom_tool_call_input.delta"
+    [37][1].delta: ABSENT | "*"
+    [38][0]: "response.output_item.done" | "response.custom_tool_call_input.done"
+    [38][1].item: {"call_id": "<call-0>", "input": "*** Begin Patch\n+ \"héllo\" \\ tab\t你好 😀\n*", "name": "apply_patch", "type": "custom_tool_call", "id": "<ctc-0>"} | ABSENT
+    [38][1].type: "response.output_item.done" | "response.custom_tool_call_input.done"
+    [38][1].item_id: ABSENT | "<ctc-0>"
+    [38][1].input: ABSENT | "*** Begin Patch\n+ \"héllo\" \\ tab\t你好 😀\n**"
+    [39][0]: "response.incomplete" | "response.output_item.done"
+    [39][1].type: "response.incomplete" | "response.output_item.done"
+    [39][1].response: {"id": "<resp-0>", "object": "response", "created_at": 0, "model": "tiny", "output": [{"call_id": "<call-0>", "input": "*** Begin Patch\n+ \"héllo\" \\ tab\t你好 😀\n*", "name": "apply_patch", "type": "c...(1485) | ABSENT
+    [39][1].output_index: ABSENT | 0
+    [39][1].item: ABSENT | {"id": "<ctc-0>", "type": "custom_tool_call", "call_id": "<call-0>", "name": "apply_patch", "input": "*** Begin Patch\n+ \"héllo\" \\ tab\t你好 😀\n**"}
+--- cutcustom8-c5/s [200 | 200]
+    events: created in_progress output_item.added custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.done output_item.done incomplete
+      |  created in_progress output_item.added custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.done output_item.done incomplete
+    .len: 15 | 16
+    [12][0]: "response.custom_tool_call_input.done" | "response.custom_tool_call_input.delta"
+    [12][1].input: "*** Begin Patch\n+ \"héllo\" \\ tab\t你好 😀" | ABSENT
+    [12][1].type: "response.custom_tool_call_input.done" | "response.custom_tool_call_input.delta"
+    [12][1].delta: ABSENT | "\n**"
+    [13][0]: "response.output_item.done" | "response.custom_tool_call_input.done"
+    [13][1].item: {"call_id": "<call-0>", "input": "*** Begin Patch\n+ \"héllo\" \\ tab\t你好 😀", "name": "apply_patch", "type": "custom_tool_call", "id": "<ctc-0>"} | ABSENT
+    [13][1].type: "response.output_item.done" | "response.custom_tool_call_input.done"
+    [13][1].item_id: ABSENT | "<ctc-0>"
+    [13][1].input: ABSENT | "*** Begin Patch\n+ \"héllo\" \\ tab\t你好 😀\n**"
+    [14][0]: "response.incomplete" | "response.output_item.done"
+    [14][1].type: "response.incomplete" | "response.output_item.done"
+    [14][1].response: {"id": "<resp-0>", "object": "response", "created_at": 0, "model": "tiny", "output": [{"call_id": "<call-0>", "input": "*** Begin Patch\n+ \"héllo\" \\ tab\t你好 😀", "name": "apply_patch", "type": "cust...(1482) | ABSENT
+    [14][1].output_index: ABSENT | 0
+    [14][1].item: ABSENT | {"id": "<ctc-0>", "type": "custom_tool_call", "call_id": "<call-0>", "name": "apply_patch", "input": "*** Begin Patch\n+ \"héllo\" \\ tab\t你好 😀\n**"}
+--- cutcustom8-c13/s [200 | 200]
+    events: created in_progress output_item.added custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.done output_item.done incomplete
+      |  created in_progress output_item.added custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.done output_item.done incomplete
+    .len: 9 | 10
+    [6][0]: "response.custom_tool_call_input.done" | "response.custom_tool_call_input.delta"
+    [6][1].input: "*** Begin Patch\n+ \"héllo\" \\" | ABSENT
+    [6][1].type: "response.custom_tool_call_input.done" | "response.custom_tool_call_input.delta"
+    [6][1].delta: ABSENT | " tab\t你好 😀\n**"
+    [7][0]: "response.output_item.done" | "response.custom_tool_call_input.done"
+    [7][1].item: {"call_id": "<call-0>", "input": "*** Begin Patch\n+ \"héllo\" \\", "name": "apply_patch", "type": "custom_tool_call", "id": "<ctc-0>"} | ABSENT
+    [7][1].type: "response.output_item.done" | "response.custom_tool_call_input.done"
+    [7][1].item_id: ABSENT | "<ctc-0>"
+    [7][1].input: ABSENT | "*** Begin Patch\n+ \"héllo\" \\ tab\t你好 😀\n**"
+    [8][0]: "response.incomplete" | "response.output_item.done"
+    [8][1].type: "response.incomplete" | "response.output_item.done"
+    [8][1].response: {"id": "<resp-0>", "object": "response", "created_at": 0, "model": "tiny", "output": [{"call_id": "<call-0>", "input": "*** Begin Patch\n+ \"héllo\" \\", "name": "apply_patch", "type": "custom_tool_ca...(1472) | ABSENT
+    [8][1].output_index: ABSENT | 0
+    [8][1].item: ABSENT | {"id": "<ctc-0>", "type": "custom_tool_call", "call_id": "<call-0>", "name": "apply_patch", "input": "*** Begin Patch\n+ \"héllo\" \\ tab\t你好 😀\n**"}
+--- cutcustom8-c31/s [200 | 200]
+    events: created in_progress output_item.added custom_tool_call_input.delta custom_tool_call_input.done output_item.done incomplete
+      |  created in_progress output_item.added custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.done output_item.done incomplete
+    .len: 7 | 8
+    [4][0]: "response.custom_tool_call_input.done" | "response.custom_tool_call_input.delta"
+    [4][1].input: "*** Begin Patch\n+ \"héllo\" \\ ta" | ABSENT
+    [4][1].type: "response.custom_tool_call_input.done" | "response.custom_tool_call_input.delta"
+    [4][1].delta: ABSENT | "b\t你好 😀\n**"
+    [5][0]: "response.output_item.done" | "response.custom_tool_call_input.done"
+    [5][1].item: {"call_id": "<call-0>", "input": "*** Begin Patch\n+ \"héllo\" \\ ta", "name": "apply_patch", "type": "custom_tool_call", "id": "<ctc-0>"} | ABSENT
+    [5][1].type: "response.output_item.done" | "response.custom_tool_call_input.done"
+    [5][1].item_id: ABSENT | "<ctc-0>"
+    [5][1].input: ABSENT | "*** Begin Patch\n+ \"héllo\" \\ tab\t你好 😀\n**"
+    [6][0]: "response.incomplete" | "response.output_item.done"
+    [6][1].type: "response.incomplete" | "response.output_item.done"
+    [6][1].response: {"id": "<resp-0>", "object": "response", "created_at": 0, "model": "tiny", "output": [{"call_id": "<call-0>", "input": "*** Begin Patch\n+ \"héllo\" \\ ta", "name": "apply_patch", "type": "custom_tool...(1475) | ABSENT
+    [6][1].output_index: ABSENT | 0
+    [6][1].item: ABSENT | {"id": "<ctc-0>", "type": "custom_tool_call", "call_id": "<call-0>", "name": "apply_patch", "input": "*** Begin Patch\n+ \"héllo\" \\ tab\t你好 😀\n**"}
+--- cutcustom8-c60/s [200 | 200]
+    events: created in_progress output_item.added custom_tool_call_input.done output_item.done incomplete
+      |  created in_progress output_item.added custom_tool_call_input.delta custom_tool_call_input.done output_item.done incomplete
+    .len: 6 | 7
+    [3][0]: "response.custom_tool_call_input.done" | "response.custom_tool_call_input.delta"
+    [3][1].input: "" | ABSENT
+    [3][1].type: "response.custom_tool_call_input.done" | "response.custom_tool_call_input.delta"
+    [3][1].delta: ABSENT | "*** Begin Patch\n+ \"héllo\" \\ tab\t你好 😀\n**"
+    [4][0]: "response.output_item.done" | "response.custom_tool_call_input.done"
+    [4][1].item: {"call_id": "<call-0>", "input": "", "name": "apply_patch", "type": "custom_tool_call", "id": "<ctc-0>"} | ABSENT
+    [4][1].type: "response.output_item.done" | "response.custom_tool_call_input.done"
+    [4][1].item_id: ABSENT | "<ctc-0>"
+    [4][1].input: ABSENT | "*** Begin Patch\n+ \"héllo\" \\ tab\t你好 😀\n**"
+    [5][0]: "response.incomplete" | "response.output_item.done"
+    [5][1].type: "response.incomplete" | "response.output_item.done"
+    [5][1].response: {"id": "<resp-0>", "object": "response", "created_at": 0, "model": "tiny", "output": [{"call_id": "<call-0>", "input": "", "name": "apply_patch", "type": "custom_tool_call", "id": "<ctc-0>"}], "status...(1441) | ABSENT
+    [5][1].output_index: ABSENT | 0
+    [5][1].item: ABSENT | {"id": "<ctc-0>", "type": "custom_tool_call", "call_id": "<call-0>", "name": "apply_patch", "input": "*** Begin Patch\n+ \"héllo\" \\ tab\t你好 😀\n**"}
+152/180 the same

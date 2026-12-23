@@ -1,0 +1,6 @@
+
+running 1 test
+test responses_parity::usage_counts_cached_tokens_without_the_cache_report ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 87 filtered out; finished in 0.10s
+

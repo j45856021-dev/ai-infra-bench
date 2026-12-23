@@ -1,0 +1,459 @@
+diff --git a/sgl-router/Cargo.toml b/sgl-router/Cargo.toml
+index e57754565803e6ac246317577753581afc928009..f0e88891fe18acf0e353faaaf48776eec5e884e3 100644
+--- a/sgl-router/Cargo.toml
++++ b/sgl-router/Cargo.toml
+@@ -73,6 +73,7 @@ hf-hub = { version = "0.4", default-features = false, features = ["ureq"] }
+ 
+ # Utilities
+ anyhow = "1"
++base64 = "0.22"
+ thiserror = "2"
+ clap = { version = "4", features = ["derive", "env"] }
+ tracing = "0.1"
+@@ -115,7 +116,6 @@ default = []
+ fips = ["dep:aws-lc-rs", "dep:rustls"]
+ 
+ [dev-dependencies]
+-base64 = "0.22"
+ dirs = "5"
+ http-body-util = "0.1"
+ # HTTP/2-only mock server for the proxy h2c forwarding tests (tests/proxy/h2c_forward.rs).
+diff --git a/sgl-router/README.md b/sgl-router/README.md
+index 96bf982ccc9071720f74296ac32fee5e0c98d0fc..0a50860e76298b079be1ca31fe97c20a4ac6d640 100644
+--- a/sgl-router/README.md
++++ b/sgl-router/README.md
+@@ -109,6 +109,7 @@ every flag.
+ | Endpoint | Purpose |
+ | --- | --- |
+ | `POST /v1/chat/completions`, `POST /v1/completions` | OpenAI API, served [over `/generate`](#openai-over-generate) |
++| `POST /v1/responses` | Stateless OpenAI Responses API, routed as chat, buffered or SSE |
+ | `POST`/`PUT /generate` | SGLang [native generate](#native-generate), buffered or SSE |
+ | `POST /v1/messages`, `/v1/messages/count_tokens` | [Anthropic Messages](#anthropic-messages) |
+ | `POST /v1/embeddings`, `/v1/classify`, `/v1/rerank` | [Embeddings, classify and rerank](#embeddings-classify-and-rerank) |
+@@ -120,9 +121,9 @@ every flag.
+ | `GET /healthz`, `/readyz` | Liveness and readiness; `/health`, `/liveness`, and `/readiness` are aliases |
+ | `GET /metrics` | Prometheus metrics, see [monitoring/README.md](monitoring/README.md) |
+ 
+-Endpoints for features the router does not provide yet (the Responses and
+-Conversations APIs, `/v1/loads`) answer `501` with error code
+-`unsupported_endpoint`.
++Responses requests that depend on stored state, use background mode, or ask for
++logprobs return `400`. Other Responses routes, the Conversations API, and
++`/v1/loads` still answer `501` with error code `unsupported_endpoint`.
+ 
+ Both edges speak cleartext HTTP/2 where the peer does; see
+ [operations](#operations). With `--grpc-port`, the router also serves the
+diff --git a/sgl-router/src/protocol/mod.rs b/sgl-router/src/protocol/mod.rs
+index bc210b606d6951646a8c84791d9f6a75954e4170..dfe283c537011620b5102b7454a1175435e5d56f 100644
+--- a/sgl-router/src/protocol/mod.rs
++++ b/sgl-router/src/protocol/mod.rs
+@@ -4,4 +4,5 @@
+ //! Client protocols served by converting to and from chat completions.
+ 
+ pub(crate) mod anthropic;
++pub(crate) mod responses;
+ pub(crate) mod sse;
+diff --git a/sgl-router/src/protocol/sse.rs b/sgl-router/src/protocol/sse.rs
+index a5748bd8b25e6658a523c02f6ee9554139805924..27b27572d9e3aedba0e9a5fd8e2e65ea964050e7 100644
+--- a/sgl-router/src/protocol/sse.rs
++++ b/sgl-router/src/protocol/sse.rs
+@@ -15,46 +15,62 @@ pub trait SseTransducer: Send + 'static {
+     fn finish(&mut self) -> Vec<u8>;
+     fn fail(&mut self, message: &str) -> Vec<u8>;
+     fn is_terminal(&self) -> bool;
++    fn should_drain(&self) -> bool {
++        true
++    }
++}
++
++/// Wrap a chat SSE body in `conv`. Drain normal completions so the SSE pump
++/// sees EOF, not a client disconnect.
++pub fn transduce_body<T: SseTransducer>(body: Body, conv: T) -> Body {
++    transduce_body_with_prefix(body, conv, Vec::new())
+ }
+ 
+-/// Wrap a chat SSE body in `conv`. After a terminal event the upstream is
+-/// drained, so the SSE pump sees a normal end, not a client disconnect.
+-pub fn transduce_body<T: SseTransducer>(body: Body, mut conv: T) -> Body {
+-    let mut inner = body.into_data_stream();
+-    // `inner` must not be polled after it ends.
+-    let mut inner_done = false;
++pub(crate) fn transduce_body_with_prefix<T: SseTransducer>(
++    body: Body,
++    mut conv: T,
++    prefix: Vec<u8>,
++) -> Body {
++    let mut inner = Some(body.into_data_stream());
++    let mut prefix = (!prefix.is_empty()).then_some(prefix);
+     let out = futures::stream::poll_fn(move |cx| loop {
+-        if inner_done {
+-            return Poll::Ready(None);
++        if let Some(prefix) = prefix.take() {
++            return Poll::Ready(Some(Ok(Bytes::from(prefix))));
+         }
++        let Some(stream) = &mut inner else {
++            return Poll::Ready(None);
++        };
+         if conv.is_terminal() {
+-            return match inner.poll_next_unpin(cx) {
++            if !conv.should_drain() {
++                inner = None;
++                return Poll::Ready(None);
++            }
++            return match stream.poll_next_unpin(cx) {
+                 Poll::Ready(Some(_)) => continue,
+                 Poll::Ready(None) => {
+-                    inner_done = true;
++                    inner = None;
+                     Poll::Ready(None)
+                 }
+                 Poll::Pending => Poll::Pending,
+             };
+         }
+-        let bytes = match inner.poll_next_unpin(cx) {
++        let bytes = match stream.poll_next_unpin(cx) {
+             Poll::Pending => return Poll::Pending,
+             Poll::Ready(Some(Ok(chunk))) => conv.feed(&chunk),
+             Poll::Ready(Some(Err(e))) => {
+                 tracing::warn!(error = %e, "protocol stream: upstream body error");
+-                inner_done = true;
++                inner = None;
+                 let out = conv.fail("upstream stream interrupted");
+                 return Poll::Ready(Some(Ok::<_, std::io::Error>(Bytes::from(out))));
+             }
+             Poll::Ready(None) => {
+-                inner_done = true;
+-                let out = conv.finish();
+-                if out.is_empty() {
+-                    return Poll::Ready(None);
+-                }
+-                return Poll::Ready(Some(Ok(Bytes::from(out))));
++                inner = None;
++                conv.finish()
+             }
+         };
++        if conv.is_terminal() && !conv.should_drain() {
++            inner = None;
++        }
+         if !bytes.is_empty() {
+             return Poll::Ready(Some(Ok(Bytes::from(bytes))));
+         }
+@@ -73,14 +89,23 @@ pub(crate) struct LineBuffer {
+ 
+ impl LineBuffer {
+     pub(crate) fn push(&mut self, chunk: &[u8], mut f: impl FnMut(&[u8])) {
++        self.push_with_overflow(chunk, |line| {
++            if let Some(line) = line {
++                f(line);
++            }
++        });
++    }
++
++    pub(crate) fn push_with_overflow(&mut self, chunk: &[u8], mut f: impl FnMut(Option<&[u8]>)) {
+         let mut rest = chunk;
+         while let Some(nl) = rest.iter().position(|&b| b == b'\n') {
+             if self.line.len() + nl <= MAX_LINE_BYTES {
+                 self.line.extend_from_slice(&rest[..nl]);
+                 let line = std::mem::take(&mut self.line);
+-                f(line.strip_suffix(b"\r").unwrap_or(&line));
++                f(Some(line.strip_suffix(b"\r").unwrap_or(&line)));
+             } else {
+                 self.line.clear();
++                f(None);
+             }
+             rest = &rest[nl + 1..];
+         }
+@@ -88,6 +113,7 @@ impl LineBuffer {
+             self.line.extend_from_slice(rest);
+         } else {
+             self.line.clear();
++            f(None);
+         }
+     }
+ 
+diff --git a/sgl-router/src/server/app.rs b/sgl-router/src/server/app.rs
+index 6ff8661f8626dc3f011354fbee8958f10dfe54ea..5b13ea1e05c86dacd6fadf7621d67f139dbae4aa 100644
+--- a/sgl-router/src/server/app.rs
++++ b/sgl-router/src/server/app.rs
+@@ -242,6 +242,13 @@ pub fn build_router_with_body_limit(ctx: Arc<AppContext>, max_body_bytes: usize)
+                 .layer(DefaultBodyLimit::max(max_body_bytes))
+                 .layer(middleware::from_fn(log_413)),
+         )
++        .route(
++            "/v1/responses",
++            post(crate::server::routes::responses::create)
++                .fallback(crate::server::routes::unsupported::unsupported)
++                .layer(DefaultBodyLimit::max(max_body_bytes))
++                .layer(middleware::from_fn(log_413)),
++        )
+         .route(
+             "/v1/messages",
+             messages_route(
+diff --git a/sgl-router/src/server/app_context.rs b/sgl-router/src/server/app_context.rs
+index b7551da775d804e8f7d872be665be2e6d86c1b58..f04aca53b3f9e4d837acabdd7d0bdfaccd662fa9 100644
+--- a/sgl-router/src/server/app_context.rs
++++ b/sgl-router/src/server/app_context.rs
+@@ -91,6 +91,14 @@ pub struct AppContext {
+ }
+ 
+ impl AppContext {
++    /// An unreported capability counts as false.
++    pub(crate) fn supports_inline_system(&self) -> bool {
++        let workers = self
++            .registry
++            .workers_for(&ModelId(self.config.model.id.clone()));
++        !workers.is_empty() && workers.iter().all(|worker| worker.supports_inline_system())
++    }
++
+     pub fn new(
+         config: Config,
+         tokenizers: Arc<TokenizerRegistry>,
+diff --git a/sgl-router/src/server/routes/chat.rs b/sgl-router/src/server/routes/chat.rs
+index ab86d5e2752ce0f7d7b7cef22780d915c83411e0..838944738edf758184abd5aac04140060e3ee522 100644
+--- a/sgl-router/src/server/routes/chat.rs
++++ b/sgl-router/src/server/routes/chat.rs
+@@ -118,6 +118,7 @@ fn resolve_max_body_bytes(raw: Option<&std::ffi::OsStr>) -> (usize, BodyCapSourc
+ #[derive(Clone, Copy)]
+ pub enum Endpoint {
+     Chat,
++    Responses,
+     Completions,
+     Generate,
+     Embeddings,
+@@ -134,6 +135,14 @@ pub async fn chat_completions(
+     serve_http(ctx, Endpoint::Chat, headers, body).await
+ }
+ 
++pub(super) async fn responses_chat(
++    ctx: Arc<AppContext>,
++    headers: HeaderMap,
++    body: Bytes,
++) -> Result<Response<Body>, ApiError> {
++    serve_http(ctx, Endpoint::Responses, headers, body).await
++}
++
+ /// OpenAI `/v1/completions`, forwarded to the engine's with the same request and response.
+ pub async fn completions(
+     State(ctx): State<Arc<AppContext>>,
+@@ -252,7 +261,7 @@ pub fn prompt_ids(ctx: &AppContext, endpoint: Endpoint, text: &str) -> Option<Ve
+ impl Endpoint {
+     fn path(self) -> &'static str {
+         match self {
+-            Endpoint::Chat => CHAT_PATH,
++            Endpoint::Chat | Endpoint::Responses => CHAT_PATH,
+             Endpoint::Completions => COMPLETIONS_PATH,
+             Endpoint::Generate => GENERATE_PATH,
+             Endpoint::Embeddings => EMBEDDINGS_PATH,
+@@ -290,24 +299,20 @@ fn prepare_now<'a>(
+     let model = ModelId(ctx.config.model.id.clone());
+     let routing = ModelRouting::lookup(ctx, &model)?;
+     let request = match endpoint {
+-        Endpoint::Chat | Endpoint::Completions => {
++        Endpoint::Chat | Endpoint::Responses | Endpoint::Completions => {
+             let mut fields = parse_routing_fields(&body)?;
+             let sent = fields.model.take();
+             let sent =
+                 ModelId(sent.ok_or_else(|| ApiError::BadRequest("missing `model` field".into()))?);
+             let (_, body) = canonicalize_model_alias(ctx, sent, body)?;
+             let needs_tokens = routing.needs_request_tokens(ctx);
+-            let path = if matches!(endpoint, Endpoint::Chat) {
+-                CHAT_PATH
+-            } else {
+-                COMPLETIONS_PATH
+-            };
++            let path = endpoint.path();
+             if grpc && matches!(endpoint, Endpoint::Completions) {
+                 PreparedRequest::completion(ctx, model, fields, body, needs_tokens)?
+             } else if grpc {
+                 PreparedRequest::openai_grpc(ctx, path, model, fields, headers, body, needs_tokens)?
+             } else {
+-                PreparedRequest::openai(ctx, path, model, fields, headers, body, needs_tokens)?
++                PreparedRequest::openai(ctx, endpoint, model, fields, headers, body, needs_tokens)?
+             }
+         }
+         Endpoint::Generate => PreparedRequest::generate(ctx, model, body)?,
+diff --git a/sgl-router/src/server/routes/chat/preparation.rs b/sgl-router/src/server/routes/chat/preparation.rs
+index 24a071d25facce2f42bd66595f4d6b575d86eb04..bd7ec8ada837e967a1a579fe996c19b9f653d39b 100644
+--- a/sgl-router/src/server/routes/chat/preparation.rs
++++ b/sgl-router/src/server/routes/chat/preparation.rs
+@@ -128,7 +128,7 @@ impl PreparedRequest {
+     /// OpenAI layer is reproduced for them, else to its own route as sent.
+     pub(super) fn openai(
+         ctx: &AppContext,
+-        path: &'static str,
++        endpoint: super::Endpoint,
+         model: ModelId,
+         fields: RoutingFields,
+         headers: &HeaderMap,
+@@ -137,13 +137,14 @@ impl PreparedRequest {
+     ) -> Result<Self, ApiError> {
+         Self::openai_inner(
+             ctx,
+-            path,
++            endpoint.path(),
+             model,
+             fields,
+             headers,
+             body,
+             policy_needs_request_tokens,
+             true,
++            matches!(endpoint, super::Endpoint::Responses),
+         )
+     }
+ 
+@@ -165,6 +166,7 @@ impl PreparedRequest {
+             body,
+             policy_needs_request_tokens,
+             false,
++            false,
+         )
+     }
+ 
+@@ -178,6 +180,7 @@ impl PreparedRequest {
+         mut body: Bytes,
+         policy_needs_request_tokens: bool,
+         lower: bool,
++        responses: bool,
+     ) -> Result<Self, ApiError> {
+         // MiniMax-M3.1's thinking contract, before anything renders or forwards the
+         // body, so the engine and the router's render see the same request.
+@@ -189,14 +192,31 @@ impl PreparedRequest {
+             }
+         }
+         // The fleet's sampling contract applies to the client's body on both routes.
+-        let sampling_defaults =
++        let mut sampling_defaults =
+             resolve_sampling_defaults(&ctx.config.model.sampling_overrides, &fields, &ctx.metrics)?;
++        // Responses falls back to 0.7 rather than chat's 1.0, after both the
++        // fleet contract and the model's generation config have had precedence.
++        if responses
++            && fields.sampling_field(SamplingField::Temperature) == SamplingValue::Absent
++            && !sampling_defaults
++                .iter()
++                .any(|(field, _)| *field == SamplingField::Temperature)
++            && !uses_model_temperature(ctx, &model)
++        {
++            sampling_defaults.push((
++                SamplingField::Temperature,
++                Number::from_f64(0.7).expect("finite temperature"),
++            ));
++        }
+         let defaults: Vec<_> = sampling_defaults
+             .iter()
+             .map(|(field, value)| (field.wire_name(), value.to_string()))
+             .collect();
+         let with_defaults = append_fields(&body, &defaults).unwrap_or_else(|| body.clone());
+-        let lowered = if lower {
++        let lowered = if responses && fields.max_completion_tokens == Some(0) {
++            // The Generate lowering treats zero as unset, unlike Responses.
++            Err("responses_zero_budget")
++        } else if lower {
+             lower_openai(ctx, path, &model, headers, &with_defaults).and_then(
+                 |(generate, responder)| {
+                     let generate =
+@@ -718,6 +738,20 @@ fn model_openai_settings(ctx: &AppContext, model: &ModelId) -> Option<Arc<OpenAi
+     agree.then_some(first)
+ }
+ 
++fn uses_model_temperature(ctx: &AppContext, model: &ModelId) -> bool {
++    ctx.tokenizers
++        .chat_model()
++        .generation_config
++        .get("temperature")
++        .is_some_and(|value| !value.is_null())
++        && model_openai_settings(ctx, model).is_none_or(|settings| {
++            settings
++                .sampling_defaults
++                .as_deref()
++                .is_none_or(|defaults| defaults == "model")
++        })
++}
++
+ fn header_str<'a>(headers: &'a HeaderMap, name: &str) -> Option<&'a str> {
+     headers.get(name).and_then(|value| value.to_str().ok())
+ }
+diff --git a/sgl-router/src/server/routes/messages.rs b/sgl-router/src/server/routes/messages.rs
+index c94146cc2fa1a9f5d609513775a916e882fee628..158075d795b3e8e74d6ebc9efab09971b90ecb85 100644
+--- a/sgl-router/src/server/routes/messages.rs
++++ b/sgl-router/src/server/routes/messages.rs
+@@ -14,7 +14,6 @@ use axum::middleware::Next;
+ use axum::response::IntoResponse;
+ use bytes::Bytes;
+ 
+-use crate::discovery::ModelId;
+ use crate::off_worker;
+ use crate::protocol::anthropic::{
+     self, response::chat_to_message, stream::MessagesStream, EchoContext,
+@@ -39,7 +38,7 @@ pub(crate) async fn messages(
+     headers: HeaderMap,
+     body: Bytes,
+ ) -> Response<Body> {
+-    let inline_system = model_supports_inline_system(&ctx);
++    let inline_system = ctx.supports_inline_system();
+     let prepared = off_worker::run_for_body(body.len(), || {
+         let converted = parse(&body, false, inline_system)?;
+         let chat_body = Bytes::from(serde_json::to_vec(&converted.chat).expect("serialize chat"));
+@@ -61,7 +60,7 @@ pub(crate) async fn count_tokens(
+     State(ctx): State<Arc<AppContext>>,
+     body: Bytes,
+ ) -> Response<Body> {
+-    let inline_system = model_supports_inline_system(&ctx);
++    let inline_system = ctx.supports_inline_system();
+     let mut converted =
+         match off_worker::run_for_body(body.len(), || parse(&body, true, inline_system)) {
+             Ok(c) => c,
+@@ -101,15 +100,6 @@ fn parse(
+     anthropic::to_chat(req, count_only, inline_system).map_err(ApiError::BadRequest)
+ }
+ 
+-/// Whether every worker of the served model renders a system message after
+-/// the first; a worker that does not report it counts as no.
+-fn model_supports_inline_system(ctx: &AppContext) -> bool {
+-    let workers = ctx
+-        .registry
+-        .workers_for(&ModelId(ctx.config.model.id.clone()));
+-    !workers.is_empty() && workers.iter().all(|w| w.supports_inline_system())
+-}
+-
+ /// `echo` is `Some((echo, streaming))`, `None` on the error paths.
+ async fn adapt(resp: Response<Body>, echo: Option<(EchoContext, bool)>) -> Response<Body> {
+     let (mut parts, body) = resp.into_parts();
+diff --git a/sgl-router/src/server/routes/mod.rs b/sgl-router/src/server/routes/mod.rs
+index 0622f108a6b127311b11844ae2e888e499647f88..d10eecc0c5a087d6a25af2bcabb05bac916eb463 100644
+--- a/sgl-router/src/server/routes/mod.rs
++++ b/sgl-router/src/server/routes/mod.rs
+@@ -7,6 +7,7 @@ pub mod health;
+ pub mod messages;
+ pub mod metrics;
+ pub mod models;
++pub mod responses;
+ pub mod tokenize;
+ pub mod unsupported;
+ pub mod worker_info;
+diff --git a/sgl-router/src/server/routes/unsupported.rs b/sgl-router/src/server/routes/unsupported.rs
+index 0c6e858b76622852d0fb4cd1615e6497463d6413..3c380d43db9a6e803b56211aebf1864b9cbbac04 100644
+--- a/sgl-router/src/server/routes/unsupported.rs
++++ b/sgl-router/src/server/routes/unsupported.rs
+@@ -9,9 +9,8 @@ use crate::server::error::ApiError;
+ use axum::http::Uri;
+ use axum::response::{IntoResponse, Response};
+ 
+-/// The OpenAI Responses and Conversations APIs, and the engine's `/v1/loads`.
++/// Stored Responses, Conversations, and the engine's `/v1/loads`.
+ pub(crate) const UNSUPPORTED_PATHS: &[&str] = &[
+-    "/v1/responses",
+     "/v1/responses/{*rest}",
+     "/v1/conversations",
+     "/v1/conversations/{*rest}",
+diff --git a/sgl-router/tests/proxy/main.rs b/sgl-router/tests/proxy/main.rs
+index 37fdd85d7733ebf41fa80939a14abbfeddf43fed..3360268648d8354ea76e185f5dc1b0153a2d89ef 100644
+--- a/sgl-router/tests/proxy/main.rs
++++ b/sgl-router/tests/proxy/main.rs
+@@ -31,6 +31,7 @@ mod pd_protocol_binding;
+ mod radix_tree_routing;
+ mod reorg_launch;
+ mod rerank_routing;
++mod responses_api;
+ mod retry;
+ mod roundrobin_input_ids;
+ mod sampling_overrides;

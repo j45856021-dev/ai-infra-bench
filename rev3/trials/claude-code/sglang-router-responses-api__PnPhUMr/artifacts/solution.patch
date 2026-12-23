@@ -1,0 +1,85 @@
+diff --git a/sgl-router/Cargo.toml b/sgl-router/Cargo.toml
+index e57754565803e6ac246317577753581afc928009..a0b66c673208cb582db87f9cca6ba2e3ed70aead 100644
+--- a/sgl-router/Cargo.toml
++++ b/sgl-router/Cargo.toml
+@@ -79,6 +79,8 @@ tracing = "0.1"
+ tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+ futures = "0.3"
+ bytes = "1"
++# `reasoning.encrypted_content` on /v1/responses: the engine's zlib + urlsafe-base64 blob.
++base64 = "0.22"
+ # Gzips the /internal/kv_snapshot body once per build and inflates a peer's (see `fetch_body` in state/kv_events/bootstrap/fetch.rs).
+ flate2 = "1"
+ rand = "0.8"
+diff --git a/sgl-router/src/protocol/mod.rs b/sgl-router/src/protocol/mod.rs
+index bc210b606d6951646a8c84791d9f6a75954e4170..dfe283c537011620b5102b7454a1175435e5d56f 100644
+--- a/sgl-router/src/protocol/mod.rs
++++ b/sgl-router/src/protocol/mod.rs
+@@ -4,4 +4,5 @@
+ //! Client protocols served by converting to and from chat completions.
+ 
+ pub(crate) mod anthropic;
++pub(crate) mod responses;
+ pub(crate) mod sse;
+diff --git a/sgl-router/src/server/app.rs b/sgl-router/src/server/app.rs
+index 6ff8661f8626dc3f011354fbee8958f10dfe54ea..3cc54d59c3fcd03dbbabe8dae7e36777a6ea8d42 100644
+--- a/sgl-router/src/server/app.rs
++++ b/sgl-router/src/server/app.rs
+@@ -256,6 +256,16 @@ pub fn build_router_with_body_limit(ctx: Arc<AppContext>, max_body_bytes: usize)
+                 max_body_bytes,
+             ),
+         )
++        .route(
++            "/v1/responses",
++            post(crate::server::routes::responses::responses)
++                .fallback(crate::server::routes::unsupported::unsupported)
++                .layer(DefaultBodyLimit::max(max_body_bytes))
++                .layer(middleware::from_fn(log_413))
++                .layer(middleware::from_fn(
++                    crate::server::routes::responses::envelope_413,
++                )),
++        )
+         .route(
+             "/v1/completions",
+             post(crate::server::routes::chat::completions)
+diff --git a/sgl-router/src/server/routes/mod.rs b/sgl-router/src/server/routes/mod.rs
+index 0622f108a6b127311b11844ae2e888e499647f88..d10eecc0c5a087d6a25af2bcabb05bac916eb463 100644
+--- a/sgl-router/src/server/routes/mod.rs
++++ b/sgl-router/src/server/routes/mod.rs
+@@ -7,6 +7,7 @@ pub mod health;
+ pub mod messages;
+ pub mod metrics;
+ pub mod models;
++pub mod responses;
+ pub mod tokenize;
+ pub mod unsupported;
+ pub mod worker_info;
+diff --git a/sgl-router/src/server/routes/unsupported.rs b/sgl-router/src/server/routes/unsupported.rs
+index 0c6e858b76622852d0fb4cd1615e6497463d6413..08381ff27c776ccc6ac5b097fcf3b7230058e346 100644
+--- a/sgl-router/src/server/routes/unsupported.rs
++++ b/sgl-router/src/server/routes/unsupported.rs
+@@ -9,9 +9,10 @@ use crate::server::error::ApiError;
+ use axum::http::Uri;
+ use axum::response::{IntoResponse, Response};
+ 
+-/// The OpenAI Responses and Conversations APIs, and the engine's `/v1/loads`.
++/// The stored-response routes under `/v1/responses/`, the Conversations API,
++/// and the engine's `/v1/loads`. `POST /v1/responses` is served; its other
++/// methods also answer here.
+ pub(crate) const UNSUPPORTED_PATHS: &[&str] = &[
+-    "/v1/responses",
+     "/v1/responses/{*rest}",
+     "/v1/conversations",
+     "/v1/conversations/{*rest}",
+diff --git a/sgl-router/tests/proxy/main.rs b/sgl-router/tests/proxy/main.rs
+index 37fdd85d7733ebf41fa80939a14abbfeddf43fed..3360268648d8354ea76e185f5dc1b0153a2d89ef 100644
+--- a/sgl-router/tests/proxy/main.rs
++++ b/sgl-router/tests/proxy/main.rs
+@@ -31,6 +31,7 @@ mod pd_protocol_binding;
+ mod radix_tree_routing;
+ mod reorg_launch;
+ mod rerank_routing;
++mod responses_api;
+ mod retry;
+ mod roundrobin_input_ids;
+ mod sampling_overrides;

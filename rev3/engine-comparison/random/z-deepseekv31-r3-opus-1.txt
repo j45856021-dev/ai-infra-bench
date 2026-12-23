@@ -1,0 +1,67 @@
+deepseekv31: 1096/1200 the same
+   42 .len: 12 | 13
+      e.g. 38 stream ['<think>\nSee <b>.\n</think>\n\n<｜tool▁calls▁begin｜><｜tool▁call▁begin｜>get_time<｜tool▁sep｜>{}<｜tool▁call▁end｜><｜tool▁calls▁end｜>\n']
+          .len: 12 | 13
+          [9][0]: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+          [9][1].arguments: "" | ABSENT
+          [9][1].name: "get_time" | ABSENT
+   38 .len: 6 | 7
+      e.g. 74 stream ['<｜tool▁calls▁begin｜><｜tool▁call▁begin｜>apply_patch<｜tool▁sep｜>{"input": ""}<｜tool▁call▁end｜><｜tool▁calls▁end｜><｜tool▁calls▁begin｜><｜tool▁call▁begin｜>apply_patch<｜tool▁sep｜>{"input": "*** Begin Patch\\n+ \\"héllo\\" \\\\ tab\\t你好 😀\\n*** End Patch"}<｜tool▁call▁end｜><｜tool▁calls▁end｜><｜tool▁calls▁begin｜><｜tool▁call▁begin｜>apply_patch<｜tool▁sep｜>{"input": "*** Begin Patch\\n+ \\"héllo\\" \\\\ tab\\t你好 😀\\n*** End Patch"}<｜tool▁call▁end｜><｜tool▁call▁begin｜>get_time<｜tool▁sep｜>{"tz": "CET"}<｜tool▁call▁end｜><｜tool▁calls▁end｜>{x}']
+          .len: 6 | 7
+          [3][0]: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+          [3][1].arguments: "" | ABSENT
+          [3][1].name: "apply_patch<｜tool▁sep｜>{\"input\": \"\"}<｜tool▁call▁end｜><｜tool▁calls▁end｜><｜tool▁calls▁begin｜><｜tool▁call▁begin｜>apply_patch<｜tool▁sep｜>{\"input\": \"*** Begin Patch\\n+ \\\"héllo\\\" \\\\ tab\\t你好 ...(444) | ABSENT
+   7 .len: 16 | 17
+      e.g. 476 stream ['<think>\n\n</think>\n\n<｜tool▁calls▁begin｜><｜tool▁call▁begin｜>get_weather<｜tool▁sep｜>{"city": ""}<｜tool▁call▁end｜><｜tool▁call▁begin｜>get_time<｜tool▁sep｜>{"tz": "CET"}<｜tool▁call▁end｜><｜tool▁calls▁end｜><｜tool▁calls▁begin｜><｜tool▁call▁begin｜>apply_patch<｜tool▁sep｜>{"input": "*** Begin Patch\\n+ \\"héllo\\" \\\\ tab\\t你好 😀\\n*** End Patch"}<｜tool▁call▁en', 'd｜><｜tool▁calls▁end｜><｜tool▁calls▁begin｜><｜tool▁c', 'all▁begin｜>apply_patch<｜tool▁sep｜>{"input": "*** Begin Patch\\n+ \\"héllo\\" \\\\ tab\\t你好 😀\\n*** End Patch"}<｜tool▁call▁end｜><｜tool▁call▁begin｜>get_weather<｜tool▁sep｜>{"city": ""}<｜tool▁call▁end｜><｜tool▁calls▁end｜>']
+          .len: 16 | 17
+          [13][0]: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+          [13][1].arguments: "" | ABSENT
+          [13][1].name: "apply_patch<｜tool▁sep｜>{\"input\": \"*** Begin Patch\\n+ \\\"héllo\\\" \\\\ tab\\t你好 😀\\n*** End Patch\"}<｜tool▁call▁end｜><｜tool▁call▁begin｜>get_weather" | ABSENT
+   6 .len: 18 | 19
+      e.g. 263 stream ['<think>\n</think>{x}<｜to', 'ol▁calls▁begin｜><｜tool▁call▁begin｜>get_time<｜tool▁sep｜>{}<｜tool▁call▁end｜><｜tool▁calls▁end｜>']
+          .len: 18 | 19
+          [15][0]: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+          [15][1].arguments: "" | ABSENT
+          [15][1].name: "get_time" | ABSENT
+   3 .len: 10 | 11
+      e.g. 388 stream ['<｜tool▁calls▁begin｜><｜tool▁call▁begin｜>get_weather<｜tool▁sep｜>{"city": ""}<｜tool▁call▁end｜><｜tool▁calls▁end｜><｜tool▁calls▁begin｜><｜tool▁call▁', 'begin｜>get_time<｜to', 'ol▁sep｜>{"tz": "CET"}<｜tool▁call▁end｜><｜tool▁calls▁end｜>']
+          .len: 10 | 11
+          [7][0]: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+          [7][1].arguments: "" | ABSENT
+          [7][1].name: "get_time" | ABSENT
+   2 .len: 23 | 24
+      e.g. 416 stream ['<thin', 'k>\n', '\n</think><｜tool▁calls▁begi', 'n｜><｜tool▁call▁begin｜>get_time<｜tool▁sep｜>{"tz": "CE', 'T"}<｜tool▁call▁end｜><｜tool▁call▁begin｜>apply_pat', 'ch<｜tool▁sep｜>{"input": "*** Begin Patch\\n+ \\"héllo\\" \\\\ tab\\t你好 😀\\n*** End Patch"}<｜tool▁call▁end｜><｜tool▁calls▁end｜><｜tool▁calls▁begin｜><｜tool▁call▁begin｜>get_weather<｜tool▁sep｜>{"city": ""}<｜tool▁call▁end｜><｜tool▁call▁begin｜>apply_patch<｜tool▁sep｜>{"input": "*** Begin Patch\\n+ \\"héllo\\" \\\\ tab\\t你好 😀\\n*** End Patch"}<｜tool▁call▁end｜><｜tool▁calls▁end｜>\n']
+          .len: 23 | 24
+          [20][0]: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+          [20][1].arguments: "" | ABSENT
+          [20][1].name: "apply_patch<｜tool▁sep｜>{\"input\": \"*** Begin Patch\\n+ \\\"héllo\\\" \\\\ tab\\t你好 😀\\n*** End Patch\"}<｜tool▁call▁end｜><｜tool▁calls▁end｜><｜tool▁calls▁begin｜><｜tool▁call▁begin｜>get_weather<｜tool▁se...(267) | ABSENT
+   2 .len: 22 | 23
+      e.g. 409 stream ['<think>\n\n</think>\n\n<｜tool▁calls▁begi', 'n｜><｜tool▁call▁begin｜>get_weather<｜to', 'ol▁sep｜>{"city": ""}<｜tool▁call▁end｜><｜tool▁calls▁end｜><｜tool▁calls▁begin｜><｜tool▁c', 'al', 'l▁begin｜>apply_patch<', '｜tool▁sep｜>{"input": "a"}<｜tool▁call▁end｜><｜tool▁calls▁end｜>  ']
+          .len: 22 | 23
+          [19][0]: "response.custom_tool_call_input.done" | "response.custom_tool_call_input.delta"
+          [19][1].input: "" | ABSENT
+          [19][1].type: "response.custom_tool_call_input.done" | "response.custom_tool_call_input.delta"
+   1 .len: 19 | 20
+      e.g. 65 stream ['<thi', 'nk>\nHmm. </think>\n\n<｜tool▁calls▁begin｜><｜tool▁call▁begin｜>a', 'pply_patch', '<｜tool▁sep｜>{"input"', ': ""}<｜tool▁call▁end｜><｜too', 'l▁calls▁end｜><｜tool▁calls▁begin｜><｜tool▁call▁begin｜>', 'get_weather<｜tool▁sep｜>{"city": "São Paulo \\"x\\" \\\\ \\n"}<｜tool▁call▁', 'end｜><｜tool▁calls▁end｜><｜tool▁calls▁begin｜><｜tool▁call', '▁beg', 'in｜>get_time<｜tool▁sep｜>{}<｜tool▁call▁end｜><｜tool▁calls▁end｜>']
+          .len: 19 | 20
+          [16][0]: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+          [16][1].arguments: "" | ABSENT
+          [16][1].name: "get_time" | ABSENT
+   1 .len: 13 | 14
+      e.g. 167 stream ['<think>\nHmm.', ' \n</think><｜tool▁calls▁begin｜><｜tool▁call▁begin｜>get_weather<', '｜tool▁sep｜>{"city": "São Paulo \\"x\\" \\\\ \\n"}<｜tool▁call▁end｜><｜tool▁calls▁end｜><｜tool▁calls▁begin｜><｜tool▁call▁begin｜>apply_patch<｜tool▁sep｜>{"input": "*** Begin Patch\\n+ \\"héllo\\" \\\\ tab\\t你好 😀\\n*** End Patch"}<｜tool▁call▁end｜><｜tool▁call▁begin｜>get_weather<｜tool▁sep｜>{"city": "São Paulo \\"x\\" \\\\ \\n"}<｜tool▁call▁end｜><｜tool▁calls▁end｜>']
+          .len: 13 | 14
+          [10][0]: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+          [10][1].arguments: "" | ABSENT
+          [10][1].name: "get_weather<｜tool▁sep｜>{\"city\": \"São Paulo \\\"x\\\" \\\\ \\n\"}<｜tool▁call▁end｜><｜tool▁calls▁end｜><｜tool▁calls▁begin｜><｜tool▁call▁begin｜>apply_patch<｜tool▁sep｜>{\"input\": \"*** Begin Patch\\n+ \...(295) | ABSENT
+   1 .len: 17 | 18
+      e.g. 179 stream ['<think>\n\n</think', '><｜tool▁calls▁begin｜><｜tool▁call▁begin｜>get_weather<｜tool▁sep｜>{"c', 'ity": "Paris", "days": 2}<｜tool▁call▁end｜', '><｜tool▁calls▁end｜> 你好', ' 😀 <｜tool▁calls▁begin｜><｜tool▁c', 'all▁begin｜>get_weather<｜tool▁sep｜>{"city": "São Paulo \\"x\\" \\\\ \\n"}<｜tool▁call▁end｜><｜tool▁calls▁end｜>']
+          .len: 17 | 18
+          [14][0]: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+          [14][1].arguments: "" | ABSENT
+          [14][1].name: "get_weather" | ABSENT
+   1 .len: 20 | 21
+      e.g. 420 stream ['<think>\nHmm. \n</think><｜tool▁calls▁begin｜><｜tool▁call▁begin｜>apply_patch<｜tool▁sep｜>{"input": "a"}<｜too', 'l▁call▁end｜>', '<｜tool▁calls▁end｜><｜tool▁calls▁begin｜><｜tool▁call▁begin｜>get_weather<｜tool▁sep｜>{"', 'city": ""}', '<｜tool▁call▁end｜><｜tool▁call▁begin｜>get_time<｜to', 'ol▁sep｜>{"tz": "CET"}<｜tool▁call▁end｜><｜tool▁calls▁end｜>  ']
+          .len: 20 | 21
+          [17][0]: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+          [17][1].arguments: "" | ABSENT
+          [17][1].name: "get_time" | ABSENT

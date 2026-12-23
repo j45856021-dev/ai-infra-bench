@@ -1,0 +1,19 @@
+hermes: 1197/1200 the same
+   1 .len: 31 | 37
+      e.g. 38 stream ['<t', 'hink>\nSee ', '<b>.\n</think>\nLet me ch', 'eck.a < b<tool_call>{"name": "apply_patch", "a', 'r', 'guments": {"input": "a"}}</tool_', 'call><tool_call>{"nam', 'e": "get_time", "arguments": {}}', '</', 'tool_call> 你好 😀 ']
+          .len: 31 | 37
+          [30][0]: "response.completed" | "response.output_item.added"
+          [30][1].type: "response.completed" | "response.output_item.added"
+          [30][1].response: {"id": "<resp-0>", "object": "response", "created_at": 0, "model": "tiny", "output": [{"id": "<rs-0>", "summary": [], "type": "reasoning", "content": [{"text": "\nSee <b>.\n", "type": "reasoning_text"...(2127) | ABSENT
+   1 .len: 7 | 13
+      e.g. 82 stream ['<tool_call>{"name": "apply_patch", "arguments": {"input": "a"}}</tool_call><tool_call>{"name": "get_time", "arguments": {}}', '</', 'tool_call>\n\nOk: ']
+          .len: 7 | 13
+          [6][0]: "response.completed" | "response.output_item.added"
+          [6][1].type: "response.completed" | "response.output_item.added"
+          [6][1].response: {"id": "<resp-0>", "object": "response", "created_at": 0, "model": "tiny", "output": [{"call_id": "<call-0>", "input": "a", "name": "apply_patch", "type": "custom_tool_call", "id": "<ctc-0>"}], "statu...(1414) | ABSENT
+   1 .len: 24 | 18
+      e.g. 274 stream ['<tool_call>', '{"', 'name": ', '"get_w', 'eathe', 'r", "arg', 'um', 'ents": {"', 'city": ', '"Sã', 'o Paulo \\', '"x\\" \\\\ \\n"}}</tool_call>', '<tool', '_call>{"', 'name": ', '"get_', 'weath', 'er", "arguments": {"c', 'i', 'ty": "São Paulo \\"x\\" \\\\ \\n"}}</tool_call>', '\n\nOk: ']
+          .len: 24 | 18
+          [7][1].item.id: "<msg-0>" | "<fc-1>"
+          [7][1].item.content: [] | ABSENT
+          [7][1].item.role: "assistant" | ABSENT

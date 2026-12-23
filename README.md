@@ -2,6 +2,8 @@
 
 Run records for the ai-infra-bench task `sglang-router-responses-api`, linked from its pull request.
 
+**Current version of the task: see [`rev3/`](rev3/README.md)** for its trials, validation and comparison with the engine. The rest of this page describes the earlier version, pull request head `5cb934b`.
+
 - Validated task directory: `tasks/sglang-router-responses-api` of the pull request head `5cb934b`, sha256 in `validation/task-tree.sha256`. The runs used local commit `a670f72` (`validation/commit`), which has the same task directory; the head was then rebased onto a newer `main`, which changed only `.github/projects.json` and `NOTICE`. The scripts below name these local commits. It moves the verifier out of the candidate's process: the candidate's `sgl-router` binary runs as its own unprivileged process, and a trusted harness built from `/tests` checks only its HTTP replies. The harness runs 71 tests, 38 of them ported from the router's Base proxy suite, and the verifier stops with reward 0 when it cannot secure its output directory. The records for the previous verifier (commit `1912847`) are in this branch's history.
 - Retained image: `sha256:86394b33df4f5fba330cb4404490c9b6dbfd4f2524e7cd57a11db50e0f15e89b`
 - Harbor 0.22.0

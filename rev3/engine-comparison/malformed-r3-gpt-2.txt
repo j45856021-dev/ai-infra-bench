@@ -1,0 +1,10 @@
+400|200 model :: null
+404|200 model :: ""  "x"  " 8 "  "8.0"  "1e-1"
+400|200 stream :: null
+200|400 top_logprobs :: true  5  8.0  " 8 "  "8.0"
+200|400 session_id :: ""  "x"  " 8 "  "8.0"  "1e-1"
+200|400 tools.parameters :: {"type": "x"}
+200|400 message.phase :: true  5  0  1.5  8.0  ""  "x"  " 8 "  "8.0"  "1e-1"  []  ["x"]  [1]  {}  {"a": 1}  {"type": "x"}
+400|200 rs.summary :: true  5  1.5  8.0
+400|200 rs.content :: true  5  1.5  8.0
+1437/1479 the same

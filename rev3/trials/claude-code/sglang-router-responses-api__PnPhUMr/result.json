@@ -1,0 +1,125 @@
+{
+    "id": "2c544805-e582-405d-8508-711adf6f826a",
+    "task_name": "ai-infra-bench/sglang-router-responses-api",
+    "trial_name": "sglang-router-responses-api__PnPhUMr",
+    "trial_uri": "file:///home/azureuser/ai-infra-scratch/harbor-jobs/rollouts/sglang-router-responses-api--claude-code-upload--claude-opus-5-5--high--x0.3--20261223-001336/sglang-router-responses-api__PnPhUMr",
+    "task_id": {
+        "path": "/home/azureuser/ai-infra-scratch/rollout-task/6677/sglang-router-responses-api"
+    },
+    "source": null,
+    "task_checksum": "24f792067524b0f7078e432f7cf053b479e3b98b41e43024b8596411289e46e8",
+    "config": {
+        "task": {
+            "path": "/home/azureuser/ai-infra-scratch/rollout-task/6677/sglang-router-responses-api",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "sglang-router-responses-api__PnPhUMr",
+        "trials_dir": "/home/azureuser/ai-infra-scratch/harbor-jobs/rollouts/sglang-router-responses-api--claude-code-upload--claude-opus-5-5--high--x0.3--20261223-001336",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": 0.3,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": 1.0,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "tools.harbor_agents.claude_upload:ClaudeCodeUpload",
+            "import_path": null,
+            "model_name": "claude-opus-5-5",
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [
+                "172.17.0.1"
+            ],
+            "kwargs": {
+                "reasoning_effort": "high"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "cpu_enforcement_policy": "ignore",
+            "memory_enforcement_policy": "ignore",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "dc5f8a72-b461-4d1e-9977-eb5b1236ab2f",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "claude-code-upload",
+        "version": "2.1.332",
+        "model_info": {
+            "name": "claude-opus-5-5",
+            "provider": "anthropic"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 22074192,
+        "n_cache_tokens": 17552340,
+        "n_output_tokens": 470853,
+        "cost_usd": 35.536535999999984,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0,
+            "build_exit_code": 0,
+            "harness_build_exit_code": 0,
+            "tests_exit_code": 1,
+            "cleanup_exit_code": 0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-23T00:13:37.884159Z",
+    "finished_at": "2026-12-23T01:29:12.184188Z",
+    "environment_setup": {
+        "started_at": "2026-12-23T00:13:37.942670Z",
+        "finished_at": "2026-12-23T00:13:44.134310Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-23T00:13:44.134362Z",
+        "finished_at": "2026-12-23T00:13:45.538089Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-23T00:13:45.538245Z",
+        "finished_at": "2026-12-23T01:27:02.205464Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-23T01:27:05.290635Z",
+        "finished_at": "2026-12-23T01:28:59.618382Z"
+    },
+    "step_results": null
+}

@@ -1,0 +1,21 @@
+--- thinkcall-c1000/s [200 | 200]
+    events: created in_progress output_item.added content_part.added reasoning_text.delta reasoning_text.done content_part.done output_item.done output_item.added function_call_arguments.done output_item.done completed
+      |  created in_progress output_item.added content_part.added reasoning_text.delta reasoning_text.done content_part.done output_item.done output_item.added function_call_arguments.delta function_call_arguments.done output_item.done completed
+    .len: 12 | 13
+    [9][0]: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+    [9][1].arguments: "" | ABSENT
+    [9][1].name: "get_weather" | ABSENT
+    [9][1].type: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+    [9][1].delta: ABSENT | "{}"
+    [10][0]: "response.output_item.done" | "response.function_call_arguments.done"
+    [10][1].item: {"arguments": "", "call_id": "<call-0>", "name": "get_weather", "type": "function_call", "id": "<fc-0>", "status": "completed"} | ABSENT
+    [10][1].type: "response.output_item.done" | "response.function_call_arguments.done"
+    [10][1].item_id: ABSENT | "<fc-0>"
+    [10][1].arguments: ABSENT | "{}"
+    [10][1].name: ABSENT | "get_weather"
+    [11][0]: "response.completed" | "response.output_item.done"
+    [11][1].type: "response.completed" | "response.output_item.done"
+    [11][1].response: {"id": "<resp-0>", "object": "response", "created_at": 0, "model": "tiny", "output": [{"id": "<rs-0>", "summary": [], "type": "reasoning", "content": [{"text": "\nSee.\n", "type": "reasoning_text"}], ...(1601) | ABSENT
+    [11][1].output_index: ABSENT | 1
+    [11][1].item: ABSENT | {"type": "function_call", "arguments": "{}", "status": "completed", "id": "<fc-0>", "call_id": "<call-0>", "name": "get_weather"}
+179/180 the same

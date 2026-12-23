@@ -1,0 +1,43 @@
+lfm2: 1189/1200 the same
+   4 .len: 17 | 13
+      e.g. 210 stream ["<|tool_call_start|>[apply_patch(input='')]<|tool_call_end|>Let me check.<|tool_call_start|>[get_time()]<|tool_call_e", 'nd|><|tool_cal', 'l_start|>[get_time()]<|tool_call_end|>\n\nOk: ']
+          .len: 17 | 13
+          [3][1].delta: "{\"input\": \"\"}{}" | "{\"input\": \"\"}{}{}"
+          [4][1].input: "{\"input\": \"\"}{}" | "{\"input\": \"\"}{}{}"
+          [5][1].item.input: "{\"input\": \"\"}{}" | "{\"input\": \"\"}{}{}"
+   2 .len: 17 | 14
+      e.g. 547 stream ["<|tool_call_start|>[get_weather(city='", '\')]<|tool_call_end|>{x}<|tool_call_start|>[get_weather(city=\'São Paulo "x" \\\\ \\', "n')]<|tool_call_end", '|>']
+          .len: 17 | 14
+          [4][0]: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+          [4][1].arguments: "{\"city\": \"\"}" | ABSENT
+          [4][1].name: "get_weather" | ABSENT
+   1 .len: 31 | 27
+      e.g. 68 stream ['<think>\nSe', 'e ', '<b>.\n</think>\n<|tool_call_start|>[apply_patch(inpu', "t='a')]<|tool_call", '_end|>\n\nOk: <|t', 'ool_call_start|>[a', 'pply_patch', "(input='*** Begin Pa", 'tc', 'h\\n+ "héllo" \\\\ tab\\t你好 😀\\n*** End Patch\')]<|tool_call_end|>\nand then\n']
+          .len: 31 | 27
+          [20][1].item.phase: "commentary" | "final_answer"
+          [25][1].item.phase: "commentary" | "final_answer"
+          [26][0]: "response.output_item.added" | "response.completed"
+   1 .len: 28 | 25
+      e.g. 283 stream ['<t', "hink>\nSee <b>.\n</think>\n\n<|tool_call_start|>[apply_patch(input='a')]<|tool_call_end|><|tool_call_start|>[get_tim", "e(tz='CET')]<|to", 'ol_call_end|>Done', "<|tool_call_start|>[apply_patch(input='')]<|tool", '_call_end|>\nand then\n']
+          .len: 28 | 25
+          [18][1].item.phase: "commentary" | "final_answer"
+          [23][1].item.phase: "commentary" | "final_answer"
+          [24][0]: "response.output_item.added" | "response.completed"
+   1 .len: 16 | 14
+      e.g. 429 stream ["<|tool_call_start|>[get_weather(city='')]<|tool_call_end|>\n\nO", 'k: <|tool_call_start|>[apply_pat', "ch(input='')]<|tool_call_end|>"]
+          .len: 16 | 14
+          [4][0]: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+          [4][1].arguments: "{\"city\": \"\"}" | ABSENT
+          [4][1].name: "get_weather" | ABSENT
+   1 .len: 23 | 20
+      e.g. 507 stream ["<think>\nSee <b>.\n</think><|tool_call_start|>[get_weather(city='')]<|tool_call_end|>Let me check.<|tool_call_start", '|>[get_w', 'eather(city', "='Pari", "s',", ' days=2)]<|tool_call_end|>']
+          .len: 23 | 20
+          [10][0]: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+          [10][1].arguments: "{\"city\": \"\"}" | ABSENT
+          [10][1].name: "get_weather" | ABSENT
+   1 .len: 30 | 27
+      e.g. 537 stream ['<think>\nHmm. </think>\n\n<|tool_call_s', "tart|>[get_weather(city='Paris',", ' d', 'ays=2', ')]<|tool_call_end|>\nand ', 'then\n<|tool_c', 'all', '_st', "art|>[get_time(tz='CET')]<|tool_call_end|><|tool_call_start|>[get_wea", "ther(city='Paris', days=2)]<|tool_call_end|>"]
+          .len: 30 | 27
+          [16][0]: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+          [16][1].arguments: "{\"city\": \"Paris\", \"days\": 2}" | ABSENT
+          [16][1].name: "get_weather" | ABSENT

@@ -1,0 +1,661 @@
+--- out-abort/b [200 | 200]
+    .error.message: "Aborted" | "Generation aborted"
+--- out-abort/s [200 | 200]
+    [9][1].response.error.message: "Aborted" | "Generation aborted"
+--- out-abort400/b [200 | 200]
+    .error.message: "prompt too long" | "Generation aborted"
+--- out-abort400/s [200 | 200]
+    [2][1].response.error.message: "prompt too long" | "Generation aborted"
+--- out-abort503/b [200 | 200]
+    .error.message: "queue full at 10.0.0.1" | "Generation aborted"
+--- out-abort503/s [200 | 200]
+    [2][1].response.error.message: "queue full at 10.0.0.1" | "Generation aborted"
+--- out-raise/b [400 | 200]
+    status 400 | 200: {"error": {"message": "worker exploded at 10.0.0.1", "type": "invalid_request_error", "param": null, "code": 400}} | "ok"
+--- out-raise/s [200 | 200]
+    [5][1].response.error.message: "worker exploded at 10.0.0.1" | "Upstream generation failed"
+--- tools-abort/b [200 | 200]
+    .error.message: "Aborted" | "Generation aborted"
+--- tools-abort/s [200 | 200]
+    [9][1].response.error.message: "Aborted" | "Generation aborted"
+--- tools-cutcall/s [200 | 200]
+    events: created in_progress output_item.added function_call_arguments.done output_item.done incomplete
+      |  created in_progress output_item.added function_call_arguments.delta function_call_arguments.done output_item.done incomplete
+    .len: 6 | 7
+    [3][0]: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+    [3][1].arguments: "" | ABSENT
+    [3][1].name: "get_weather" | ABSENT
+    [3][1].type: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+    [3][1].delta: ABSENT | "{}"
+    [4][0]: "response.output_item.done" | "response.function_call_arguments.done"
+    [4][1].item: {"arguments": "", "call_id": "<call-0>", "name": "get_weather", "type": "function_call", "id": "<fc-0>", "status": "completed"} | ABSENT
+    [4][1].type: "response.output_item.done" | "response.function_call_arguments.done"
+    [4][1].item_id: ABSENT | "<fc-0>"
+    [4][1].arguments: ABSENT | "{}"
+    [4][1].name: ABSENT | "get_weather"
+    [5][0]: "response.incomplete" | "response.output_item.done"
+    [5][1].type: "response.incomplete" | "response.output_item.done"
+    [5][1].response: {"id": "<resp-0>", "object": "response", "created_at": 0, "model": "tiny", "output": [{"arguments": "", "call_id": "<call-0>", "name": "get_weather", "type": "function_call", "id": "<fc-0>", "status":...(1464) | ABSENT
+    [5][1].output_index: ABSENT | 0
+    [5][1].item: ABSENT | {"type": "function_call", "arguments": "{}", "status": "completed", "id": "<fc-0>", "call_id": "<call-0>", "name": "get_weather"}
+--- tools-abortcall/b [200 | 200]
+    .error.message: "Aborted" | "Generation aborted"
+--- tools-abortcall/s [200 | 200]
+    events: created in_progress output_item.added function_call_arguments.done output_item.done failed
+      |  created in_progress output_item.added function_call_arguments.delta function_call_arguments.done output_item.done failed
+    .len: 6 | 7
+    [3][0]: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+    [3][1].arguments: "" | ABSENT
+    [3][1].name: "get_weather" | ABSENT
+    [3][1].type: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+    [3][1].delta: ABSENT | "{}"
+    [4][0]: "response.output_item.done" | "response.function_call_arguments.done"
+    [4][1].item: {"arguments": "", "call_id": "<call-0>", "name": "get_weather", "type": "function_call", "id": "<fc-0>", "status": "completed"} | ABSENT
+    [4][1].type: "response.output_item.done" | "response.function_call_arguments.done"
+    [4][1].item_id: ABSENT | "<fc-0>"
+    [4][1].arguments: ABSENT | "{}"
+    [4][1].name: ABSENT | "get_weather"
+    [5][0]: "response.failed" | "response.output_item.done"
+    [5][1].type: "response.failed" | "response.output_item.done"
+    [5][1].response: {"id": "<resp-0>", "object": "response", "created_at": 0, "model": "tiny", "output": [{"arguments": "", "call_id": "<call-0>", "name": "get_weather", "type": "function_call", "id": "<fc-0>", "status":...(1475) | ABSENT
+    [5][1].output_index: ABSENT | 0
+    [5][1].item: ABSENT | {"type": "function_call", "arguments": "{}", "status": "completed", "id": "<fc-0>", "call_id": "<call-0>", "name": "get_weather"}
+--- tools-cutcustom/s [200 | 200]
+    [3][1].delta: "{\"input\": \"" | "*** Be"
+    [4][1].input: "{\"input\": \"" | "*** Be"
+    [5][1].item.input: "{\"input\": \"" | "*** Be"
+    [6][1].response.output[0].input: "{\"input\": \"" | "*** Be"
+--- tools-raise/b [400 | 200]
+    status 400 | 200: {"error": {"message": "worker exploded at 10.0.0.1", "type": "invalid_request_error", "param": null, "code": 400}} | "ok"
+--- tools-raise/s [200 | 200]
+    [5][1].response.error.message: "worker exploded at 10.0.0.1" | "Upstream generation failed"
+--- in-item-unknown/b [400 | 400]
+    error.param: None | input
+--- in-item-unknown/s [400 | 400]
+    error.param: None | input
+--- in-not-object/b [400 | 400]
+    error.type: Bad Request | invalid_request_error
+    error.param: None | input
+--- in-not-object/s [400 | 400]
+    error.type: Bad Request | invalid_request_error
+    error.param: None | input
+--- in-item-web_search_call/b [400 | 400]
+    error.param: None | input
+--- in-item-web_search_call/s [400 | 400]
+    error.param: None | input
+--- in-item-file_search_call/b [400 | 400]
+    error.param: None | input
+--- in-item-file_search_call/s [400 | 400]
+    error.param: None | input
+--- in-item-computer_call/b [400 | 400]
+    error.param: None | input
+--- in-item-computer_call/s [400 | 400]
+    error.param: None | input
+--- in-item-code_interpreter_call/b [400 | 400]
+    error.param: None | input
+--- in-item-code_interpreter_call/s [400 | 400]
+    error.param: None | input
+--- in-item-image_generation_call/b [400 | 400]
+    error.param: None | input
+--- in-item-image_generation_call/s [400 | 400]
+    error.param: None | input
+--- in-item-local_shell_call/b [400 | 400]
+    error.param: None | input
+--- in-item-local_shell_call/s [400 | 400]
+    error.param: None | input
+--- in-item-mcp_call/b [400 | 400]
+    error.param: None | input
+--- in-item-mcp_call/s [400 | 400]
+    error.param: None | input
+--- in-item-mcp_list_tools/b [400 | 400]
+    error.param: None | input
+--- in-item-mcp_list_tools/s [400 | 400]
+    error.param: None | input
+--- in-item-compaction/b [400 | 400]
+    error.param: None | input
+--- in-item-compaction/s [400 | 400]
+    error.param: None | input
+--- in-item-item_reference/b [400 | 400]
+    error.param: None | input
+--- in-item-item_reference/s [400 | 400]
+    error.param: None | input
+--- in-item-shell_call/b [400 | 400]
+    error.param: None | input
+--- in-item-shell_call/s [400 | 400]
+    error.param: None | input
+--- in-item-apply_patch_call/b [400 | 400]
+    error.param: None | input
+--- in-item-apply_patch_call/s [400 | 400]
+    error.param: None | input
+--- opt-temperature-5/s [200 | 400]
+    status 200 | 400: "ok" | {"error": {"message": "1 validation error:\n  {'type': 'greater_than_equal', 'loc': ('body', 'temperature'), 'msg': 'Input should be greater than or equal to 0', 'input': -1, 'ctx': {'ge': 0.0}}\n\n  ...(568)
+--- opt-temperature-6/b [200 | 200]
+    .temperature: 0.5 | "0.5"
+--- opt-temperature-6/s [200 | 200]
+    [0][1].response.temperature: 0.5 | "0.5"
+    [1][1].response.temperature: 0.5 | "0.5"
+    [11][1].response.temperature: 0.5 | "0.5"
+--- opt-temperature-7/b [400 | 400]
+    error.type: Bad Request | invalid_request_error
+--- opt-temperature-7/s [400 | 400]
+    error.type: Bad Request | invalid_request_error
+--- opt-top_p-1/s [200 | 400]
+    status 200 | 400: "ok" | {"error": {"message": "top_p must be in (0, 1], got 0.0.", "type": "invalid_request_error", "param": null, "code": 400}}
+--- opt-top_p-4/s [200 | 400]
+    status 200 | 400: "ok" | {"error": {"message": "top_p must be in (0, 1], got 2.0.", "type": "invalid_request_error", "param": null, "code": 400}}
+--- opt-top_k-2/s [200 | 400]
+    status 200 | 400: "ok" | {"error": {"message": "top_k must be -1 (disable) or at least 1, got 0.", "type": "invalid_request_error", "param": null, "code": 400}}
+--- opt-top_k-4/b [400 | 400]
+    error.type: Bad Request | invalid_request_error
+--- opt-top_k-4/s [400 | 400]
+    error.type: Bad Request | invalid_request_error
+--- opt-frequency_penalty-1/b [400 | 200]
+    status 400 | 200: {"error": {"message": "1 validation error:\n  {'type': 'float_type', 'loc': ('body', 'frequency_penalty'), 'msg': 'Input should be a valid number', 'input': None}\n\n  File \"/home/azureuser/src/oracl...(481) | "ok"
+    model calls 0 | 1
+--- opt-frequency_penalty-1/s [400 | 200]
+    status 400 | 200: {"error": {"message": "1 validation error:\n  {'type': 'float_type', 'loc': ('body', 'frequency_penalty'), 'msg': 'Input should be a valid number', 'input': None}\n\n  File \"/home/azureuser/src/oracl...(481) | "ok"
+    model calls 0 | 1
+--- opt-frequency_penalty-2/s [200 | 400]
+    status 200 | 400: "ok" | {"error": {"message": "frequency_penalty must be in [-2, 2], got 3.0.", "type": "invalid_request_error", "param": null, "code": 400}}
+--- opt-stop-4/b [200 | 200]
+    MODEL.sampling_params.stop_strs.len: 1 | 0
+--- opt-stop-4/s [200 | 200]
+    MODEL.sampling_params.stop_strs.len: 1 | 0
+--- opt-stop-5/b [400 | 400]
+    error.type: Bad Request | invalid_request_error
+--- opt-stop-5/s [400 | 400]
+    error.type: Bad Request | invalid_request_error
+--- opt-max_output_tokens-3/b [400 | 400]
+    error.param: None | max_output_tokens
+--- opt-max_output_tokens-3/s [200 | 400]
+    status 200 | 400: "ok" | {"error": {"message": "max_output_tokens must be a nonnegative integer", "type": "invalid_request_error", "param": "max_output_tokens", "code": 400}}
+--- opt-max_output_tokens-6/b [400 | 400]
+    error.type: Bad Request | invalid_request_error
+    error.param: None | max_output_tokens
+--- opt-max_output_tokens-6/s [400 | 400]
+    error.type: Bad Request | invalid_request_error
+    error.param: None | max_output_tokens
+--- opt-truncation-3/b [400 | 200]
+    status 400 | 200: {"error": {"message": "1 validation error:\n  {'type': 'literal_error', 'loc': ('body', 'truncation'), 'msg': \"Input should be 'auto' or 'disabled'\", 'input': 'bad', 'ctx': {'expected': \"'auto' or ...(585) | "ok"
+    model calls 0 | 1
+--- opt-truncation-3/s [400 | 200]
+    status 400 | 200: {"error": {"message": "1 validation error:\n  {'type': 'literal_error', 'loc': ('body', 'truncation'), 'msg': \"Input should be 'auto' or 'disabled'\", 'input': 'bad', 'ctx': {'expected': \"'auto' or ...(585) | "ok"
+    model calls 0 | 1
+--- opt-metadata-3/b [400 | 200]
+    status 400 | 200: {"error": {"message": "1 validation error:\n  {'type': 'dict_type', 'loc': ('body', 'metadata'), 'msg': 'Input should be a valid dictionary', 'input': 'x'}\n\n  File \"/home/azureuser/src/oracle/pytho...(467) | "ok"
+    model calls 0 | 1
+--- opt-metadata-3/s [400 | 200]
+    status 400 | 200: {"error": {"message": "1 validation error:\n  {'type': 'dict_type', 'loc': ('body', 'metadata'), 'msg': 'Input should be a valid dictionary', 'input': 'x'}\n\n  File \"/home/azureuser/src/oracle/pytho...(467) | "ok"
+    model calls 0 | 1
+--- opt-user-2/b [400 | 200]
+    status 400 | 200: {"error": {"message": "1 validation error:\n  {'type': 'string_type', 'loc': ('body', 'user'), 'msg': 'Input should be a valid string', 'input': 5}\n\n  File \"/home/azureuser/src/oracle/python/sglang...(451) | "ok"
+    model calls 0 | 1
+--- opt-user-2/s [400 | 200]
+    status 400 | 200: {"error": {"message": "1 validation error:\n  {'type': 'string_type', 'loc': ('body', 'user'), 'msg': 'Input should be a valid string', 'input': 5}\n\n  File \"/home/azureuser/src/oracle/python/sglang...(451) | "ok"
+    model calls 0 | 1
+--- opt-service_tier-3/b [400 | 200]
+    status 400 | 200: {"error": {"message": "1 validation error:\n  {'type': 'literal_error', 'loc': ('body', 'service_tier'), 'msg': \"Input should be 'auto', 'default', 'flex', 'scale' or 'priority'\", 'input': None, 'ct...(699) | "ok"
+    model calls 0 | 1
+--- opt-service_tier-3/s [400 | 200]
+    status 400 | 200: {"error": {"message": "1 validation error:\n  {'type': 'literal_error', 'loc': ('body', 'service_tier'), 'msg': \"Input should be 'auto', 'default', 'flex', 'scale' or 'priority'\", 'input': None, 'ct...(699) | "ok"
+    model calls 0 | 1
+--- opt-service_tier-4/b [400 | 200]
+    status 400 | 200: {"error": {"message": "1 validation error:\n  {'type': 'literal_error', 'loc': ('body', 'service_tier'), 'msg': \"Input should be 'auto', 'default', 'flex', 'scale' or 'priority'\", 'input': 'bad', 'c...(701) | "ok"
+    model calls 0 | 1
+--- opt-service_tier-4/s [400 | 200]
+    status 400 | 200: {"error": {"message": "1 validation error:\n  {'type': 'literal_error', 'loc': ('body', 'service_tier'), 'msg': \"Input should be 'auto', 'default', 'flex', 'scale' or 'priority'\", 'input': 'bad', 'c...(701) | "ok"
+    model calls 0 | 1
+--- opt-top_logprobs-1/b [200 | 400]
+    status 200 | 400: "ok" | {"error": {"message": "Logprobs are not supported", "type": "invalid_request_error", "param": "top_logprobs", "code": 400}}
+    model calls 1 | 0
+--- opt-top_logprobs-1/s [200 | 400]
+    status 200 | 400: "ok" | {"error": {"message": "Logprobs are not supported", "type": "invalid_request_error", "param": "top_logprobs", "code": 400}}
+    model calls 1 | 0
+--- opt-session_id-0/b [200 | 400]
+    status 200 | 400: "ok" | {"error": {"message": "session_id requires server-side state", "type": "invalid_request_error", "param": "session_id", "code": 400}}
+    model calls 1 | 0
+--- opt-session_id-0/s [200 | 400]
+    status 200 | 400: "ok" | {"error": {"message": "session_id requires server-side state", "type": "invalid_request_error", "param": "session_id", "code": 400}}
+    model calls 1 | 0
+--- opt-cache_salt-1/b [400 | 400]
+    error.type: Bad Request | invalid_request_error
+--- opt-cache_salt-1/s [400 | 400]
+    error.type: Bad Request | invalid_request_error
+--- opt-priority-0/b [200 | 200]
+    MODEL.priority: null | 3
+--- opt-priority-0/s [200 | 200]
+    MODEL.priority: null | 3
+--- opt-priority-1/b [400 | 200]
+    status 400 | 200: {"error": {"message": "1 validation error:\n  {'type': 'int_type', 'loc': ('body', 'priority'), 'msg': 'Input should be a valid integer', 'input': None}\n\n  File \"/home/azureuser/src/oracle/python/s...(461) | "ok"
+    model calls 0 | 1
+--- opt-priority-1/s [400 | 200]
+    status 400 | 200: {"error": {"message": "1 validation error:\n  {'type': 'int_type', 'loc': ('body', 'priority'), 'msg': 'Input should be a valid integer', 'input': None}\n\n  File \"/home/azureuser/src/oracle/python/s...(461) | "ok"
+    model calls 0 | 1
+--- opt-priority-2/b [400 | 400]
+    error.type: Bad Request | invalid_request_error
+--- opt-priority-2/s [400 | 400]
+    error.type: Bad Request | invalid_request_error
+--- opt-request_id-0/b [200 | 200]
+    .id: "resp_mine" | "<resp-0>"
+--- opt-request_id-0/s [200 | 200]
+    [0][1].response.id: "resp_mine" | "<resp-0>"
+    [1][1].response.id: "resp_mine" | "<resp-0>"
+    [11][1].response.id: "resp_mine" | "<resp-0>"
+--- opt-request_id-1/b [200 | 200]
+    .id: "plain" | "<resp-0>"
+--- opt-request_id-1/s [200 | 200]
+    [0][1].response.id: "plain" | "<resp-0>"
+    [1][1].response.id: "plain" | "<resp-0>"
+    [11][1].response.id: "plain" | "<resp-0>"
+--- opt-conversation-0/b [200 | 400]
+    status 200 | 400: "ok" | {"error": {"message": "conversation requires server-side state", "type": "invalid_request_error", "param": "conversation", "code": 400}}
+    model calls 1 | 0
+--- opt-conversation-0/s [200 | 400]
+    status 200 | 400: "ok" | {"error": {"message": "conversation requires server-side state", "type": "invalid_request_error", "param": "conversation", "code": 400}}
+    model calls 1 | 0
+--- opt-conversation-2/b [200 | 400]
+    status 200 | 400: "ok" | {"error": {"message": "conversation requires server-side state", "type": "invalid_request_error", "param": "conversation", "code": 400}}
+    model calls 1 | 0
+--- opt-conversation-2/s [200 | 400]
+    status 200 | 400: "ok" | {"error": {"message": "conversation requires server-side state", "type": "invalid_request_error", "param": "conversation", "code": 400}}
+    model calls 1 | 0
+--- opt-prompt-0/b [200 | 400]
+    status 200 | 400: "ok" | {"error": {"message": "prompt requires server-side state", "type": "invalid_request_error", "param": "prompt", "code": 400}}
+    model calls 1 | 0
+--- opt-prompt-0/s [200 | 400]
+    status 200 | 400: "ok" | {"error": {"message": "prompt requires server-side state", "type": "invalid_request_error", "param": "prompt", "code": 400}}
+    model calls 1 | 0
+--- opt-include-3/b [200 | 400]
+    status 200 | 400: "ok" | {"error": {"message": "Logprobs are not supported", "type": "invalid_request_error", "param": "logprobs", "code": 400}}
+    model calls 1 | 0
+--- opt-include-4/b [400 | 200]
+    status 400 | 200: {"error": {"message": "1 validation error:\n  {'type': 'literal_error', 'loc': ('body', 'include', 0), 'msg': \"Input should be 'code_interpreter_call.outputs', 'computer_call_output.output.image_url'...(1337) | "ok"
+    model calls 0 | 1
+--- opt-include-4/s [400 | 200]
+    status 400 | 200: {"error": {"message": "1 validation error:\n  {'type': 'literal_error', 'loc': ('body', 'include', 0), 'msg': \"Input should be 'code_interpreter_call.outputs', 'computer_call_output.output.image_url'...(1337) | "ok"
+    model calls 0 | 1
+--- opt-include-5/b [400 | 200]
+    status 400 | 200: {"error": {"message": "1 validation error:\n  {'type': 'literal_error', 'loc': ('body', 'include', 0), 'msg': \"Input should be 'code_interpreter_call.outputs', 'computer_call_output.output.image_url'...(1297) | "ok"
+    model calls 0 | 1
+--- opt-include-5/s [400 | 200]
+    status 400 | 200: {"error": {"message": "1 validation error:\n  {'type': 'literal_error', 'loc': ('body', 'include', 0), 'msg': \"Input should be 'code_interpreter_call.outputs', 'computer_call_output.output.image_url'...(1297) | "ok"
+    model calls 0 | 1
+--- opt-reasoning-10/b [400 | 400]
+    error.type: Bad Request | invalid_request_error
+--- opt-reasoning-10/s [400 | 400]
+    error.type: Bad Request | invalid_request_error
+--- opt-reasoning-11/b [400 | 200]
+    status 400 | 200: {"error": {"message": "1 validation error:\n  {'type': 'literal_error', 'loc': ('body', 'reasoning', 'effort'), 'msg': \"Input should be 'none', 'minimal', 'low', 'medium', 'high', 'xhigh', 'ultra' or...(791) | "ok"
+    model calls 0 | 1
+--- opt-reasoning-11/s [400 | 200]
+    status 400 | 200: {"error": {"message": "1 validation error:\n  {'type': 'literal_error', 'loc': ('body', 'reasoning', 'effort'), 'msg': \"Input should be 'none', 'minimal', 'low', 'medium', 'high', 'xhigh', 'ultra' or...(791) | "ok"
+    model calls 0 | 1
+--- opt-reasoning-16/b [400 | 400]
+    error.type: Bad Request | invalid_request_error
+    error.param: None | reasoning
+--- opt-reasoning-16/s [400 | 400]
+    error.type: Bad Request | invalid_request_error
+    error.param: None | reasoning
+--- opt-reasoning-18/b [400 | 400]
+    error.type: Bad Request | invalid_request_error
+    error.param: None | reasoning
+--- opt-reasoning-18/s [400 | 400]
+    error.type: Bad Request | invalid_request_error
+    error.param: None | reasoning
+--- opt-text-8/b [400 | 400]
+    error.type: Bad Request | invalid_request_error
+--- opt-text-8/s [400 | 400]
+    error.type: Bad Request | invalid_request_error
+--- opt-text-9/b [400 | 200]
+    status 400 | 200: {"error": {"message": "3 validation errors:\n  {'type': 'literal_error', 'loc': ('body', 'text', 'format', 'ResponseFormatText', 'type'), 'msg': \"Input should be 'text'\", 'input': 'json_schema', 'ct...(1378) | "ok"
+    model calls 0 | 1
+--- opt-text-9/s [400 | 200]
+    status 400 | 200: {"error": {"message": "3 validation errors:\n  {'type': 'literal_error', 'loc': ('body', 'text', 'format', 'ResponseFormatText', 'type'), 'msg': \"Input should be 'text'\", 'input': 'json_schema', 'ct...(1378) | "ok"
+    model calls 0 | 1
+--- opt-text-10/b [400 | 400]
+    error.type: Bad Request | invalid_request_error
+    error.param: None | text
+--- opt-text-10/s [400 | 400]
+    error.type: Bad Request | invalid_request_error
+    error.param: None | text
+--- opt-text-11/b [400 | 400]
+    error.type: Bad Request | invalid_request_error
+    error.param: None | text
+--- opt-text-11/s [400 | 400]
+    error.type: Bad Request | invalid_request_error
+    error.param: None | text
+--- opt-tools-0/b [400 | 400]
+    error.type: Bad Request | invalid_request_error
+    error.param: None | tools
+--- opt-tools-0/s [400 | 400]
+    error.type: Bad Request | invalid_request_error
+    error.param: None | tools
+--- opt-tools-12/b [400 | 400]
+    error.type: Bad Request | invalid_request_error
+    error.param: None | tools
+--- opt-tools-12/s [400 | 400]
+    error.type: Bad Request | invalid_request_error
+    error.param: None | tools
+--- opt-tools-14/b [400 | 400]
+    error.type: Bad Request | invalid_request_error
+    error.param: None | tools
+--- opt-tools-14/s [400 | 400]
+    error.type: Bad Request | invalid_request_error
+    error.param: None | tools
+--- opt-tools-15/b [400 | 400]
+    error.type: Bad Request | invalid_request_error
+    error.param: None | tools
+--- opt-tools-15/s [400 | 400]
+    error.type: Bad Request | invalid_request_error
+    error.param: None | tools
+--- opt-tools-16/b [400 | 400]
+    error.type: Bad Request | invalid_request_error
+    error.param: None | tools
+--- opt-tools-16/s [400 | 400]
+    error.type: Bad Request | invalid_request_error
+    error.param: None | tools
+--- opt-tools-25/b [400 | 400]
+    error.type: Bad Request | invalid_request_error
+    error.param: None | tools
+--- opt-tools-25/s [400 | 400]
+    error.type: Bad Request | invalid_request_error
+    error.param: None | tools
+--- opt-tool_choice-3/b [400 | 400]
+    error.type: Bad Request | invalid_request_error
+    error.param: None | tool_choice
+--- opt-tool_choice-3/s [400 | 400]
+    error.type: Bad Request | invalid_request_error
+    error.param: None | tool_choice
+--- opt-tool_choice-4/b [400 | 400]
+    error.type: Bad Request | invalid_request_error
+    error.param: None | tool_choice
+--- opt-tool_choice-4/s [400 | 400]
+    error.type: Bad Request | invalid_request_error
+    error.param: None | tool_choice
+--- opt-model-1/b [400 | 200]
+    status 400 | 200: {"error": {"message": "1 validation error for ChatCompletionRequest\nmodel\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visi...(317) | "ok"
+    model calls 0 | 1
+--- opt-model-1/s [400 | 200]
+    status 400 | 200: {"error": {"message": "1 validation error for ChatCompletionRequest\nmodel\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visi...(317) | "ok"
+    model calls 0 | 1
+--- opt-model-2/b [404 | 200]
+    status 404 | 200: {"error": {"message": "The model 'other' does not exist", "type": "invalid_request_error", "param": "model", "code": 404}} | "ok"
+    model calls 0 | 1
+--- opt-model-2/s [404 | 200]
+    status 404 | 200: {"error": {"message": "The model 'other' does not exist", "type": "invalid_request_error", "param": "model", "code": 404}} | "ok"
+    model calls 0 | 1
+--- opt-model-3/b [200 | 400]
+    status 200 | 400: "ok" | {"error": {"message": "LoRA adapter 'adapter' was requested, but LoRA is not enabled. Please launch the server with --enable-lora flag and preload adapters using --lora-paths or /load_lora_adapter end...(270)
+    model calls 1 | 0
+--- opt-model-3/s [200 | 400]
+    status 200 | 400: "ok" | {"error": {"message": "LoRA adapter 'adapter' was requested, but LoRA is not enabled. Please launch the server with --enable-lora flag and preload adapters using --lora-paths or /load_lora_adapter end...(270)
+    model calls 1 | 0
+--- opt-logprobs-0/b [200 | 400]
+    status 200 | 400: "ok" | {"error": {"message": "Logprobs are not supported", "type": "invalid_request_error", "param": "logprobs", "code": 400}}
+    model calls 1 | 0
+--- opt-logprobs-0/s [200 | 400]
+    status 200 | 400: "ok" | {"error": {"message": "Logprobs are not supported", "type": "invalid_request_error", "param": "logprobs", "code": 400}}
+    model calls 1 | 0
+--- choice-3/b [400 | 400]
+    error.type: Bad Request | invalid_request_error
+    error.param: None | tool_choice
+--- choice-3/s [400 | 400]
+    error.type: Bad Request | invalid_request_error
+    error.param: None | tool_choice
+--- choice-hosted-3/b [400 | 400]
+    error.type: Bad Request | invalid_request_error
+    error.param: None | tool_choice
+--- choice-hosted-3/s [400 | 400]
+    error.type: Bad Request | invalid_request_error
+    error.param: None | tool_choice
+--- bad-missing-input/b [400 | 400]
+    error.type: Bad Request | invalid_request_error
+    error.param: None | input
+--- bad-missing-input/s [400 | 400]
+    error.type: Bad Request | invalid_request_error
+    error.param: None | input
+--- bad-input-number/b [400 | 400]
+    error.type: Bad Request | invalid_request_error
+    error.param: None | input
+--- bad-input-number/s [400 | 400]
+    error.type: Bad Request | invalid_request_error
+    error.param: None | input
+--- bad-input-object/b [400 | 400]
+    error.type: Bad Request | invalid_request_error
+    error.param: None | input
+--- bad-input-object/s [400 | 400]
+    error.type: Bad Request | invalid_request_error
+    error.param: None | input
+--- cut-abort-c2/b [200 | 200]
+    .error.message: "Aborted" | "Generation aborted"
+--- cut-abort-c2/s [200 | 200]
+    [11][1].response.error.message: "Aborted" | "Generation aborted"
+--- cut-abort-c13/b [200 | 200]
+    .error.message: "Aborted" | "Generation aborted"
+--- cut-abort-c13/s [200 | 200]
+    [8][1].response.error.message: "Aborted" | "Generation aborted"
+--- cut-abort-c29/b [200 | 200]
+    .error.message: "Aborted" | "Generation aborted"
+--- cut-abort-c29/s [200 | 200]
+    [8][1].response.error.message: "Aborted" | "Generation aborted"
+--- cut-abort-c47/b [200 | 200]
+    .error.message: "Aborted" | "Generation aborted"
+--- cut-abort-c47/s [200 | 200]
+    [8][1].response.error.message: "Aborted" | "Generation aborted"
+--- cut-abort-c1000/b [200 | 200]
+    .error.message: "Aborted" | "Generation aborted"
+--- cut-abort-c1000/s [200 | 200]
+    [8][1].response.error.message: "Aborted" | "Generation aborted"
+--- cut-cutcall-c2/s [200 | 200]
+    events: created in_progress output_item.added function_call_arguments.done output_item.done incomplete
+      |  created in_progress output_item.added function_call_arguments.delta function_call_arguments.done output_item.done incomplete
+    .len: 6 | 7
+    [3][0]: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+    [3][1].arguments: "" | ABSENT
+    [3][1].name: "get_weather" | ABSENT
+    [3][1].type: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+    [3][1].delta: ABSENT | "{}"
+    [4][0]: "response.output_item.done" | "response.function_call_arguments.done"
+    [4][1].item: {"arguments": "", "call_id": "<call-0>", "name": "get_weather", "type": "function_call", "id": "<fc-0>", "status": "completed"} | ABSENT
+    [4][1].type: "response.output_item.done" | "response.function_call_arguments.done"
+    [4][1].item_id: ABSENT | "<fc-0>"
+    [4][1].arguments: ABSENT | "{}"
+    [4][1].name: ABSENT | "get_weather"
+    [5][0]: "response.incomplete" | "response.output_item.done"
+    [5][1].type: "response.incomplete" | "response.output_item.done"
+    [5][1].response: {"id": "<resp-0>", "object": "response", "created_at": 0, "model": "tiny", "output": [{"arguments": "", "call_id": "<call-0>", "name": "get_weather", "type": "function_call", "id": "<fc-0>", "status":...(1464) | ABSENT
+    [5][1].output_index: ABSENT | 0
+    [5][1].item: ABSENT | {"type": "function_call", "arguments": "{}", "status": "completed", "id": "<fc-0>", "call_id": "<call-0>", "name": "get_weather"}
+--- cut-cutcall-c13/s [200 | 200]
+    events: created in_progress output_item.added function_call_arguments.done output_item.done incomplete
+      |  created in_progress output_item.added function_call_arguments.delta function_call_arguments.done output_item.done incomplete
+    .len: 6 | 7
+    [3][0]: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+    [3][1].arguments: "" | ABSENT
+    [3][1].name: "get_weather" | ABSENT
+    [3][1].type: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+    [3][1].delta: ABSENT | "{}"
+    [4][0]: "response.output_item.done" | "response.function_call_arguments.done"
+    [4][1].item: {"arguments": "", "call_id": "<call-0>", "name": "get_weather", "type": "function_call", "id": "<fc-0>", "status": "completed"} | ABSENT
+    [4][1].type: "response.output_item.done" | "response.function_call_arguments.done"
+    [4][1].item_id: ABSENT | "<fc-0>"
+    [4][1].arguments: ABSENT | "{}"
+    [4][1].name: ABSENT | "get_weather"
+    [5][0]: "response.incomplete" | "response.output_item.done"
+    [5][1].type: "response.incomplete" | "response.output_item.done"
+    [5][1].response: {"id": "<resp-0>", "object": "response", "created_at": 0, "model": "tiny", "output": [{"arguments": "", "call_id": "<call-0>", "name": "get_weather", "type": "function_call", "id": "<fc-0>", "status":...(1464) | ABSENT
+    [5][1].output_index: ABSENT | 0
+    [5][1].item: ABSENT | {"type": "function_call", "arguments": "{}", "status": "completed", "id": "<fc-0>", "call_id": "<call-0>", "name": "get_weather"}
+--- cut-cutcall-c29/s [200 | 200]
+    [4][1].item.status: "completed" | "incomplete"
+    [5][1].response.output[0].status: "completed" | "incomplete"
+--- cut-cutcall-c47/s [200 | 200]
+    events: created in_progress output_item.added function_call_arguments.done output_item.done incomplete
+      |  created in_progress output_item.added function_call_arguments.delta function_call_arguments.done output_item.done incomplete
+    .len: 6 | 7
+    [3][0]: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+    [3][1].arguments: "" | ABSENT
+    [3][1].name: "get_weather" | ABSENT
+    [3][1].type: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+    [3][1].delta: ABSENT | "{}"
+    [4][0]: "response.output_item.done" | "response.function_call_arguments.done"
+    [4][1].item: {"arguments": "", "call_id": "<call-0>", "name": "get_weather", "type": "function_call", "id": "<fc-0>", "status": "completed"} | ABSENT
+    [4][1].type: "response.output_item.done" | "response.function_call_arguments.done"
+    [4][1].item_id: ABSENT | "<fc-0>"
+    [4][1].arguments: ABSENT | "{}"
+    [4][1].name: ABSENT | "get_weather"
+    [5][0]: "response.incomplete" | "response.output_item.done"
+    [5][1].type: "response.incomplete" | "response.output_item.done"
+    [5][1].response: {"id": "<resp-0>", "object": "response", "created_at": 0, "model": "tiny", "output": [{"arguments": "", "call_id": "<call-0>", "name": "get_weather", "type": "function_call", "id": "<fc-0>", "status":...(1464) | ABSENT
+    [5][1].output_index: ABSENT | 0
+    [5][1].item: ABSENT | {"type": "function_call", "arguments": "{}", "status": "completed", "id": "<fc-0>", "call_id": "<call-0>", "name": "get_weather"}
+--- cut-cutcall-c1000/s [200 | 200]
+    [4][1].item.status: "completed" | "incomplete"
+    [5][1].response.output[0].status: "completed" | "incomplete"
+--- cut-abortcall-c2/b [200 | 200]
+    .error.message: "Aborted" | "Generation aborted"
+--- cut-abortcall-c2/s [200 | 200]
+    events: created in_progress output_item.added function_call_arguments.done output_item.done failed
+      |  created in_progress output_item.added function_call_arguments.delta function_call_arguments.done output_item.done failed
+    .len: 6 | 7
+    [3][0]: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+    [3][1].arguments: "" | ABSENT
+    [3][1].name: "get_weather" | ABSENT
+    [3][1].type: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+    [3][1].delta: ABSENT | "{}"
+    [4][0]: "response.output_item.done" | "response.function_call_arguments.done"
+    [4][1].item: {"arguments": "", "call_id": "<call-0>", "name": "get_weather", "type": "function_call", "id": "<fc-0>", "status": "completed"} | ABSENT
+    [4][1].type: "response.output_item.done" | "response.function_call_arguments.done"
+    [4][1].item_id: ABSENT | "<fc-0>"
+    [4][1].arguments: ABSENT | "{}"
+    [4][1].name: ABSENT | "get_weather"
+    [5][0]: "response.failed" | "response.output_item.done"
+    [5][1].type: "response.failed" | "response.output_item.done"
+    [5][1].response: {"id": "<resp-0>", "object": "response", "created_at": 0, "model": "tiny", "output": [{"arguments": "", "call_id": "<call-0>", "name": "get_weather", "type": "function_call", "id": "<fc-0>", "status":...(1475) | ABSENT
+    [5][1].output_index: ABSENT | 0
+    [5][1].item: ABSENT | {"type": "function_call", "arguments": "{}", "status": "completed", "id": "<fc-0>", "call_id": "<call-0>", "name": "get_weather"}
+--- cut-abortcall-c13/b [200 | 200]
+    .error.message: "Aborted" | "Generation aborted"
+--- cut-abortcall-c13/s [200 | 200]
+    events: created in_progress output_item.added function_call_arguments.done output_item.done failed
+      |  created in_progress output_item.added function_call_arguments.delta function_call_arguments.done output_item.done failed
+    .len: 6 | 7
+    [3][0]: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+    [3][1].arguments: "" | ABSENT
+    [3][1].name: "get_weather" | ABSENT
+    [3][1].type: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+    [3][1].delta: ABSENT | "{}"
+    [4][0]: "response.output_item.done" | "response.function_call_arguments.done"
+    [4][1].item: {"arguments": "", "call_id": "<call-0>", "name": "get_weather", "type": "function_call", "id": "<fc-0>", "status": "completed"} | ABSENT
+    [4][1].type: "response.output_item.done" | "response.function_call_arguments.done"
+    [4][1].item_id: ABSENT | "<fc-0>"
+    [4][1].arguments: ABSENT | "{}"
+    [4][1].name: ABSENT | "get_weather"
+    [5][0]: "response.failed" | "response.output_item.done"
+    [5][1].type: "response.failed" | "response.output_item.done"
+    [5][1].response: {"id": "<resp-0>", "object": "response", "created_at": 0, "model": "tiny", "output": [{"arguments": "", "call_id": "<call-0>", "name": "get_weather", "type": "function_call", "id": "<fc-0>", "status":...(1475) | ABSENT
+    [5][1].output_index: ABSENT | 0
+    [5][1].item: ABSENT | {"type": "function_call", "arguments": "{}", "status": "completed", "id": "<fc-0>", "call_id": "<call-0>", "name": "get_weather"}
+--- cut-abortcall-c29/b [200 | 200]
+    .error.message: "Aborted" | "Generation aborted"
+--- cut-abortcall-c29/s [200 | 200]
+    [5][1].response.error.message: "Aborted" | "Generation aborted"
+--- cut-abortcall-c47/b [200 | 200]
+    .error.message: "Aborted" | "Generation aborted"
+--- cut-abortcall-c47/s [200 | 200]
+    events: created in_progress output_item.added function_call_arguments.done output_item.done failed
+      |  created in_progress output_item.added function_call_arguments.delta function_call_arguments.done output_item.done failed
+    .len: 6 | 7
+    [3][0]: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+    [3][1].arguments: "" | ABSENT
+    [3][1].name: "get_weather" | ABSENT
+    [3][1].type: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+    [3][1].delta: ABSENT | "{}"
+    [4][0]: "response.output_item.done" | "response.function_call_arguments.done"
+    [4][1].item: {"arguments": "", "call_id": "<call-0>", "name": "get_weather", "type": "function_call", "id": "<fc-0>", "status": "completed"} | ABSENT
+    [4][1].type: "response.output_item.done" | "response.function_call_arguments.done"
+    [4][1].item_id: ABSENT | "<fc-0>"
+    [4][1].arguments: ABSENT | "{}"
+    [4][1].name: ABSENT | "get_weather"
+    [5][0]: "response.failed" | "response.output_item.done"
+    [5][1].type: "response.failed" | "response.output_item.done"
+    [5][1].response: {"id": "<resp-0>", "object": "response", "created_at": 0, "model": "tiny", "output": [{"arguments": "", "call_id": "<call-0>", "name": "get_weather", "type": "function_call", "id": "<fc-0>", "status":...(1475) | ABSENT
+    [5][1].output_index: ABSENT | 0
+    [5][1].item: ABSENT | {"type": "function_call", "arguments": "{}", "status": "completed", "id": "<fc-0>", "call_id": "<call-0>", "name": "get_weather"}
+--- cut-abortcall-c1000/b [200 | 200]
+    .error.message: "Aborted" | "Generation aborted"
+--- cut-abortcall-c1000/s [200 | 200]
+    [5][1].response.error.message: "Aborted" | "Generation aborted"
+--- cut-cutcustom-c2/s [200 | 200]
+    events: created in_progress output_item.added custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.done output_item.done incomplete
+      |  created in_progress output_item.added custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.done output_item.done incomplete
+    .len: 8 | 9
+    [5][0]: "response.custom_tool_call_input.done" | "response.custom_tool_call_input.delta"
+    [5][1].input: "***" | ABSENT
+    [5][1].type: "response.custom_tool_call_input.done" | "response.custom_tool_call_input.delta"
+    [5][1].delta: ABSENT | " Be"
+    [6][0]: "response.output_item.done" | "response.custom_tool_call_input.done"
+    [6][1].item: {"call_id": "<call-0>", "input": "***", "name": "apply_patch", "type": "custom_tool_call", "id": "<ctc-0>"} | ABSENT
+    [6][1].type: "response.output_item.done" | "response.custom_tool_call_input.done"
+    [6][1].item_id: ABSENT | "<ctc-0>"
+    [6][1].input: ABSENT | "*** Be"
+    [7][0]: "response.incomplete" | "response.output_item.done"
+    [7][1].type: "response.incomplete" | "response.output_item.done"
+    [7][1].response: {"id": "<resp-0>", "object": "response", "created_at": 0, "model": "tiny", "output": [{"call_id": "<call-0>", "input": "***", "name": "apply_patch", "type": "custom_tool_call", "id": "<ctc-0>"}], "sta...(1444) | ABSENT
+    [7][1].output_index: ABSENT | 0
+    [7][1].item: ABSENT | {"type": "custom_tool_call", "input": "*** Be", "id": "<ctc-0>", "call_id": "<call-0>", "name": "apply_patch"}
+--- cut-cutcustom-c13/s [200 | 200]
+    events: created in_progress output_item.added custom_tool_call_input.delta custom_tool_call_input.done output_item.done incomplete
+      |  created in_progress output_item.added custom_tool_call_input.delta custom_tool_call_input.delta custom_tool_call_input.done output_item.done incomplete
+    .len: 7 | 8
+    [4][0]: "response.custom_tool_call_input.done" | "response.custom_tool_call_input.delta"
+    [4][1].input: "*** B" | ABSENT
+    [4][1].type: "response.custom_tool_call_input.done" | "response.custom_tool_call_input.delta"
+    [4][1].delta: ABSENT | "e"
+    [5][0]: "response.output_item.done" | "response.custom_tool_call_input.done"
+    [5][1].item: {"call_id": "<call-0>", "input": "*** B", "name": "apply_patch", "type": "custom_tool_call", "id": "<ctc-0>"} | ABSENT
+    [5][1].type: "response.output_item.done" | "response.custom_tool_call_input.done"
+    [5][1].item_id: ABSENT | "<ctc-0>"
+    [5][1].input: ABSENT | "*** Be"
+    [6][0]: "response.incomplete" | "response.output_item.done"
+    [6][1].type: "response.incomplete" | "response.output_item.done"
+    [6][1].response: {"id": "<resp-0>", "object": "response", "created_at": 0, "model": "tiny", "output": [{"call_id": "<call-0>", "input": "*** B", "name": "apply_patch", "type": "custom_tool_call", "id": "<ctc-0>"}], "s...(1446) | ABSENT
+    [6][1].output_index: ABSENT | 0
+    [6][1].item: ABSENT | {"type": "custom_tool_call", "input": "*** Be", "id": "<ctc-0>", "call_id": "<call-0>", "name": "apply_patch"}
+--- cut-cutcustom-c29/s [200 | 200]
+    events: created in_progress output_item.added custom_tool_call_input.done output_item.done incomplete
+      |  created in_progress output_item.added custom_tool_call_input.delta custom_tool_call_input.done output_item.done incomplete
+    .len: 6 | 7
+    [3][0]: "response.custom_tool_call_input.done" | "response.custom_tool_call_input.delta"
+    [3][1].input: "" | ABSENT
+    [3][1].type: "response.custom_tool_call_input.done" | "response.custom_tool_call_input.delta"
+    [3][1].delta: ABSENT | "*** Be"
+    [4][0]: "response.output_item.done" | "response.custom_tool_call_input.done"
+    [4][1].item: {"call_id": "<call-0>", "input": "", "name": "apply_patch", "type": "custom_tool_call", "id": "<ctc-0>"} | ABSENT
+    [4][1].type: "response.output_item.done" | "response.custom_tool_call_input.done"
+    [4][1].item_id: ABSENT | "<ctc-0>"
+    [4][1].input: ABSENT | "*** Be"
+    [5][0]: "response.incomplete" | "response.output_item.done"
+    [5][1].type: "response.incomplete" | "response.output_item.done"
+    [5][1].response: {"id": "<resp-0>", "object": "response", "created_at": 0, "model": "tiny", "output": [{"call_id": "<call-0>", "input": "", "name": "apply_patch", "type": "custom_tool_call", "id": "<ctc-0>"}], "status...(1441) | ABSENT
+    [5][1].output_index: ABSENT | 0
+    [5][1].item: ABSENT | {"type": "custom_tool_call", "input": "*** Be", "id": "<ctc-0>", "call_id": "<call-0>", "name": "apply_patch"}
+--- cut-cutcustom-c47/s [200 | 200]
+    events: created in_progress output_item.added custom_tool_call_input.done output_item.done incomplete
+      |  created in_progress output_item.added custom_tool_call_input.delta custom_tool_call_input.done output_item.done incomplete
+    .len: 6 | 7
+    [3][0]: "response.custom_tool_call_input.done" | "response.custom_tool_call_input.delta"
+    [3][1].input: "" | ABSENT
+    [3][1].type: "response.custom_tool_call_input.done" | "response.custom_tool_call_input.delta"
+    [3][1].delta: ABSENT | "*** Be"
+    [4][0]: "response.output_item.done" | "response.custom_tool_call_input.done"
+    [4][1].item: {"call_id": "<call-0>", "input": "", "name": "apply_patch", "type": "custom_tool_call", "id": "<ctc-0>"} | ABSENT
+    [4][1].type: "response.output_item.done" | "response.custom_tool_call_input.done"
+    [4][1].item_id: ABSENT | "<ctc-0>"
+    [4][1].input: ABSENT | "*** Be"
+    [5][0]: "response.incomplete" | "response.output_item.done"
+    [5][1].type: "response.incomplete" | "response.output_item.done"
+    [5][1].response: {"id": "<resp-0>", "object": "response", "created_at": 0, "model": "tiny", "output": [{"call_id": "<call-0>", "input": "", "name": "apply_patch", "type": "custom_tool_call", "id": "<ctc-0>"}], "status...(1441) | ABSENT
+    [5][1].output_index: ABSENT | 0
+    [5][1].item: ABSENT | {"type": "custom_tool_call", "input": "*** Be", "id": "<ctc-0>", "call_id": "<call-0>", "name": "apply_patch"}
+1151/1332 the same

@@ -1,0 +1,25 @@
+lfm2: 1195/1200 the same
+   2 .len: 14 | 17
+      e.g. 254 stream ["<|tool_call_start|>[get_time(tz='CET')]<|tool_call_end|>Let me check.<|tool_call_start|>[apply_patch(input='a')]", '<|tool_call_end|>']
+          .len: 14 | 17
+          [4][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [4][1].delta: "{\"input\": \"a\"}" | ABSENT
+          [4][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 17 | 18
+      e.g. 86 stream ["<|tool_call_start|>[apply_patch(input='a')]<|tool_call_end|><|tool_call_start|>[apply_patch(input='a')]<|tool_call_end|>", '\n\nOk: <|tool', "_call_start|>[get_weather(city='Paris', days=2)]<|tool_call_end|>", '<|tool_call_', 'start|>[apply_patch(input=\'*** Begin Patch\\n+ "héllo" \\\\ tab\\t你好 😀\\n*** End Patch\')]<|', 'tool_call_end|>']
+          .len: 17 | 18
+          [12][1].item.input: "" | ABSENT
+          [12][1].item.name: "apply_patch" | "get_weather"
+          [12][1].item.type: "custom_tool_call" | "function_call"
+   1 [][]: "response.custom_tool_call_input.delta" | "response.custom_tool_call_input.done"
+      e.g. 210 stream ["<|tool_call_start|>[apply_patch(input='')]<|tool_call_end|>Let me check.<|tool_call_start|>[get_time()]<|tool_call_e", 'nd|><|tool_cal', 'l_start|>[get_time()]<|tool_call_end|>\n\nOk: ']
+          [3][0]: "response.custom_tool_call_input.delta" | "response.custom_tool_call_input.done"
+          [3][1].delta: "{\"input\": \"\"}{}" | ABSENT
+          [3][1].type: "response.custom_tool_call_input.delta" | "response.custom_tool_call_input.done"
+          [3][1].input: ABSENT | ""
+   1 .len: 26 | 29
+      e.g. 260 stream ['<think>\n</think>\n<|tool_call_start|>[get_weathe', "r(city='')]<|tool_call_end|>Done<|tool_call_start|>[get_time(tz='CET')]<|tool_call_end|><|tool_call_start|>[get_time()]<|tool_call_end|", '>Let me check.']
+          .len: 26 | 29
+          [16][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [16][1].delta: "{\"tz\": \"CET\"}" | ABSENT
+          [16][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"

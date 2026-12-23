@@ -1,0 +1,223 @@
+qwen3_coder: 1150/1200 the same
+   5 .len: 19 | 18
+      e.g. 253 stream ['<tool_call>\n<function=apply_patch>\n<parameter=input>\n**', '* Begin Patch\n+ "héllo" \\ tab\t你好 😀\n*** End P', 'atch\n</parameter>\n</function>\n</tool_call><tool_call>\n<function=get_time>\n<parameter=tz>\nCET\n</parameter>\n</function>\n</tool_call>a < b']
+          .len: 19 | 18
+          [3][0]: "response.custom_tool_call_input.delta" | "response.custom_tool_call_input.done"
+          [3][1].delta: "*** Begin Patch\n+ \"héllo\" \\ tab\t你好 😀\n*** End Patch" | ABSENT
+          [3][1].type: "response.custom_tool_call_input.delta" | "response.custom_tool_call_input.done"
+   4 .len: 33 | 32
+      e.g. 166 stream ['<think>\n\n</think>\n<tool_call>\n<function=get_weather>\n<parameter=city>\nSão Paul', 'o "x" \\ \n\n</parameter>', '\n</function>\n</tool_call><tool_call>\n<function=get_time>\n<parameter=tz>\nCET\n</parameter>\n</function>\n</tool_call>Let me check.']
+          .len: 33 | 32
+          [17][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [17][1].delta: "}" | ABSENT
+          [17][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   2 .len: 32 | 31
+      e.g. 466 stream ['<think>\n</think><tool_call>\n<function=get_time>\n<parameter=tz>\nCET\n</parameter>\n</', 'function>\n</tool_call>That is all.\n<tool_call>\n<function=get_weather>\n<parameter=city>\nParis\n</parameter>\n<parameter=days>\n2\n</parameter>\n</function>\n</tool_call><tool_call>\n<function=apply_patch>\n<parameter=input>\na\n', '</parameter>\n</function>\n</tool_call>']
+          .len: 32 | 31
+          [11][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [11][1].delta: "}" | ABSENT
+          [11][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   2 .len: 25 | 26
+      e.g. 143 stream ['<think>\nSee <b>.</think>\n', '  <t', 'ool_call>\n<function=apply_patch>\n<param', 'e', 'ter=input>\n\n</parameter>\n</func', 'tion>\n</tool_call> 你好 😀 ']
+          .len: 25 | 26
+          [16][0]: "response.custom_tool_call_input.done" | "response.custom_tool_call_input.delta"
+          [16][1].input: "" | ABSENT
+          [16][1].type: "response.custom_tool_call_input.done" | "response.custom_tool_call_input.delta"
+   2 .len: 25 | 24
+      e.g. 176 stream ['<think>\nHmm. </think>\n\n<tool_call>\n<function=apply_patch>\n<parameter=input>\n*** Begin Patch\n+ "héllo" \\ tab\t你好 😀\n**', '* End Patch\n</parameter>\n</function>\n</tool_call>{x}']
+          .len: 25 | 24
+          [15][0]: "response.custom_tool_call_input.delta" | "response.custom_tool_call_input.done"
+          [15][1].delta: "*** Begin Patch\n+ \"héllo\" \\ tab\t你好 😀\n*** End Patch" | ABSENT
+          [15][1].type: "response.custom_tool_call_input.delta" | "response.custom_tool_call_input.done"
+   2 .len: 16 | 13
+      e.g. 301 stream ['<tool_call>\n<function=get_time>\n<parameter=t', 'z>\nCET\n</parameter>\n</function>\n</tool_call>\nan', 'd then\nThat is all.\n']
+          .len: 16 | 13
+          [3][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [3][1].delta: "{" | ABSENT
+          [3][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   2 .len: 15 | 12
+      e.g. 329 stream ['<tool_call>\n<function=get_weather>\n<parameter=city>\n\n</paramete', 'r>\n</function>\n</tool_call>That is all.\n']
+          .len: 15 | 12
+          [3][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [3][1].delta: "{" | ABSENT
+          [3][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   2 .len: 32 | 29
+      e.g. 425 stream ['<think>\nHmm. \n</think>\n\n\nand then\n<tool_call>\n<function=get_time>\n<parameter=tz>\nCET\n</paramet', 'er>\n</function>\n</tool_call><tool_call>\n<function=get_time>\n</function>\n</tool_call>That is all.\n']
+          .len: 32 | 29
+          [15][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [15][1].delta: "{" | ABSENT
+          [15][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 47 | 46
+      e.g. 3 stream ['<think>\n</think>\n\n<tool_call>\n<fun', 'ction=get_weather>\n<parameter=city>\nParis\n</parameter>\n<parameter=days>\n2\n</parameter>\n</function', '>\n</tool_call><tool_call>\n<function=get_weather>\n<parameter=city>\n\n</parameter>\n</function>\n</tool_call>Let me check.<tool_call>\n<function=apply_patch>\n<parameter=input', '>\n\n</parameter>\n</function>\n</tool_call><tool_call>\n<function=apply_p', 'atc', 'h>\n<parameter=input>\na\n</parameter>\n</function>\n</tool_call>\n\nOk: ']
+          .len: 47 | 46
+          [18][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [18][1].delta: "}" | ABSENT
+          [18][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 36 | 35
+      e.g. 21 stream ['<th', 'ink>\nSee <b>', '.\n</think>\n', '\nD', 'one<tool_call>\n', '<functi', 'on=get_time>\n<parameter=', 'tz>\nCET\n</parameter>\n</function>\n</tool_call><tool_call>\n<func', 'tion=get_weather>\n<parameter=city>\n\n</parameter>\n</functi', 'on>\n</tool_call>Let me check.']
+          .len: 36 | 35
+          [26][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [26][1].delta: "}" | ABSENT
+          [26][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 40 | 38
+      e.g. 74 stream ['<think>\nHmm. \n</think>\n\n<tool_call>\n<function=apply_patch>\n<parameter=input>\n*** Begin Patch\n+ "héllo" \\ tab\t你好 😀\n*** End Patch\n</parameter>\n</function>\n</tool_call><tool_call>\n<function=apply_patch>\n<parameter=input>\n*** Begin Patch\n+ "héllo" \\ tab\t你好 😀\n*** End Patch\n</parameter>\n</function>\n</tool_call><tool_call>\n<function=get_weather>\n<parameter=city>\n\n</parameter>\n</function>\n</tool_', 'call><tool_call>\n<function=get_time>\n</fun', 'ction>\n</tool_call>That is all.\n']
+          .len: 40 | 38
+          [29][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [29][1].delta: "{" | ABSENT
+          [29][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 24 | 21
+      e.g. 89 stream ['<tool_call>\n<f', 'unction=get_time>\n</function>\n</tool_call><tool_call>\n<function=apply_patch>\n<parameter=input>\na\n</parameter>\n</function>\n</tool_call><tool_call>\n<function=get_weather>\n<parameter=city>\nSão Paulo "x" \\ \n', '\n</parameter>\n</function>\n</tool_call>Let me check.']
+          .len: 24 | 21
+          [12][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [12][1].delta: "{" | ABSENT
+          [12][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 14 | 13
+      e.g. 147 stream ['<tool_call>\n<function=apply_patch>\n<parameter=input>\n*** Begin Patch\n+ "', 'héllo" \\ tab\t你好 😀\n*** End Patch\n</parameter>\n</function>\n</tool_call> 你好', ' 😀 ']
+          .len: 14 | 13
+          [3][0]: "response.custom_tool_call_input.delta" | "response.custom_tool_call_input.done"
+          [3][1].delta: "*** Begin Patch\n+ \"héllo\" \\ tab\t你好 😀\n*** End Patch" | ABSENT
+          [3][1].type: "response.custom_tool_call_input.delta" | "response.custom_tool_call_input.done"
+   1 .len: 39 | 38
+      e.g. 172 stream ['<think>\n\n</think>\n\n<tool_call>\n<function=get_weather>\n<param', 'eter=city>\n\n</parameter>\n</function>\n</tool_', 'call><tool_ca', 'll>\n<function=get_time>\n<parameter=tz>\nCET\n</parameter>\n</fu', 'nction>\n</tool_call>a < b<tool_call>\n<function=get', '_weather>\n<', 'p', 'arameter=city>\n\n</', 'paramet', 'er>\n</function>\n</tool_call>']
+          .len: 39 | 38
+          [23][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [23][1].delta: "}" | ABSENT
+          [23][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 22 | 21
+      e.g. 179 stream ['<tool_call>\n', '<funct', 'ion=get_w', 'eather>\n<param', 'ete', 'r=city>\nSão Paul', 'o ', '"x" \\', ' \n\n</p', 'ara', 'meter>', '\n</', 'fun', 'c', 'tion>\n</tool_call><tool_c', 'all>\n<function=get_weather>', '\n<pa', 'rameter=city>\n\n</paramete', 'r>\n</fu', 'nction>\n</tool_call>\nan', 'd then\n']
+          .len: 22 | 21
+          [11][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [11][1].delta: "}" | ABSENT
+          [11][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 44 | 42
+      e.g. 181 stream ['<think>\n\n</think>\n<tool_call>\n<function=apply_patch>\n', '<parameter=input>\na\n</param', 'eter>\n', '</function>\n</tool_call>Do', 'ne<tool_call>\n<function=', 'get_weather>\n<parameter=city>\nSão Paulo "x" \\ \n\n</parameter>\n</funct', 'ion>\n</tool_cal', 'l><tool_call>\n<function=get_time>', '\n</function>\n</tool_call>Let', ' me check.']
+          .len: 44 | 42
+          [32][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [32][1].delta: "{" | ABSENT
+          [32][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 29 | 28
+      e.g. 213 stream ['<think>\nSee <b>.\n</think>\n<tool_call>\n<function=get_weat', 'her>\n<parameter=city>\n\n</para', 'meter>\n</fu', 'nction>\n</tool_call>Let me ', 'ch', 'eck.']
+          .len: 29 | 28
+          [17][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [17][1].delta: "}" | ABSENT
+          [17][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 36 | 33
+      e.g. 220 stream ['<tool_call>\n<function=get_weather>\n<parameter=city>\nParis\n</parameter>\n<parameter=days>\n2\n</parameter>\n</function>\n</tool_call><tool_call>\n<function=get_weather>\n<parameter=city>\nSão Paulo "x" \\ \n\n</parameter>\n</function>\n</tool_call><tool_call>\n<function=apply_patch>\n<parameter=input>\n*** Begin Patch\n+ "héllo" \\ tab\t你好 😀\n*** End Patch\n</parameter>\n</function>\n</tool_call><tool_call>\n<function=get_time>\n<parameter=tz>\nCET\n</', 'pa', 'rameter>\n</function>\n</tool_call><tool_call>\n<function=apply_patch>\n<parameter=input>\na\n</parameter>\n</function>\n</tool_call>\nand then\n']
+          .len: 36 | 33
+          [20][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [20][1].delta: "{" | ABSENT
+          [20][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 28 | 26
+      e.g. 236 stream ['<think>\n</think>\nDone<tool_call>\n<function=get_weather>\n<parameter=city>\nParis\n</p', 'arameter>\n<parameter=days>\n2\n</param', 'eter>\n</function>\n</tool_call>\n\nOk: ']
+          .len: 28 | 26
+          [17][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [17][1].delta: ", \"days\": 2" | ABSENT
+          [17][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 21 | 20
+      e.g. 237 stream [' 你好 😀 <tool_call>\n<function=get_wea', 'ther>\n<parameter=city>\nSão Paulo "x" \\ \n\n</parameter>\n</', 'fun', 'ction>\n</tool_call>{x}\nand then\n']
+          .len: 21 | 20
+          [11][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [11][1].delta: "}" | ABSENT
+          [11][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 15 | 14
+      e.g. 248 stream ['<tool_call>\n<function=get_weather>\n<pa', 'rameter=city>\n\n</parameter>\n</fun', 'ction>\n</tool_call>a < b']
+          .len: 15 | 14
+          [5][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [5][1].delta: "}" | ABSENT
+          [5][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 20 | 18
+      e.g. 269 stream ['<think>\nHmm. </think><tool_call>\n<function=get_time>\n<', '/function>\n</tool_call>\na < b']
+          .len: 20 | 18
+          [9][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [9][1].delta: "{" | ABSENT
+          [9][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 26 | 24
+      e.g. 276 stream ['{x}<tool_call>\n<function=get_weather>\n<parameter=city>\nParis\n</parameter>\n<parameter=days>\n2\n</paramete', 'r>\n</function>\n</tool_call><tool_call>\n<function=apply_patch>\n<parameter=input>\na\n</parameter>\n</function>\n</tool_call>a < b']
+          .len: 26 | 24
+          [11][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [11][1].delta: ", \"days\": 2" | ABSENT
+          [11][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 23 | 21
+      e.g. 280 stream ['a <', ' bLet me check.<tool_call>\n<function=get_w', 'eather>\n<parameter=city>\nParis\n</parameter>\n<paramet', 'er=days>\n2\n</parameter>\n</function>\n</tool_call> 你好 😀 ']
+          .len: 23 | 21
+          [12][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [12][1].delta: ", \"days\": 2" | ABSENT
+          [12][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 31 | 28
+      e.g. 285 stream ['<tool_call>\n<function=get_weather>\n<parameter=city>\nParis\n</parameter>\n<parameter=days>\n2\n</parameter>\n</function>\n</tool_call><tool_call>\n<function=app', 'ly_patch>\n<parameter=input>\na\n</parameter>\n</function>\n</tool_call><tool_call>\n<function=get_weather>\n<parameter=city>\nSão Paulo "x" \\ \n\n</pa', 'rameter', '>\n</function>\n</tool_call><tool_call>\n<function=get_time>\n</function>\n</tool_call>That is all.\n']
+          .len: 31 | 28
+          [14][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [14][1].delta: "{" | ABSENT
+          [14][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 38 | 35
+      e.g. 300 stream ['<think>\nHmm. \n</think>\n\n<tool_call>\n<', 'function=get_time>\n</function>\n</tool_ca', 'll><tool', '_call>\n', '<functio', 'n=get_weather>\n<parameter=city>\n\n<', '/parameter>\n</function>\n</tool_call><tool_call>', '\n<function=get_w', 'eather>\n<parameter=city>\n\n</paramet', 'er>\n</function>\n</tool_call>{x}']
+          .len: 38 | 35
+          [26][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [26][1].delta: "{" | ABSENT
+          [26][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 34 | 31
+      e.g. 345 stream ['<think>\n</think>\n<tool_ca', 'll>\n<function=apply_patch>\n<parameter=input>\n\n</parameter>\n</function>\n</tool_call><tool_call>\n<function=apply_patch>\n<parameter=input>\n*** Begin Patch\n+ "héllo" \\ tab\t你好 😀\n*** End Patch\n</parameter>\n</function>\n</tool_call><tool_call>\n', '<function=get_weather>\n<parameter=city>\nSão Paulo "x" \\ \n\n</param', 'eter>\n</function>\n</tool_call>{x}']
+          .len: 34 | 31
+          [22][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [22][1].delta: "{" | ABSENT
+          [22][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 24 | 25
+      e.g. 347 stream ['<think>\nSee <b>.</think>\n\nDone<tool_call>\n<function=apply_patch>\n<parameter=input>\n\n</parameter>\n</func', 'tion>\n</tool_call>{x}']
+          .len: 24 | 25
+          [15][0]: "response.custom_tool_call_input.done" | "response.custom_tool_call_input.delta"
+          [15][1].input: "" | ABSENT
+          [15][1].type: "response.custom_tool_call_input.done" | "response.custom_tool_call_input.delta"
+   1 .len: 18 | 15
+      e.g. 360 stream ['<tool_call>\n<function=apply_patch>\n<parameter=input>\n\n', '</parameter>\n</function>\n</tool_call><tool_call>\n<function=get_weather>\n<parameter=city>\nSão Paulo "x" \\ \n\n', '</pa', 'rameter>\n</function>\n</tool_call>Let me check.That is all.\n']
+          .len: 18 | 15
+          [6][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [6][1].delta: "{" | ABSENT
+          [6][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 27 | 25
+      e.g. 406 stream ['<think>\nSee <b>.\n</think><tool_call>\n<function=get_time>\n</function>\n</tool_call><tool_call>\n<function=get_weather>\n<parameter=city>\nParis\n</parameter>\n<', 'parameter=days>\n2\n</parameter>\n</function>\n</tool_call>\n\nOk: ']
+          .len: 27 | 25
+          [16][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [16][1].delta: ", \"days\": 2" | ABSENT
+          [16][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 31 | 30
+      e.g. 411 stream ['<thi', 'nk>\n\n</think>  <tool_call>\n<function=appl', 'y_patch>\n<pa', 'rameter=input', '>\n*** Begin Patch\n', '+ "héllo" \\ tab\t你好 😀\n*** End Patch\n</parameter>\n</function>\n</', 'tool_call><tool_call>\n<function=get_ti', 'me>\n<parameter=tz>\nCET\n</parameter>\n</f', 'unctio', 'n>\n</tool_call>a < b 你好 😀 ']
+          .len: 31 | 30
+          [21][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [21][1].delta: "}" | ABSENT
+          [21][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 26 | 23
+      e.g. 454 stream ['<think>\nHmm. </t', 'h', 'ink><', 'tool_call>\n', '<fun', 'c', 'tion=apply_patch>\n<parameter=input>\n*** B', 'eg', 'in', ' Patch\n+ "héll', 'o" \\ tab\t你好 😀\n**', '* End P', 'atch\n</parameter>\n', '</function>', '\n</tool_call><too', 'l_ca', 'll', '>\n<function=get_time>\n<paramet', 'er=tz>\nCET\n</paramete', 'r>\n</function>\n</tool_call>Let ', 'me check.']
+          .len: 26 | 23
+          [13][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [13][1].delta: "{" | ABSENT
+          [13][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 22 | 18
+      e.g. 456 stream ['\n\nOk: <tool_call>\n<function=get_weather>\n<', 'parameter=city>\nParis\n</parameter>\n<parameter=days>\n2\n</parameter>\n</function>\n</tool_call>Let me check.Done']
+          .len: 22 | 18
+          [9][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [9][1].delta: "{" | ABSENT
+          [9][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 22 | 19
+      e.g. 469 stream ['<think>\nSee <b>.</think><tool_call>\n<functio', 'n=get_weather>\n<parameter=city>\nSão Paulo "', 'x" \\ \n\n</parameter>\n</function>\n</tool_call>Do', 'ne']
+          .len: 22 | 19
+          [9][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [9][1].delta: "{" | ABSENT
+          [9][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 33 | 31
+      e.g. 479 stream ['<think>\nSee <', 'b>.</think><tool_call>\n<function=get_weat', 'her>\n<parameter=city>\nSão Paulo "x" \\ \n\n</parameter>\n</function>\n</tool_call><tool_call>\n<function=get_weather>\n<parameter=city>\nSão Paulo "x" \\ \n\n<', '/parameter>\n</function>\n', '</tool_call><tool_call>\n<function=get_time>\n</fu', 'nction>\n</tool_call>Done']
+          .len: 33 | 31
+          [22][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [22][1].delta: "{" | ABSENT
+          [22][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 13 | 12
+      e.g. 572 stream ['<tool_call>\n<function', '=apply_patch>\n<parameter=input>\n*** Begin Patch\n+ "héllo" \\ tab\t你', '好 😀\n*** End Patch\n</p', 'arameter>\n</function>\n</tool_call>\n\nOk: {x}']
+          .len: 13 | 12
+          [3][0]: "response.custom_tool_call_input.delta" | "response.custom_tool_call_input.done"
+          [3][1].delta: "*** Begin Patch\n+ \"héllo\" \\ tab\t你好 😀\n*** End Patch" | ABSENT
+          [3][1].type: "response.custom_tool_call_input.delta" | "response.custom_tool_call_input.done"
+   1 .len: 24 | 23
+      e.g. 592 stream ['<tool_call>\n<function=get_time>\n</func', 'tion>\n</tool_call><tool_call>\n<function=apply_patch>\n<paramete', 'r=input>\n*** Begin Patch\n+ "héllo" \\ t', 'ab\t你好 😀\n*** End Patch\n</parameter>\n</function>\n</tool_call> 你好 😀 <tool_call>\n<function=get_time>\n<parameter=tz>\nCET\n</parameter>\n</function>\n</tool_call>']
+          .len: 24 | 23
+          [8][0]: "response.custom_tool_call_input.delta" | "response.custom_tool_call_input.done"
+          [8][1].delta: "*** Begin Patch\n+ \"héllo\" \\ tab\t你好 😀\n*** End Patch" | ABSENT
+          [8][1].type: "response.custom_tool_call_input.delta" | "response.custom_tool_call_input.done"

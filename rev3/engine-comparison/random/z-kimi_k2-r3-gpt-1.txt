@@ -1,0 +1,127 @@
+kimi_k2: 1177/1200 the same
+   2 .len: 26 | 29
+      e.g. 161 stream ['<think>\nHmm. </think>\n<|tool_calls_section_begin|><|tool_call_begin|>functions.get_time:0<|tool_call', '_argument_begin|>{"tz": "', 'CET"}<|tool_call_end|><|tool_calls_section_end|> 你好 😀 ']
+          .len: 26 | 29
+          [16][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [16][1].delta: "CET\"}" | ABSENT
+          [16][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   2 .len: 14 | 17
+      e.g. 47 stream ['<|tool_calls_section_begin|><|tool_call_begin|>functions.get_wea', 'ther:0<|tool_call_argument_begin|>{', '"city": "São Paulo \\"x\\" \\\\ \\n"}<|tool_call_end|><|tool_calls_section_end|>{x}']
+          .len: 14 | 17
+          [4][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [4][1].delta: "\"city\": \"São Paulo \\\"x\\\" \\\\ \\n\"}" | ABSENT
+          [4][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 29 | 39
+      e.g. 4 stream ['<think>\n</think>{x}<|tool_calls_section_begin|><|tool_call_begin|>functions.get_time:0<|tool_call_argument_begin|>{}<|tool_call_end|><|tool_call_begin|>functions.apply_patch:1<|tool_call_argument_begin|>{"in', 'put": ""}<|tool_call_end|><', '|tool_calls_section_end|>a < b']
+          .len: 29 | 39
+          [19][0]: "response.custom_tool_call_input.done" | "response.custom_tool_call_input.delta"
+          [19][1].input: "" | ABSENT
+          [19][1].type: "response.custom_tool_call_input.done" | "response.custom_tool_call_input.delta"
+   1 .len: 26 | 34
+      e.g. 9 stream ['<|tool_calls', '_section_begin|><|tool_', 'call_begin|>fun', 'ctions.get_ti', 'me:0<|too', 'l_call_argument_begin|>{"tz', '": "CET"}<|tool_call_end|><|tool_calls_section_end', '|><|tool_calls_section_begin|><|tool_call_begin|>functio', 'n', 's.get_weather:0<|tool_call_argument_beg', 'in|>{"cit', 'y": "Paris", "days', '": 2}<|tool_call_end|><|tool_call_be', 'gin|>functions', '.apply_patch:1<|tool_c', 'all_ar', 'gument_begin|>', '{"input": ', '"*** Begin Patc', 'h\\n+ \\"héllo\\" \\\\ tab\\t你好 😀\\n*** End Patch"}<|', 'tool_call_end|><|tool_calls_section_end|>']
+          .len: 26 | 34
+          [4][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [4][1].delta: "\": \"CET\"}" | ABSENT
+          [4][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 24 | 27
+      e.g. 40 stream ['<|tool_calls_section_begin|><|tool_call_begin|>functions.apply_patch:0<|tool_call_argument_begin|>{"input": "*** Begin Patch\\n+ \\"héllo\\" \\\\ tab\\t你好 😀\\n*** End Patch"}<|tool_call_end|><|tool_calls_section_end|>That is all.\n<|tool_calls_sectio', 'n_begin|><|t', 'ool_call_begin|>functions.get_weather:0<|tool_call_argument_begin|>{"city": "São P', 'aulo \\"x\\" \\\\ \\n"}<|tool_call_end|><|tool_calls_section_end|>Let me check.']
+          .len: 24 | 27
+          [14][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [14][1].delta: "aulo \\\"x\\\" \\\\ \\n\"}" | ABSENT
+          [14][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 33 | 36
+      e.g. 48 stream ['<think>\nHmm', '. </think>\n<|tool_calls_section_be', 'gin|><|tool_', 'call_begin|>functions.apply_patch:0<|', 'tool_call_argument_begin|>{"input": "*** Begin Patch\\n+ \\"héllo\\" \\\\ tab\\t你好 😀\\n*** End Pa', 'tch"}<|tool_call_end|><|tool_call_begin|>functions.get_weath', 'er:1<|tool_call_arg', 'ument_begin|>{"', 'city": "São Paulo \\"x\\" \\\\ \\n', '"}<|tool_call_end|><|tool_calls_section_end|> 你好 😀 ']
+          .len: 33 | 36
+          [23][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [23][1].delta: "\"}" | ABSENT
+          [23][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 22 | 25
+      e.g. 64 stream ['<|tool_calls_section_begin|><|tool_call_begin|>functions.get_time:0<|tool_call_argument_begin|>{"tz": "CET"}<|tool_call_end|><|tool_calls_section_end|><|tool_calls_sec', 'tion_begin|><|tool_call_begin|>functions.get_time:0<|tool_call_argument_begin|>{"tz": "CET"}<|tool_call_end|><|tool_call_begin|>functions.get_wea', 'ther:1<|tool_call_argument_begin|>{"city": "São Pau', 'lo \\"x\\" \\\\ \\n"}<|tool_call_end|><|tool_calls_section_end|>{x}  ']
+          .len: 22 | 25
+          [12][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [12][1].delta: "lo \\\"x\\\" \\\\ \\n\"}" | ABSENT
+          [12][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 22 | 32
+      e.g. 152 stream ['<|tool_calls_section', '_begin|><|', 'tool_call_begin|>func', 'tions', '.apply_patch:0', '<|tool_call_a', 'r', 'gument_begi', 'n|>{"i', 'nput": ""}<|tool_call_end|><', '|too', 'l_call_begin|>functions.apply', '_pa', 'tch:1<|tool_call_argument', '_begin|>{"in', 'put": ""}<|too', 'l_call_', 'end', '|><|tool_calls_section', '_end|>Let m', 'e check.That is all.\n']
+          .len: 22 | 32
+          [3][0]: "response.custom_tool_call_input.done" | "response.custom_tool_call_input.delta"
+          [3][1].input: "" | ABSENT
+          [3][1].type: "response.custom_tool_call_input.done" | "response.custom_tool_call_input.delta"
+   1 .len: 29 | 32
+      e.g. 218 stream ['<think>\nHmm. </think>\n<|tool_calls_section_begin|><|tool_call_begin|>functions.get_weather:0<|tool_call_argument_begin|>{"city": "Paris", "d', 'ays": 2}<|tool_call_end|><|tool_calls_section_end|><|tool_calls_section_begin|><|tool_call_begin|>functions.apply_patch:0<|tool_call_argument_begin|>{"input": ""}<|tool_call_end|><|tool_calls_section_end|>{x}']
+          .len: 29 | 32
+          [16][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [16][1].delta: "ays\": 2}" | ABSENT
+          [16][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 28 | 36
+      e.g. 261 stream ['<think>\nSee <b>.</think', '>\n\n<|', 'tool_calls_section_', 'begin|><|tool_call_begin|>fu', 'nct', 'ions.get_w', 'eather:0<|tool_call_argument_begin|>{"city": "São', ' Paulo \\"x\\" \\\\ \\n"}<|tool_call_end|><', '|', 'tool_calls_section_end|>']
+          .len: 28 | 36
+          [16][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [16][1].delta: " Paulo \\\"x\\\" \\\\ \\n\"}" | ABSENT
+          [16][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 49 | 52
+      e.g. 364 stream ['<think>\nSee <b>.</think><|tool_calls_section_begin|><|tool_call_begin|>functions.apply_patch:0<|tool_call_argument_begin|>{"input": "a"}<|tool_call_end|><|tool_call_begin|>functions.get_weather:1<|tool_call_argument_begin|>{"city": "São Paulo \\"x\\" \\\\ \\n"}<|tool_call_end|><|tool_calls_section_e', 'nd|><|tool_calls_section_begin|><|tool_call_begin|>functions.apply_patch:0<|tool_call_argument_begin|>{"input": "a"}<|tool_call_end|><|tool_calls_section_end|><|tool_calls_section_begin|><|tool_call_begin|>functions.apply_patch:0<|tool_call_argument_begin|>{"input": "*** Begin Patc', 'h\\n+ \\"héllo\\" \\\\ tab\\t你好 😀\\n*** End Patch"}<|tool_call_end|><|tool_call_begin|>functions.get_weather:1<|tool_call_argument_begin|>{"c', 'ity": "Paris", "days": 2}<|tool_call_end|><|tool_calls_section_end|>Done']
+          .len: 49 | 52
+          [39][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [39][1].delta: "ity\": \"Paris\", \"days\": 2}" | ABSENT
+          [39][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 22 | 30
+      e.g. 396 stream ['<|too', 'l_calls_section_begin', '|><|tool_c', 'all_', 'begi', 'n|>', 'f', 'unctio', 'ns.ap', 'ply_patch:0<|tool_call_argument_b', 'egin|>{"inpu', 't": "*** Begin Patch\\n+ \\"h', 'éll', 'o\\" \\\\ tab\\t你好 😀', '\\n*** End Patch"}<|tool_call_end|><', '|tool_ca', 'll_begin|>functions.ge', 't_time:1<|tool_call_argument_begin|>{}<|tool_call_end|><|tool_calls_sec', 'tion_en', 'd', '|>\n']
+          .len: 22 | 30
+          [6][0]: "response.custom_tool_call_input.delta" | "response.custom_tool_call_input.done"
+          [6][1].delta: "\n*** End Patch" | ABSENT
+          [6][1].type: "response.custom_tool_call_input.delta" | "response.custom_tool_call_input.done"
+   1 .len: 38 | 41
+      e.g. 398 stream ['<think>\nSee <b>.</think>\n<|tool_calls_section_begin|><|tool_call_begin|>functions.get_weather:0<|tool_call_argument_begin|>{"city": "São Paulo \\"x\\" \\\\ \\n"}<|tool_call_end|><|tool_call_begin|>functions.get_weather:1<|tool_call_argument_begin|>{"city"', ': ""}', '<|tool_call_end|><|tool_calls_section_end|><|tool_calls_s', 'ection_', 'begin|><|tool_call_begin|>functions.apply_patch:0<|tool_call_argument_begin|>{"input": "*** Begin Patch\\n+ \\"héllo\\" \\\\ ', 'tab\\t你好 😀\\n*** End Patch"}<|tool_call_end|><|tool_call_begin|>functions.apply_patch:1<|tool_call_argument_begin|>{"input": ""}<|tool_call_end|><|tool_calls_section_end|>{x}']
+          .len: 38 | 41
+          [25][0]: "response.custom_tool_call_input.delta" | "response.custom_tool_call_input.done"
+          [25][1].delta: "tab\t你好 😀\n*** End Patch" | ABSENT
+          [25][1].type: "response.custom_tool_call_input.delta" | "response.custom_tool_call_input.done"
+   1 .len: 21 | 26
+      e.g. 451 stream ['<think>\nSee <b>.</think><|tool_calls_section_begin|><|tool_call_begin|>fun', 'ctions.apply_patch:0<|tool_call_argument_begin|>{"in', 'put": ""}<|tool_call_end|><|tool_calls_section_end|>\n\nOk: <|tool_calls_section_begin|><|tool_call_begin|>functions.', 'apply_patch:0<|tool_call_argument_begin|>{"input": ""}<|tool_call_end|><|tool_calls_section_end|>']
+          .len: 21 | 26
+          [9][0]: "response.custom_tool_call_input.done" | "response.custom_tool_call_input.delta"
+          [9][1].input: "" | ABSENT
+          [9][1].type: "response.custom_tool_call_input.done" | "response.custom_tool_call_input.delta"
+   1 .len: 30 | 33
+      e.g. 454 stream ['<think>\nSee <b>.</think>\n\n<|tool_', 'calls_section_begin|><|tool_call_begin|>functions.app', 'ly_patch:0<|tool_call_argument_begin|>{"input": "*** Begin Patch\\n+ \\"hél', 'lo\\" \\\\ tab\\t你好 😀\\n*** End Patch"}<|tool_call_end|><|tool_calls_section_end|><|tool_calls_section_begin|><|tool_call_begin|>functions.get_weather:0<|tool_call_argument_begin|>{"city": ""}<|tool_call_end|><|tool_calls_section_end|>That is all.\n\n']
+          .len: 30 | 33
+          [16][0]: "response.custom_tool_call_input.delta" | "response.custom_tool_call_input.done"
+          [16][1].delta: "lo\" \\ tab\t你好 😀\n*** End Patch" | ABSENT
+          [16][1].type: "response.custom_tool_call_input.delta" | "response.custom_tool_call_input.done"
+   1 .len: 19 | 22
+      e.g. 483 stream ['<|tool_calls_section_begin|><|tool_call_begin|>funct', 'ions.app', 'ly_p', 'atch', ':0<|tool_call_argument_begin|>{"inp', 'ut": "*** Begin Patch\\n+ \\"héllo\\" \\\\ tab\\t你', '好 😀\\n*** End Patch"}<|tool_call_end|><|tool_call_begin|>functions.get_weather:1<|tool_call_argument', '_begin|>', '{"city', '": ""}<|tool_call_end|><|tool_calls_section_end|> 你好 😀 a < b']
+          .len: 19 | 22
+          [9][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [9][1].delta: "\": \"\"}" | ABSENT
+          [9][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 29 | 37
+      e.g. 499 stream ['<thi', 'n', 'k>\nHmm. </th', 'in', 'k>\n\n', '<', '|', 'tool_calls_sect', 'ion_begin|', '><|tool_cal', 'l_be', 'gin|>fun', 'ctions.get_time:0<', '|tool_c', 'all_argu', 'm', 'ent_begin|>{"', 'tz": "CET"}<|tool_call_end|><|tool_calls_section_e', 'nd|', '>\n\n', 'Ok: ']
+          .len: 29 | 37
+          [16][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [16][1].delta: "tz\": \"CET\"}" | ABSENT
+          [16][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 23 | 31
+      e.g. 532 stream [' 你好 😀 <|tool_calls_sec', 'tion_begin|><|tool_ca', 'll_begin', '|>functions.apply_patch:0<|t', 'ool_call_argument', '_begin|>{"input": "*** ', 'Begin Patch\\', 'n+ \\"héllo\\" \\\\ tab\\t你好 😀\\n*** E', 'nd Patch"}<|tool_call_end|><|tool_calls_section_en', 'd|>']
+          .len: 23 | 31
+          [12][0]: "response.custom_tool_call_input.delta" | "response.custom_tool_call_input.done"
+          [12][1].delta: "nd Patch" | ABSENT
+          [12][1].type: "response.custom_tool_call_input.delta" | "response.custom_tool_call_input.done"
+   1 .len: 16 | 20
+      e.g. 546 stream ['<|tool_calls_section_begin|><|tool_call_begin|>fun', 'ctions.apply_patch:0<|tool_call_argument_begin|>{"input": "***', ' B', 'egin Patch\\n+ \\"héllo\\" \\\\ tab\\t你好 😀\\n*** End P', 'atch"', '}<|tool_call_end|><|tool_calls_section_end|> 你好 😀 ']
+          .len: 16 | 20
+          [9][1].item.phase: "final_answer" | "commentary"
+          [14][1].item.phase: "final_answer" | "commentary"
+          [15][0]: "response.completed" | "response.output_item.added"
+   1 .len: 32 | 35
+      e.g. 594 stream ['<think', '>\n\n</think>{x}<|tool_calls_section_begin|><|tool_call_begin|>f', 'unctions.apply_patch:0<|tool_call_argument_begin|>{"input"', ': "a"}<|tool_call_en', 'd|><|tool', '_call_begin|>functions.apply_patch:1<|tool_call_argument_begin', '|>{"input": "**', '* Begin Patch\\n+ \\"h', 'éllo\\', '" \\\\ tab\\t你好 😀\\n*** End Patch"}<|tool_call_end|><|tool_calls_section_end|>That is all.\n']
+          .len: 32 | 35
+          [22][0]: "response.custom_tool_call_input.delta" | "response.custom_tool_call_input.done"
+          [22][1].delta: "\" \\ tab\t你好 😀\n*** End Patch" | ABSENT
+          [22][1].type: "response.custom_tool_call_input.delta" | "response.custom_tool_call_input.done"
+   1 .len: 20 | 23
+      e.g. 595 stream ['\nand then\n<|tool_calls_section_begin', '|><|tool_call_begin|>functi', 'ons.get_weather:0<|tool_call_argument_begin|>{"city": "Pa', 'ris", "days": 2}<|tool_call_end|><|tool_calls_section_end|>Done']
+          .len: 20 | 23
+          [10][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [10][1].delta: "ris\", \"days\": 2}" | ABSENT
+          [10][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"

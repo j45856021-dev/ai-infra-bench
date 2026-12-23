@@ -1,0 +1,73 @@
+
+running 1 test
+test responses_parity::usage_counts_cached_tokens_without_the_cache_report ... FAILED
+
+failures:
+
+---- responses_parity::usage_counts_cached_tokens_without_the_cache_report stdout ----
+
+thread 'responses_parity::usage_counts_cached_tokens_without_the_cache_report' (36386) panicked at responses_parity.rs:710:5:
+the worker was not asked for the cached tokens: {"model":"tiny","messages":[{"role":"user","content":"x"}],"stream":false,"tool_choice":"none","parallel_tool_calls":true,"temperature":0.7,"priority":0,"rid":"6c1452d7ce1c4972b2416791a15d21bd"}
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at ./rustc/ded5c06cf21d2b93bffd5d884aa6e96934ee4234/library/std/src/panicking.rs:698:5
+   1: core::panicking::panic_fmt
+             at ./rustc/ded5c06cf21d2b93bffd5d884aa6e96934ee4234/library/core/src/panicking.rs:80:14
+   2: responses_verifier::responses_parity::usage_counts_cached_tokens_without_the_cache_report::{{closure}}
+             at ./opt/verify-harness.lVRw07/src/responses_parity.rs:710:5
+   3: <core::pin::Pin<P> as core::future::future::Future>::poll
+             at ./rustc/ded5c06cf21d2b93bffd5d884aa6e96934ee4234/library/core/src/future/future.rs:133:9
+   4: tokio::runtime::scheduler::current_thread::CoreGuard::block_on::{{closure}}::{{closure}}::{{closure}}
+             at ./opt/cargo-vendor/tokio/src/runtime/scheduler/current_thread/mod.rs:830:70
+   5: tokio::task::coop::with_budget
+             at ./opt/cargo-vendor/tokio/src/task/coop/mod.rs:167:5
+   6: tokio::task::coop::budget
+             at ./opt/cargo-vendor/tokio/src/task/coop/mod.rs:133:5
+   7: tokio::runtime::scheduler::current_thread::CoreGuard::block_on::{{closure}}::{{closure}}
+             at ./opt/cargo-vendor/tokio/src/runtime/scheduler/current_thread/mod.rs:830:25
+   8: tokio::runtime::scheduler::current_thread::Context::enter
+             at ./opt/cargo-vendor/tokio/src/runtime/scheduler/current_thread/mod.rs:486:19
+   9: tokio::runtime::scheduler::current_thread::CoreGuard::block_on::{{closure}}
+             at ./opt/cargo-vendor/tokio/src/runtime/scheduler/current_thread/mod.rs:829:44
+  10: tokio::runtime::scheduler::current_thread::CoreGuard::enter::{{closure}}
+             at ./opt/cargo-vendor/tokio/src/runtime/scheduler/current_thread/mod.rs:906:68
+  11: tokio::runtime::context::scoped::Scoped<T>::set
+             at ./opt/cargo-vendor/tokio/src/runtime/context/scoped.rs:40:9
+  12: tokio::runtime::context::set_scheduler::{{closure}}
+             at ./opt/cargo-vendor/tokio/src/runtime/context.rs:186:38
+  13: std::thread::local::LocalKey<T>::try_with
+             at ./rustc/ded5c06cf21d2b93bffd5d884aa6e96934ee4234/library/std/src/thread/local.rs:508:12
+  14: std::thread::local::LocalKey<T>::with
+             at ./rustc/ded5c06cf21d2b93bffd5d884aa6e96934ee4234/library/std/src/thread/local.rs:472:20
+  15: tokio::runtime::context::set_scheduler
+             at ./opt/cargo-vendor/tokio/src/runtime/context.rs:186:17
+  16: tokio::runtime::scheduler::current_thread::CoreGuard::enter
+             at ./opt/cargo-vendor/tokio/src/runtime/scheduler/current_thread/mod.rs:906:27
+  17: tokio::runtime::scheduler::current_thread::CoreGuard::block_on
+             at ./opt/cargo-vendor/tokio/src/runtime/scheduler/current_thread/mod.rs:819:24
+  18: tokio::runtime::scheduler::current_thread::CurrentThread::block_on::{{closure}}
+             at ./opt/cargo-vendor/tokio/src/runtime/scheduler/current_thread/mod.rs:216:33
+  19: tokio::runtime::context::runtime::enter_runtime
+             at ./opt/cargo-vendor/tokio/src/runtime/context/runtime.rs:65:16
+  20: tokio::runtime::scheduler::current_thread::CurrentThread::block_on
+             at ./opt/cargo-vendor/tokio/src/runtime/scheduler/current_thread/mod.rs:204:9
+  21: tokio::runtime::runtime::Runtime::block_on_inner
+             at ./opt/cargo-vendor/tokio/src/runtime/runtime.rs:379:52
+  22: tokio::runtime::runtime::Runtime::block_on
+             at ./opt/cargo-vendor/tokio/src/runtime/runtime.rs:348:18
+  23: responses_verifier::responses_parity::usage_counts_cached_tokens_without_the_cache_report
+             at ./opt/verify-harness.lVRw07/src/responses_parity.rs:728:77
+  24: responses_verifier::responses_parity::usage_counts_cached_tokens_without_the_cache_report::{{closure}}
+             at ./opt/verify-harness.lVRw07/src/responses_parity.rs:698:63
+  25: core::ops::function::FnOnce::call_once
+             at ./rustc/ded5c06cf21d2b93bffd5d884aa6e96934ee4234/library/core/src/ops/function.rs:250:5
+  26: core::ops::function::FnOnce::call_once
+             at ./rustc/ded5c06cf21d2b93bffd5d884aa6e96934ee4234/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+
+failures:
+    responses_parity::usage_counts_cached_tokens_without_the_cache_report
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 87 filtered out; finished in 0.05s
+

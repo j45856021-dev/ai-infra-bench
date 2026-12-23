@@ -1,0 +1,6 @@
+404|200 model :: ""  "x"  " 8 "  "8.0"  "1e-1"
+200|400 tools.parameters :: {"type": "x"}
+200|400 call.call_id :: 0  []  {}
+400|200 rs.summary :: true  5  1.5  8.0
+400|200 rs.content :: true  5  1.5  8.0
+1462/1479 the same

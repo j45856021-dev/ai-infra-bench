@@ -1,0 +1,132 @@
+diff --git a/sgl-router/Cargo.toml b/sgl-router/Cargo.toml
+index e57754565803e6ac246317577753581afc928009..247a6dca780a2676c628ab55c262b94dd1ef517c 100644
+--- a/sgl-router/Cargo.toml
++++ b/sgl-router/Cargo.toml
+@@ -88,6 +88,8 @@ kube = { version = "0.96", features = ["runtime", "derive"] }
+ k8s-openapi = { version = "0.23", features = ["v1_31"] }
+ tokio-util = "0.7"
+ uuid = { version = "1", features = ["v4"] }
++# /v1/responses `reasoning.encrypted_content`, the engine's zlib + urlsafe-base64 blob.
++base64 = "0.22"
+ 
+ # KV-event subsystem — msgpack-encoded events over ZMQ and sha256-based
+ # block hashing matching SGLang's `radix_cache`.  Wire format authority is
+@@ -115,7 +117,6 @@ default = []
+ fips = ["dep:aws-lc-rs", "dep:rustls"]
+ 
+ [dev-dependencies]
+-base64 = "0.22"
+ dirs = "5"
+ http-body-util = "0.1"
+ # HTTP/2-only mock server for the proxy h2c forwarding tests (tests/proxy/h2c_forward.rs).
+diff --git a/sgl-router/src/protocol/mod.rs b/sgl-router/src/protocol/mod.rs
+index bc210b606d6951646a8c84791d9f6a75954e4170..dfe283c537011620b5102b7454a1175435e5d56f 100644
+--- a/sgl-router/src/protocol/mod.rs
++++ b/sgl-router/src/protocol/mod.rs
+@@ -4,4 +4,5 @@
+ //! Client protocols served by converting to and from chat completions.
+ 
+ pub(crate) mod anthropic;
++pub(crate) mod responses;
+ pub(crate) mod sse;
+diff --git a/sgl-router/src/protocol/sse.rs b/sgl-router/src/protocol/sse.rs
+index a5748bd8b25e6658a523c02f6ee9554139805924..a4192c77d29ddb49a7bb5b0a22dcb3029760fcb1 100644
+--- a/sgl-router/src/protocol/sse.rs
++++ b/sgl-router/src/protocol/sse.rs
+@@ -11,6 +11,10 @@ use futures::StreamExt;
+ 
+ /// Chat SSE → client-protocol SSE converter.
+ pub trait SseTransducer: Send + 'static {
++    /// Events sent before the first upstream chunk.
++    fn start(&mut self) -> Vec<u8> {
++        Vec::new()
++    }
+     fn feed(&mut self, chunk: &[u8]) -> Vec<u8>;
+     fn finish(&mut self) -> Vec<u8>;
+     fn fail(&mut self, message: &str) -> Vec<u8>;
+@@ -23,7 +27,15 @@ pub fn transduce_body<T: SseTransducer>(body: Body, mut conv: T) -> Body {
+     let mut inner = body.into_data_stream();
+     // `inner` must not be polled after it ends.
+     let mut inner_done = false;
++    let mut started = false;
+     let out = futures::stream::poll_fn(move |cx| loop {
++        if !started {
++            started = true;
++            let out = conv.start();
++            if !out.is_empty() {
++                return Poll::Ready(Some(Ok::<_, std::io::Error>(Bytes::from(out))));
++            }
++        }
+         if inner_done {
+             return Poll::Ready(None);
+         }
+@@ -44,7 +56,7 @@ pub fn transduce_body<T: SseTransducer>(body: Body, mut conv: T) -> Body {
+                 tracing::warn!(error = %e, "protocol stream: upstream body error");
+                 inner_done = true;
+                 let out = conv.fail("upstream stream interrupted");
+-                return Poll::Ready(Some(Ok::<_, std::io::Error>(Bytes::from(out))));
++                return Poll::Ready(Some(Ok(Bytes::from(out))));
+             }
+             Poll::Ready(None) => {
+                 inner_done = true;
+diff --git a/sgl-router/src/server/app.rs b/sgl-router/src/server/app.rs
+index 6ff8661f8626dc3f011354fbee8958f10dfe54ea..0327537657d3b3443af8c78e1978a5c06cf6d173 100644
+--- a/sgl-router/src/server/app.rs
++++ b/sgl-router/src/server/app.rs
+@@ -256,6 +256,17 @@ pub fn build_router_with_body_limit(ctx: Arc<AppContext>, max_body_bytes: usize)
+                 max_body_bytes,
+             ),
+         )
++        .route(
++            "/v1/responses",
++            post(crate::server::routes::responses::responses)
++                // Other methods answer 501 as before.
++                .fallback(crate::server::routes::unsupported::unsupported)
++                .layer(DefaultBodyLimit::max(max_body_bytes))
++                .layer(middleware::from_fn(log_413))
++                .layer(middleware::from_fn(
++                    crate::server::routes::responses::envelope_413,
++                )),
++        )
+         .route(
+             "/v1/completions",
+             post(crate::server::routes::chat::completions)
+diff --git a/sgl-router/src/server/routes/mod.rs b/sgl-router/src/server/routes/mod.rs
+index 0622f108a6b127311b11844ae2e888e499647f88..d10eecc0c5a087d6a25af2bcabb05bac916eb463 100644
+--- a/sgl-router/src/server/routes/mod.rs
++++ b/sgl-router/src/server/routes/mod.rs
+@@ -7,6 +7,7 @@ pub mod health;
+ pub mod messages;
+ pub mod metrics;
+ pub mod models;
++pub mod responses;
+ pub mod tokenize;
+ pub mod unsupported;
+ pub mod worker_info;
+diff --git a/sgl-router/src/server/routes/unsupported.rs b/sgl-router/src/server/routes/unsupported.rs
+index 0c6e858b76622852d0fb4cd1615e6497463d6413..e7280537879ebdcd75961e0d2d2afd72af9ea42d 100644
+--- a/sgl-router/src/server/routes/unsupported.rs
++++ b/sgl-router/src/server/routes/unsupported.rs
+@@ -9,9 +9,8 @@ use crate::server::error::ApiError;
+ use axum::http::Uri;
+ use axum::response::{IntoResponse, Response};
+ 
+-/// The OpenAI Responses and Conversations APIs, and the engine's `/v1/loads`.
++/// Stored Responses, the Conversations API, and the engine's `/v1/loads`.
+ pub(crate) const UNSUPPORTED_PATHS: &[&str] = &[
+-    "/v1/responses",
+     "/v1/responses/{*rest}",
+     "/v1/conversations",
+     "/v1/conversations/{*rest}",
+diff --git a/sgl-router/tests/proxy/main.rs b/sgl-router/tests/proxy/main.rs
+index 37fdd85d7733ebf41fa80939a14abbfeddf43fed..3360268648d8354ea76e185f5dc1b0153a2d89ef 100644
+--- a/sgl-router/tests/proxy/main.rs
++++ b/sgl-router/tests/proxy/main.rs
+@@ -31,6 +31,7 @@ mod pd_protocol_binding;
+ mod radix_tree_routing;
+ mod reorg_launch;
+ mod rerank_routing;
++mod responses_api;
+ mod retry;
+ mod roundrobin_input_ids;
+ mod sampling_overrides;

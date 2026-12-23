@@ -1,0 +1,46 @@
+400|200 model :: null
+404|200 model :: ""  "x"  " 8 "  "8.0"  "1e-1"
+400|200 instructions :: []
+400|200 store :: 5  1.5  8.0  ""  "x"  " 8 "  "8.0"  "1e-1"  []  ["x"]  [1]  {}  {"a": 1}  {"type": "x"}
+400|200 background :: 5  1.5  8.0  ""  "x"  " 8 "  "8.0"  "1e-1"  []  ["x"]  [1]  {}  {"a": 1}  {"type": "x"}
+400|200 include :: true  5  0  1.5  8.0  ""  "x"  " 8 "  "8.0"  "1e-1"  {}  {"a": 1}  {"type": "x"}
+200|400 max_output_tokens :: true
+echo max_output_tokens :: " 8 " -> max_output_tokens: 8 | " 8 "  "8.0" -> max_output_tokens: 8 | "8.0"
+400|200 max_tool_calls :: 1.5  ""  "x"  "1e-1"  []  ["x"]  [1]  {}  {"a": 1}  {"type": "x"}
+400|200 metadata :: true  5  0  1.5  8.0  ""  "x"  " 8 "  "8.0"  "1e-1"  []  ["x"]  [1]
+400|200 reasoning :: true  5  0  1.5  8.0  ""  "x"  " 8 "  "8.0"  "1e-1"  []  ["x"]  [1]
+400|200 service_tier :: null  true  5  0  1.5  8.0  ""  "x"  " 8 "  "8.0"  "1e-1"  []  ["x"]  [1]  {}  {"a": 1}  {"type": "x"}
+echo temperature :: " 8 " -> temperature: 8.0 | " 8 "  "8.0" -> temperature: 8.0 | "8.0"  "1e-1" -> temperature: 0.1 | "1e-1"
+400|200 text :: true  5  0  1.5  8.0  ""  "x"  " 8 "  "8.0"  "1e-1"  []  ["x"]  [1]
+400|200 tool_choice :: null
+400|200 tools :: null
+400|200 top_logprobs :: 1.5  ""  "x"  "1e-1"  []  ["x"]  [1]  {}  {"a": 1}  {"type": "x"}
+echo top_p :: "1e-1" -> top_p: 0.1 | "1e-1"
+400|200 truncation :: true  5  0  1.5  8.0  ""  "x"  " 8 "  "8.0"  "1e-1"  []  ["x"]  [1]  {}  {"a": 1}  {"type": "x"}
+400|200 request_id :: null  true  5  0  1.5  8.0  []  ["x"]  [1]  {}  {"a": 1}  {"type": "x"}
+400|200 priority :: null  1.5  ""  "x"  "1e-1"  []  ["x"]  [1]  {}  {"a": 1}  {"type": "x"}
+400|200 tools.name :: ""
+400|200 tools.parameters :: true
+200|400 tools.parameters :: {"type": "x"}
+400|200 tools.strict :: null
+400|200 tools.defer_loading :: 5  1.5  8.0  ""  "x"  " 8 "  "8.0"  "1e-1"  []  ["x"]  [1]  {}  {"a": 1}  {"type": "x"}
+400|200 tools.format :: true  5  0  1.5  8.0  ""  "x"  " 8 "  "8.0"  "1e-1"  []  ["x"]  [1]
+200|400 custom.name :: null
+400|200 custom.description :: true  5  0  1.5  8.0  []  ["x"]  [1]  {}  {"a": 1}  {"type": "x"}
+400|200 custom.format :: true  5  0  1.5  8.0  ""  "x"  " 8 "  "8.0"  "1e-1"  []  ["x"]  [1]
+400|200 reasoning.effort :: 0  "1e-1"
+400|200 reasoning.summary :: true  5  0  1.5  8.0  ""  "x"  " 8 "  "8.0"  "1e-1"  []  ["x"]  [1]  {}  {"a": 1}  {"type": "x"}
+echo text.format :: null -> text: {} | {"format": null}
+400|500 text.format :: true  5  1.5  8.0  "x"  " 8 "  "8.0"  "1e-1"  ["x"]  [1]
+echo text.verbosity :: null -> text: {} | {"verbosity": null}
+400|200 text.verbosity :: true  5  0  1.5  8.0  ""  "x"  " 8 "  "8.0"  "1e-1"  []  ["x"]  [1]  {}  {"a": 1}  {"type": "x"}
+echo text.foo :: null -> text: {} | {"foo": null}
+echo json_schema.strict :: null -> text: {"format": {"name": "n", "schema": {"type": "object"}, "type | {"format": {"type": "json_schema", "name": "n", "schema": {"
+200|400 json_schema.strict :: 0
+echo json_schema.description :: null -> text: {"format": {"name": "n", "schema": {"type": "object"}, "type | {"format": {"type": "json_schema", "name": "n", "schema": {"
+echo json_schema.foo :: null -> text: {"format": {"name": "n", "schema": {"type": "object"}, "type | {"format": {"type": "json_schema", "name": "n", "schema": {"
+400|200 message.type :: true  5  0  1.5  8.0  ""  "x"  " 8 "  "8.0"  "1e-1"  []  ["x"]  [1]  {}  {"a": 1}  {"type": "x"}
+200|400 call.call_id :: 0  []  {}
+400|200 rs.summary :: true  5  1.5  8.0
+400|200 rs.content :: true  5  1.5  8.0
+1173/1479 the same

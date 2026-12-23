@@ -1,0 +1,109 @@
+minimax-m2: 1161/1200 the same
+   5 .len: 6 | 7
+      e.g. 58 stream ['<minimax:tool_call>\n<invoke name="get_time">\n</invoke>\n</minimax:tool_call>']
+          .len: 6 | 7
+          [3][0]: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+          [3][1].arguments: "" | ABSENT
+          [3][1].name: "get_time" | ABSENT
+   5 .len: 18 | 19
+      e.g. 55 stream ['<think>\nSee <b>.</think>\n\n<minimax:tool_call>\n<invoke name="get_time">\n</invoke>\n</minimax:tool_call>\nand then\nDone  ']
+          .len: 18 | 19
+          [15][0]: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+          [15][1].arguments: "" | ABSENT
+          [15][1].name: "get_time" | ABSENT
+   4 .len: 23 | 24
+      e.g. 2 stream ['<think>\n\n</think>\n<minimax:tool_call>\n<invoke name="get_weather">\n<parameter name="city">São Paulo "x" \\ \n</parameter>\n</invoke>\n</minimax:tool_call><minimax:tool_call>\n<invoke name="get_time">\n</invoke>\n</minimax:tool_call>\n\nOk: \n']
+          .len: 23 | 24
+          [20][0]: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+          [20][1].arguments: "" | ABSENT
+          [20][1].name: "get_time" | ABSENT
+   4 .len: 12 | 13
+      e.g. 262 stream [' 你好 😀 <minimax:tool_call>\n<invoke name="get_time">\n</invoke>\n</minimax:tool_call>']
+          .len: 12 | 13
+          [9][0]: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+          [9][1].arguments: "" | ABSENT
+          [9][1].name: "get_time" | ABSENT
+   3 .len: 15 | 16
+      e.g. 551 stream ['<think>\nHmm. \n</think><minimax:tool_call>\n<invoke name="apply_patch">\n<parameter name="input"></parameter>\n</invoke>\n<invoke name="get_time">\n</invoke>\n</minimax:tool_call>  ']
+          .len: 15 | 16
+          [12][0]: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+          [12][1].arguments: "" | ABSENT
+          [12][1].name: "get_time" | ABSENT
+   3 .len: 27 | 28
+      e.g. 253 stream ['<think>\nSee <b>.</think>\n\n{x}<minimax:tool_call>\n<invoke name="get_time">\n<parameter name="tz">CET</parameter>\n</invoke>\n</minimax:tool_call><minimax:tool_call>\n<invoke name="apply_patch">\n<parameter name="input">a</parameter>', '\n</invoke>\n<invoke name="get_time">\n</invoke>\n</minimax:tool_call>']
+          .len: 27 | 28
+          [24][0]: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+          [24][1].arguments: "" | ABSENT
+          [24][1].name: "get_time" | ABSENT
+   3 .len: 11 | 12
+      e.g. 493 stream ['<minimax:tool_call>\n<invoke name="get_weather">\n<parameter name="city"></parameter>\n</invoke>\n<invoke name="get_time">\n</invoke>\n</minimax:tool_call>']
+          .len: 11 | 12
+          [8][0]: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+          [8][1].arguments: "" | ABSENT
+          [8][1].name: "get_time" | ABSENT
+   2 .len: 17 | 18
+      e.g. 161 stream [' 你好 😀 <minimax:tool_call>\n<invoke name="get_weather">\n<parameter name="city"></parameter>\n</invoke>\n</minimax:tool_call><minimax:tool_call>\n<invoke name="get_time">\n</invoke>\n</minimax:tool_call>a < b']
+          .len: 17 | 18
+          [14][0]: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+          [14][1].arguments: "" | ABSENT
+          [14][1].name: "get_time" | ABSENT
+   1 .len: 33 | 34
+      e.g. 15 stream ['<think>\nSee <b', '>.\n</think>\n<minimax:tool_call>\n<invoke name="apply_patch">\n<parameter name="input"></parameter>\n</invoke>\n</minimax:tool_', 'call><minimax:', 'tool_call>\n<invoke name="apply_patch">\n<parameter name="input">a</parameter>\n</invoke>\n<invoke name="apply_patch">\n<parameter name="input"></parameter>\n</invoke>\n</minimax:tool_call><minimax:tool_call>\n<invoke name', '=', '"get_time">\n<parameter name="tz">CET</parameter>\n</invoke>\n<invoke name="get_time">\n</invoke>\n</minimax:tool_call>']
+          .len: 33 | 34
+          [30][0]: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+          [30][1].arguments: "" | ABSENT
+          [30][1].name: "get_time" | ABSENT
+   1 .len: 31 | 32
+      e.g. 34 stream ['<think>\nHmm. \n</think>\n\n<minimax:tool_call>\n<i', 'nvo', 'ke name="get_time">\n</invoke>\n<invoke name="get_time">\n<parameter name="tz">CET</parameter>\n</invoke>\n</mini', 'max:tool_call><mini', 'max:tool_call>\n<invoke name="get_time">\n</invoke>\n<invoke name="get_time">\n</invoke>\n</minimax:tool_c', 'all>  ']
+          .len: 31 | 32
+          [28][0]: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+          [28][1].arguments: "" | ABSENT
+          [28][1].name: "get_time" | ABSENT
+   1 .len: 16 | 17
+      e.g. 164 stream ['<minimax:tool_call>\n<', 'invoke name="get_time">\n<parameter name="tz">CET</parameter>\n</invoke>\n<invoke name="get_weather">\n', '<parameter name="city"></parameter>\n</invoke>\n</minimax:tool_call>Let me check.<minimax:tool_call>\n<invoke name="get_time">\n</invoke>\n</minimax:tool_call>\nand th', 'en\n']
+          .len: 16 | 17
+          [13][0]: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+          [13][1].arguments: "" | ABSENT
+          [13][1].name: "get_time" | ABSENT
+   1 .len: 34 | 35
+      e.g. 176 stream ['<think>\n</think>\n<minimax:tool_call', '>\n<invoke name="apply_patch">\n<parameter name="input">a</parameter>\n</invoke>\n</minimax:tool_call><minimax:tool_call>\n<invoke name="get_weather">\n<parameter name="city"></parameter>\n</invoke>\n<invoke name="get_time">\n<parameter name="tz">CET</parameter>\n</invoke>\n</minimax:tool_call><minimax:tool_call>\n<invoke name="get_weather">\n<parameter name="city">São Paulo "x" \\ \n</parameter>\n</invoke>\n<invoke name="get_time">\n</invoke>\n</minimax:tool_call>\n\nOk: ']
+          .len: 34 | 35
+          [31][0]: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+          [31][1].arguments: "" | ABSENT
+          [31][1].name: "get_time" | ABSENT
+   1 .len: 9 | 10
+      e.g. 250 stream ['<minimax:tool_call>\n<invoke name="apply_patch">\n<parameter name="input"></parameter>\n</invoke>\n<invoke name="get_time">\n</invoke>\n</minimax:tool_call>']
+          .len: 9 | 10
+          [6][0]: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+          [6][1].arguments: "" | ABSENT
+          [6][1].name: "get_time" | ABSENT
+   1 .len: 21 | 22
+      e.g. 317 stream ['<think>\nHmm. \n', '</think>\n<minimax:tool_call>\n<invoke name="get_time">\n</invoke>\n<invoke name="', 'get_time">\n</invoke>\n</m', 'inimax:tool_call>']
+          .len: 21 | 22
+          [18][0]: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+          [18][1].arguments: "" | ABSENT
+          [18][1].name: "get_time" | ABSENT
+   1 .len: 22 | 23
+      e.g. 391 stream ['<think>\n</think>\n\n<minimax:tool_call>\n<invoke name="apply_patch">\n<parameter ', 'name="input">a</parameter>\n</invoke>\n</minimax:tool_call><minimax:t', 'ool_call>\n<invoke name="get_time">\n</invoke>\n</minimax:tool_call>']
+          .len: 22 | 23
+          [19][0]: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+          [19][1].arguments: "" | ABSENT
+          [19][1].name: "get_time" | ABSENT
+   1 .len: 25 | 26
+      e.g. 456 stream ['<think>\nHmm. \n</think> 你好 😀 <minimax:tool_call>\n<invoke name="apply_patch">\n<parameter name="input">*** Begin Patch\n+ "héllo" \\ tab\t你好 😀\n*** End Patch</parameter>\n</invoke>\n</minimax:tool_call><minimax:tool_call>\n<invoke nam', 'e="apply_patch">\n<parameter name="input"></parameter>\n</invoke>\n<invoke name="get_time">\n</invoke>\n</minimax:tool_call>\n']
+          .len: 25 | 26
+          [22][0]: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+          [22][1].arguments: "" | ABSENT
+          [22][1].name: "get_time" | ABSENT
+   1 .len: 10 | 11
+      e.g. 517 stream ['<minimax:tool_call>\n<invoke name="apply_patch">\n<parameter name="input">a</parameter>\n</invoke>\n</minimax:tool_call><minimax:tool_call>\n<invoke name="get_time">\n</invoke>\n</minimax:tool_call>\n']
+          .len: 10 | 11
+          [7][0]: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+          [7][1].arguments: "" | ABSENT
+          [7][1].name: "get_time" | ABSENT
+   1 .len: 20 | 21
+      e.g. 545 stream ['<think>\n</think>\n\n<minim', 'ax:tool_call>\n<invoke name="apply_patch">\n<parameter name="input">*** Begin Patch\n+ "héllo" \\ tab\t你好 😀\n**', '* End Patch</parameter>\n</invoke>\n</minimax:tool_call><minimax:tool_call>\n<invoke name="get_time">\n</invoke>\n</minimax:tool_call>']
+          .len: 20 | 21
+          [17][0]: "response.function_call_arguments.done" | "response.function_call_arguments.delta"
+          [17][1].arguments: "" | ABSENT
+          [17][1].name: "get_time" | ABSENT

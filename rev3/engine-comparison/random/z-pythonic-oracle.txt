@@ -1,0 +1,289 @@
+pythonic: 1120/1200 the same
+   6 .len: 20 | 23
+      e.g. 300 stream ['<think>\nSee <b>.</think>\n[get_time(tz=\'CET\')][get_weather(city=\'São Paulo "x" \\\\ \\n\')]', "[apply_patch(input='a')]\n"]
+          .len: 20 | 23
+          [16][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [16][1].delta: "{\"city\": \"São Paulo \\\"x\\\" \\\\ \\n\"}" | ABSENT
+          [16][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   5 .len: 8 | 11
+      e.g. 272 stream ["[get_weather(city='')][get_time()]Tha", 't is all.\n']
+          .len: 8 | 11
+          [4][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [4][1].delta: "{}" | ABSENT
+          [4][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   4 .len: 19 | 22
+      e.g. 298 stream ["<think>\n</think>\n[apply_patch(input='')][g", "et_weather(city='Paris', days=2)]"]
+          .len: 19 | 22
+          [15][0]: "response.custom_tool_call_input.delta" | "response.custom_tool_call_input.done"
+          [15][1].delta: "{\"input\": \"\"}{\"city\": \"Paris\", \"days\": 2}" | ABSENT
+          [15][1].type: "response.custom_tool_call_input.delta" | "response.custom_tool_call_input.done"
+   4 .len: 12 | 15
+      e.g. 568 stream ["[get_weather(city='')][apply_pa", "tch(input='a'), get_weather(city='')]{x}"]
+          .len: 12 | 15
+          [4][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [4][1].delta: "{\"input\": \"a\"}" | ABSENT
+          [4][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   3 .len: 18 | 21
+      e.g. 258 stream ['{x}[get_weather(city=\'Paris\', days=2)][get_weather(city=\'\'), apply_patch(input=\'*** Begin Patch\\n+ "héllo" \\\\ tab\\t你好 😀\\n*** End Patch\'', ')]That is all.\n']
+          .len: 18 | 21
+          [10][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [10][1].delta: "{\"city\": \"\"}" | ABSENT
+          [10][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   3 .len: 15 | 18
+      e.g. 107 stream ["[apply_patch(input='a'), get_weather(city='Paris', days=2)][a", 'p', "ply_patch(input='", "'), get_weather(city='')]"]
+          .len: 15 | 18
+          [8][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [8][1].delta: "{\"city\": \"\"}" | ABSENT
+          [8][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   2 .len: 23 | 26
+      e.g. 0 stream ['<think>\nSee <b>.</think>\n[', 'ge', 't_weather(city=\'São Paulo "x" \\\\ \\n\')]\n[apply_patch(input=\'a\'), appl', 'y_patch(inp', 'u', "t='')]"]
+          .len: 23 | 26
+          [16][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [16][1].delta: "{\"input\": \"a\"}" | ABSENT
+          [16][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   2 .len: 8 | 10
+      e.g. 169 stream ['[get_t', 'im', 'e()][apply_patch(i', "nput='')] 你好 😀 "]
+          .len: 8 | 10
+          [4][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [4][1].delta: "{\"input\": \"\"}" | ABSENT
+          [4][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   2 .len: 7 | 11
+      e.g. 46 stream ["[apply_patch(input='", '*** ', 'Begin ', 'Patch\\n+ "héllo"', " \\\\ tab\\t你好 😀\\n*** End Patch')][apply", "_patch(input='a')]Let me check.\n\nOk: "]
+          .len: 7 | 11
+          [6][0]: "response.completed" | "response.output_item.added"
+          [6][1].type: "response.completed" | "response.output_item.added"
+          [6][1].response: {"id": "<resp-0>", "object": "response", "created_at": 0, "model": "tiny", "output": [{"call_id": "<call-0>", "input": "*** Begin Patch\n+ \"héllo\" \\ tab\t你好 😀\n*** End Patch", "name": "apply_patch"...(1469) | ABSENT
+   2 .len: 14 | 16
+      e.g. 76 stream ["[get_weather(city=''), apply_patch(input='')]", "[apply_patch(input=''), a", 'pp', "ly_patch(input='')]a < b"]
+          .len: 14 | 16
+          [7][0]: "response.custom_tool_call_input.delta" | "response.custom_tool_call_input.done"
+          [7][1].delta: "{\"input\": \"\"}{\"input\": \"\"}" | ABSENT
+          [7][1].type: "response.custom_tool_call_input.delta" | "response.custom_tool_call_input.done"
+   2 .len: 23 | 27
+      e.g. 87 stream ['<think>\nHmm. \n</think>\n\na < b[apply_patch(input=\'a\')][apply_patch(input=\'a\'), apply_patch(input=\'*** Begin Patch\\n+ "héllo" \\\\ tab\\t你好 😀\\n*** E', "nd Patch')]"]
+          .len: 23 | 27
+          [19][1].delta: "*** Begin Patch\n+ \"héllo\" \\ tab\t你好 😀\n*** End Patch" | "a"
+          [20][1].input: "*** Begin Patch\n+ \"héllo\" \\ tab\t你好 😀\n*** End Patch" | "a"
+          [21][1].item.input: "*** Begin Patch\n+ \"héllo\" \\ tab\t你好 😀\n*** End Patch" | "a"
+   2 .len: 13 | 17
+      e.g. 99 stream ["\nand then\n[apply_patch(input='a')][get_time(tz", "='CET')]{x}"]
+          .len: 13 | 17
+          [12][0]: "response.completed" | "response.output_item.added"
+          [12][1].type: "response.completed" | "response.output_item.added"
+          [12][1].response: {"id": "<resp-0>", "object": "response", "created_at": 0, "model": "tiny", "output": [{"id": "<msg-0>", "content": [{"annotations": [], "text": "\nand then\n", "type": "output_text", "logprobs": null}...(1618) | ABSENT
+   2 .len: 17 | 21
+      e.g. 116 stream ['[apply_patch(input=\'*** Begin Patch\\n+ "héllo" \\\\ tab\\t你好 😀\\n*** End Patch\')]That is all.\n[ge', "t_time(tz='CET'), apply_patch(input='a')]a < b"]
+          .len: 17 | 21
+          [12][1].item.input: "" | ABSENT
+          [12][1].item.name: "apply_patch" | "get_time"
+          [12][1].item.type: "custom_tool_call" | "function_call"
+   2 .len: 26 | 29
+      e.g. 151 stream ["<think>\n\n</think>\n[apply_patch(input=''), apply_patch(input='')][get_time(), get_time(tz='CE", "T')]\nand then\n"]
+          .len: 26 | 29
+          [18][0]: "response.custom_tool_call_input.delta" | "response.custom_tool_call_input.done"
+          [18][1].delta: "{\"input\": \"\"}{\"tz\": \"CET\"}" | ABSENT
+          [18][1].type: "response.custom_tool_call_input.delta" | "response.custom_tool_call_input.done"
+   2 .len: 30 | 33
+      e.g. 197 stream ["<think>\nSee <b>.</think>\n\n[get_weather(city='Paris', days=2)]\nand then\n[get_weather(city='Paris', days=2), get_time(tz='CET')]That", ' is all.\n']
+          .len: 30 | 33
+          [16][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [16][1].delta: "{\"city\": \"Paris\", \"days\": 2}" | ABSENT
+          [16][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   2 .len: 24 | 27
+      e.g. 254 stream ['<think>\n</think>\n[get_time()][get_time(), get_t', "ime(tz='CET')][apply_patch(input='a'), apply_patch(input='')]"]
+          .len: 24 | 27
+          [16][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [16][1].delta: "{}" | ABSENT
+          [16][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   2 .len: 16 | 19
+      e.g. 308 stream ['[get_weather(city', "='Paris', days=2), ", 'get_we', 'ather(c', "ity='')][apply_patch", "(input='a'), get_time()]Done"]
+          .len: 16 | 19
+          [8][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [8][1].delta: "{}" | ABSENT
+          [8][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   2 .len: 33 | 36
+      e.g. 431 stream ["<think>\n\n</think>\n\n[apply_patch(input=''), get_weather(city=", "'')][get_ti", "me(tz='CET')][get_weather(city=", '\'São Paulo "', 'x" \\\\ \\n\')]', '{x}']
+          .len: 33 | 36
+          [23][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [23][1].delta: "{\"city\": \"São Paulo \\\"x\\\" \\\\ \\n\"}" | ABSENT
+          [23][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   2 .len: 14 | 17
+      e.g. 484 stream ["\nand then\n[get_time(tz='CET')][get", "_weather(city='')]\n\nOk: "]
+          .len: 14 | 17
+          [10][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [10][1].delta: "{\"city\": \"\"}" | ABSENT
+          [10][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 15 | 19
+      e.g. 5 stream ['[apply_patch(input=\'*** Begin Patch\\n+ "héllo" \\\\ tab\\t你好 😀\\n*** End Patch\'), apply_patch(input=\'a\')][apply_patch', "(input='a')][apply_p", "atch(input='a')]"]
+          .len: 15 | 19
+          [14][0]: "response.completed" | "response.output_item.added"
+          [14][1].type: "response.completed" | "response.output_item.added"
+          [14][1].response: {"id": "<resp-0>", "object": "response", "created_at": 0, "model": "tiny", "output": [{"call_id": "<call-0>", "input": "*** Begin Patch\n+ \"héllo\" \\ tab\t你好 😀\n*** End Patch", "name": "apply_patch"...(1684) | ABSENT
+   1 .len: 17 | 20
+      e.g. 13 stream ["[apply_patch(input='')]{x}[get_weather(city='São Paul", 'o "x" \\\\ \\n\'), apply_patch(input=\'a\')]\n\nOk: ']
+          .len: 17 | 20
+          [3][0]: "response.custom_tool_call_input.delta" | "response.custom_tool_call_input.done"
+          [3][1].delta: "{\"input\": \"\"}{\"city\": \"São Paulo \\\"x\\\" \\\\ \\n\"}" | ABSENT
+          [3][1].type: "response.custom_tool_call_input.delta" | "response.custom_tool_call_input.done"
+   1 .len: 31 | 37
+      e.g. 21 stream ["<think>\nHmm. </think>\n[apply_patch(input=''), get_weather(city='')][apply_patch(input=''), get_weather(city='Paris', days=", "2)][apply_patch(input='a'", '), ge', 't_weather(city=\'São Paulo "x" \\\\ \\n\')] 你好 😀 ']
+          .len: 31 | 37
+          [19][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [19][1].delta: "{\"city\": \"Paris\", \"days\": 2}" | ABSENT
+          [19][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 21 | 23
+      e.g. 35 stream ['<think>', '\nHmm. </th', 'ink>\n', '\n', "[get_time(tz='CE", "T')]", '[apply_', 'patch(inpu', 't=', "'')]\n"]
+          .len: 21 | 23
+          [17][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [17][1].delta: "{\"input\": \"\"}" | ABSENT
+          [17][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 19 | 21
+      e.g. 75 stream ['[', 'get_time', '(tz', '=', "'CET')][apply_p", 'atch(in', "put=''", '), ', 'get_wea', 't', 'her(', 'city', '=', "'Sã", 'o Pa', 'ulo "', 'x" \\\\ \\n\'', ')', ']\na', 'nd th', 'en\n']
+          .len: 19 | 21
+          [4][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [4][1].delta: "{\"input\": \"\"}" | ABSENT
+          [4][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 11 | 18
+      e.g. 113 stream ['[apply_pat', 'ch(inp', "ut='*** B", 'e', 'gin', ' Patch\\', 'n+ ', '"héllo" \\\\', ' tab\\t', "你好 😀\\n*** End Patch')][apply_patch", "(input='')][appl", 'y_patch', "(input='a'), g", 'et', '_we', 'a', 't', 'her', '(cit', 'y', "='')]"]
+          .len: 11 | 18
+          [6][1].item.arguments: "" | ABSENT
+          [6][1].item.name: "get_weather" | "apply_patch"
+          [6][1].item.type: "function_call" | "custom_tool_call"
+   1 .len: 9 | 14
+      e.g. 134 stream ['[get_weather(city', "='São Pau", 'lo "x"', " \\\\ \\n')]", "[get_time(tz='CET')][apply_patch(input='')", ']']
+          .len: 9 | 14
+          [4][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [4][1].delta: "{\"tz\": \"CET\"}" | ABSENT
+          [4][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 28 | 31
+      e.g. 149 stream ['<t', 'hink>\n\n', '</', "think>\n[get_weather(city='", 'Pa', 'r', "is'", ',', ' ', 'days=2), ', 'get_', 'time()]\n[ap', 'ply_patch(input=', "'***", ' Begin Pat', 'ch\\n+ "hél', 'lo" \\\\ tab', '\\t你好 😀', "\\n*** End Patch'), get_time(t", "z='CE", "T')]"]
+          .len: 28 | 31
+          [20][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [20][1].delta: "{\"tz\": \"CET\"}" | ABSENT
+          [20][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 21 | 25
+      e.g. 162 stream ['<think>\nSee <b>.\n</think>[get_weather(city', '=', "''), apply_pa", "tch(input='*** Begin P", 'atch\\n+ "héllo" \\\\ tab\\t你好 😀\\n*** End Patch\')][get_time(tz=\'CET\'), get_time(tz=\'CET\')]\n', '\nOk: {x}']
+          .len: 21 | 25
+          [20][0]: "response.completed" | "response.output_item.added"
+          [20][1].type: "response.completed" | "response.output_item.added"
+          [20][1].response: {"id": "<resp-0>", "object": "response", "created_at": 0, "model": "tiny", "output": [{"id": "<rs-0>", "summary": [], "type": "reasoning", "content": [{"text": "\nSee <b>.\n", "type": "reasoning_text"...(1926) | ABSENT
+   1 .len: 30 | 36
+      e.g. 260 stream ['<th', 'ink>\nSe', 'e <b>.</think>[g', 'et_t', 'ime()][get', '_w', 'ea', 'ther', "(city='São Paul", 'o "', 'x" \\\\ \\n\'), ge', 't_weather', '(city', '=', "'')", '][get_time(tz=', "'CET'), get_", "time(tz='", 'C', "ET')]Do", 'ne']
+          .len: 30 | 36
+          [11][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [11][1].delta: "{\"city\": \"São Paulo \\\"x\\\" \\\\ \\n\"}" | ABSENT
+          [11][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 12 | 18
+      e.g. 305 stream ['[ge', 't', '_', 'time()][', 'get_weather(c', "ity='')]", '[apply_patch', '(', 'inp', 'u', 't', "='**", '* ', 'Begin ', 'Patch\\n+ "héllo" \\\\ ', 'tab\\t你好 😀\\n', "*** End Patch'), a", 'pply_pat', 'ch(i', 'nput', "='')]"]
+          .len: 12 | 18
+          [4][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [4][1].delta: "{\"city\": \"\"}" | ABSENT
+          [4][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 19 | 23
+      e.g. 316 stream ['<think>\n\n</', 'think>\n[app', 'ly', '_', "patch(input='a')]", '[get_weather(c', "ity='São Pau", 'lo ', '"x" \\\\ \\n\')', ']']
+          .len: 19 | 23
+          [18][0]: "response.completed" | "response.output_item.added"
+          [18][1].type: "response.completed" | "response.output_item.added"
+          [18][1].response: {"id": "<resp-0>", "object": "response", "created_at": 0, "model": "tiny", "output": [{"id": "<rs-0>", "summary": [], "type": "reasoning", "content": [{"text": "\n\n", "type": "reasoning_text"}], "enc...(1769) | ABSENT
+   1 .len: 25 | 28
+      e.g. 345 stream ['<think>\nSee <b>.', '\n</', 'think>\n\n', '[get_t', 'ime(tz=', "'CET')", ']', '[apply', '_', 'patch(in', 'p', 'ut', '=\'*** Begin Patch\\n+ "hé', 'llo" \\', '\\ ', 'tab\\t', '你好 😀\\n***', " End Patch'", '), get_weat', "her(city='Paris', ", 'days=2)]']
+          .len: 25 | 28
+          [17][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [17][1].delta: "{\"input\": \"*** Begin Patch\\n+ \\\"héllo\\\" \\\\ tab\\t你好 😀\\n*** End Patch\"}" | ABSENT
+          [17][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 17 | 23
+      e.g. 355 stream ['[apply_pat', 'c', 'h(inp', "ut='", "a'),", ' ge', 't_', "weather(city='')][g", 'et_weat', 'h', 'er(city', "=''), ", 'ge', 't_time()]', '[', 'g', 'et_', 'w', 'eath', "er(city='", "Paris', days=2)]"]
+          .len: 17 | 23
+          [8][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [8][1].delta: "{}" | ABSENT
+          [8][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 25 | 31
+      e.g. 359 stream ['<think>\nHmm. </think>', '\n[get_weather(city=\'São Paulo "x" \\\\ \\n\')][apply_patch(input=\'a\')][get_time(tz=\'CET\'), appl', 'y_p', 'at', 'ch(input=\'*** Begin Patch\\n+ "héllo" \\\\ tab\\t', "你好 😀\\n*** End Patch')]That is all.\n"]
+          .len: 25 | 31
+          [16][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [16][1].delta: "{\"input\": \"a\"}" | ABSENT
+          [16][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 22 | 25
+      e.g. 364 stream ['<think>\nHmm.', ' </t', 'hink>\n', "\n[get_time(tz='CET')][g", 'et_w', 'eat', 'he', 'r(city=', "'')", ']\n\nOk: ']
+          .len: 22 | 25
+          [18][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [18][1].delta: "{\"city\": \"\"}" | ABSENT
+          [18][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 9 | 15
+      e.g. 388 stream ['[ge', 't_time', '()][apply_p', "atch(input='a", "')][get_time(", "tz='CET')]  "]
+          .len: 9 | 15
+          [4][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [4][1].delta: "{\"input\": \"a\"}" | ABSENT
+          [4][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 21 | 27
+      e.g. 390 stream ['<', 'think>\nHmm. </think>\n[get_time()][ap', "ply_patch(input='a')][get_weather(city='')]That is ", 'all.\n']
+          .len: 21 | 27
+          [16][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [16][1].delta: "{\"input\": \"a\"}" | ABSENT
+          [16][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 20 | 26
+      e.g. 394 stream ['<th', 'i', 'nk', '>\n', 'See <b>.</think', '>[', 'get_weather(ci', "ty='')]", '[get_w', 'eather(city=', "'P", 'a', "ris', d", 'ay', 's=', '2)][get_time(tz', "='CET')", ', get', '_ti', 'me()', ']']
+          .len: 20 | 26
+          [11][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [11][1].delta: "{\"city\": \"Paris\", \"days\": 2}" | ABSENT
+          [11][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 24 | 26
+      e.g. 403 stream ['<think>\nSee <b>.</think>\n[get_weather(city=\'São Paulo "x" \\\\ \\', "n')][", "apply_patch(input=''),", ' get_weather(ci', "ty='Paris'", ', days=2)]']
+          .len: 24 | 26
+          [16][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [16][1].delta: "{\"input\": \"\"}" | ABSENT
+          [16][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 20 | 28
+      e.g. 433 stream ['<think>\nSee <b', ">.\n</think>\n\n[apply_patch(input='a')][apply_patch(input=", "'a')][apply_patch(input", "='*** Begin ", 'Pa', 'tch\\n+ "héllo" \\\\ tab\\t你好 😀\\n*** End Patch\')]Let me check.']
+          .len: 20 | 28
+          [19][0]: "response.completed" | "response.output_item.added"
+          [19][1].type: "response.completed" | "response.output_item.added"
+          [19][1].response: {"id": "<resp-0>", "object": "response", "created_at": 0, "model": "tiny", "output": [{"id": "<rs-0>", "summary": [], "type": "reasoning", "content": [{"text": "\nSee <b>.\n", "type": "reasoning_text"...(1779) | ABSENT
+   1 .len: 20 | 24
+      e.g. 477 stream ['<think', '>\nSee <b>.\n</think>\nLet', ' me check.[a', 'pply', '_patc', 'h', '(', "input='", '*** Begi', 'n Patch\\n+ "héllo" \\\\ tab\\t你好 😀', "\\n*** End Patch')", '][apply_patch(inpu', 't', "='**", '* B', 'egin P', 'a', 'tch\\n+ "héllo" \\\\ tab\\t你', '好 😀\\n***', ' ', "End Patch')]"]
+          .len: 20 | 24
+          [19][0]: "response.completed" | "response.output_item.added"
+          [19][1].type: "response.completed" | "response.output_item.added"
+          [19][1].response: {"id": "<resp-0>", "object": "response", "created_at": 0, "model": "tiny", "output": [{"id": "<rs-0>", "summary": [], "type": "reasoning", "content": [{"text": "\nSee <b>.\n", "type": "reasoning_text"...(1845) | ABSENT
+   1 .len: 15 | 17
+      e.g. 486 stream ["[apply_patch(input='')][apply_patch(input=''", '), get_weather(city=', '\'São Paulo "x" \\\\ \\n\')][app', "ly_patch(input='*** Begin P", 'atch\\n+ "héllo" \\\\', " tab\\t你好 😀\\n*** End Patch')]"]
+          .len: 15 | 17
+          [3][0]: "response.custom_tool_call_input.delta" | "response.custom_tool_call_input.done"
+          [3][1].delta: "{\"input\": \"\"}{\"input\": \"\"}" | ABSENT
+          [3][1].type: "response.custom_tool_call_input.delta" | "response.custom_tool_call_input.done"
+   1 .len: 29 | 32
+      e.g. 496 stream ['<t', 'hin', 'k>\nHmm', '. \n</thin', 'k>', '\na', ' < b', '[', 'ge', 't', '_', 'time(tz', '=', "'CE", "T')][get_we", 'ath', 'e', 'r(', "city='')]", ' 你好 ', '😀 ']
+          .len: 29 | 32
+          [18][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [18][1].delta: "{\"city\": \"\"}" | ABSENT
+          [18][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 7 | 10
+      e.g. 511 stream ['[a', "pply_patch(input=''", ')][get_ti', 'me()]']
+          .len: 7 | 10
+          [3][0]: "response.custom_tool_call_input.delta" | "response.custom_tool_call_input.done"
+          [3][1].delta: "{\"input\": \"\"}{}" | ABSENT
+          [3][1].type: "response.custom_tool_call_input.delta" | "response.custom_tool_call_input.done"
+   1 .len: 30 | 32
+      e.g. 513 stream ['<t', 'hink>\nSee', ' ', '<b>.</t', 'hink>\n\nTh', 'a', 't i', 's al', 'l.\n[get_time(tz', "='", "CET')][", 'apply', "_patch(input='", "'), g", 'e', 't_w', 'e', 'a', "ther(city='Paris', days=", '2)', ']']
+          .len: 30 | 32
+          [22][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [22][1].delta: "{\"input\": \"\"}" | ABSENT
+          [22][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 28 | 35
+      e.g. 520 stream ['<think>\nSee <b>.</think>\n\n[apply_patch(input=\'a\')][apply_patch(input=\'*** Begin Patch\\n+ "héllo" \\\\ tab\\t你好 😀\\n*** End Patch\'), get_weather(ci', "ty='Paris', da", "ys=2)][get_weather(city=''), get_weathe", "r(city='Paris', days=2)]"]
+          .len: 28 | 35
+          [18][1].item.arguments: "" | ABSENT
+          [18][1].item.name: "get_weather" | "apply_patch"
+          [18][1].item.type: "function_call" | "custom_tool_call"
+   1 .len: 12 | 14
+      e.g. 522 stream ['[get_weather(', 'city', "='São P", 'aulo "x" \\\\ \\n\')][apply_p', 'atch', '(input', "=''), ", 'a', 'pply_', 'pa', 'tch', '(i', "nput='**", '* Begin Pat', 'c', 'h\\n+ "héllo" \\\\ tab\\t你', '好 😀', '\\n', '*** End', ' P', "atch')]"]
+          .len: 12 | 14
+          [4][0]: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+          [4][1].delta: "{\"input\": \"\"}" | ABSENT
+          [4][1].type: "response.function_call_arguments.delta" | "response.function_call_arguments.done"
+   1 .len: 22 | 26
+      e.g. 572 stream ['<think>\nHmm. \n</think>[apply_patch(input=\'*** Begin Patch\\n+ "héllo" \\\\ tab\\t你好 😀\\n*** End Patch\')]\nand then\n[apply_patch(input=\'*** Begin Patch\\n+ "hél', 'lo" \\\\ tab\\t你好 😀\\n*** End Patch\'), apply_patch(input=\'\')]\nand then\n']
+          .len: 22 | 26
+          [19][0]: "response.custom_tool_call_input.done" | "response.custom_tool_call_input.delta"
+          [19][1].input: "" | ABSENT
+          [19][1].type: "response.custom_tool_call_input.done" | "response.custom_tool_call_input.delta"

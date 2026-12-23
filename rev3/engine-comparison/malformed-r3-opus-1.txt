@@ -1,0 +1,20 @@
+404|200 model :: ""  "x"  " 8 "  "8.0"  "1e-1"
+400|200 stream :: null
+200|400 max_output_tokens :: true  "8.0"
+400|200 max_tool_calls :: 1.5  ""  "x"  "1e-1"  []  ["x"]  [1]  {}  {"a": 1}  {"type": "x"}
+400|200 service_tier :: null  true  5  0  1.5  8.0  ""  "x"  " 8 "  "8.0"  "1e-1"  []  ["x"]  [1]  {}  {"a": 1}  {"type": "x"}
+200|400 temperature :: true
+400|200 tools :: null
+200|400 top_logprobs :: true  5  8.0  " 8 "  "8.0"
+200|400 top_p :: true
+400|200 request_id :: null
+400|200 priority :: null
+400|200 frequency_penalty :: null
+400|200 presence_penalty :: null
+200|400 tools.parameters :: {"type": "x"}
+400|200 tools.defer_loading :: 5  1.5  8.0  ""  "x"  " 8 "  "8.0"  "1e-1"  []  ["x"]  [1]  {}  {"a": 1}  {"type": "x"}
+400|200 text.verbosity :: true  5  0  1.5  8.0  ""  "x"  " 8 "  "8.0"  "1e-1"  []  ["x"]  [1]  {}  {"a": 1}  {"type": "x"}
+200|400 json_schema.strict :: 0
+400|200 rs.summary :: true  5  1.5  8.0
+400|200 rs.content :: true  5  1.5  8.0
+1392/1479 the same

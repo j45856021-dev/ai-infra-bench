@@ -1,0 +1,35 @@
+400|200 model :: null
+404|200 model :: ""  "x"  " 8 "  "8.0"  "1e-1"
+400|200 stream :: null
+400|200 include :: true  5  0  1.5  8.0  ""  "x"  " 8 "  "8.0"  "1e-1"  ["x"]  [1]  {}  {"a": 1}  {"type": "x"}
+400|200 max_tool_calls :: 1.5  ""  "x"  "1e-1"  []  ["x"]  [1]  {}  {"a": 1}  {"type": "x"}
+400|200 metadata :: true  5  0  1.5  8.0  ""  "x"  " 8 "  "8.0"  "1e-1"  []  ["x"]  [1]
+400|200 service_tier :: null  true  5  0  1.5  8.0  ""  "x"  " 8 "  "8.0"  "1e-1"  []  ["x"]  [1]  {}  {"a": 1}  {"type": "x"}
+echo temperature :: " 8 " -> temperature: 8.0 | " 8 "  "8.0" -> temperature: 8.0 | "8.0"  "1e-1" -> temperature: 0.1 | "1e-1"
+200|400 top_logprobs :: true  5  8.0  "8.0"
+400|200 top_logprobs :: ""  "x"  []  ["x"]  [1]  {}  {"a": 1}  {"type": "x"}
+echo top_p :: "1e-1" -> top_p: 0.1 | "1e-1"
+400|200 truncation :: true  5  0  1.5  8.0  ""  "x"  " 8 "  "8.0"  "1e-1"  []  ["x"]  [1]  {}  {"a": 1}  {"type": "x"}
+400|200 user :: true  5  0  1.5  8.0  []  ["x"]  [1]  {}  {"a": 1}  {"type": "x"}
+400|200 request_id :: null  true  5  0  1.5  8.0  []  ["x"]  [1]  {}  {"a": 1}  {"type": "x"}
+200|400 session_id :: ""  "x"  " 8 "  "8.0"  "1e-1"
+400|200 priority :: null
+400|200 frequency_penalty :: null
+400|200 presence_penalty :: null
+400|200 tools.parameters :: true
+200|400 tools.parameters :: {"type": "x"}
+400|200 tools.strict :: null
+400|200 tools.defer_loading :: 5  1.5  8.0  ""  "x"  " 8 "  "8.0"  "1e-1"  []  ["x"]  [1]  {}  {"a": 1}  {"type": "x"}
+400|200 tools.format :: true  5  0  1.5  8.0  ""  "x"  " 8 "  "8.0"  "1e-1"  []  ["x"]  [1]
+400|200 custom.name :: true  5  0  1.5  8.0  []  ["x"]  [1]  {}  {"a": 1}  {"type": "x"}
+400|200 custom.description :: true  5  0  1.5  8.0  []  ["x"]  [1]  {}  {"a": 1}  {"type": "x"}
+400|200 custom.format :: true  5  0  1.5  8.0  ""  "x"  " 8 "  "8.0"  "1e-1"  []  ["x"]  [1]
+400|200 reasoning.effort :: true  5  0  1.5  8.0  "1e-1"  []  ["x"]  [1]  {}  {"a": 1}  {"type": "x"}
+400|200 text.verbosity :: true  5  0  1.5  8.0  ""  "x"  " 8 "  "8.0"  "1e-1"  []  ["x"]  [1]  {}  {"a": 1}  {"type": "x"}
+400|200 json_schema.schema :: null
+200|400 json_schema.strict :: 0
+400|200 message.type :: true  5  0  1.5  8.0  []  ["x"]  [1]  {}  {"a": 1}  {"type": "x"}
+200|400 call.call_id :: 0  []  {}
+400|200 rs.summary :: true  5  1.5  8.0
+400|200 rs.content :: true  5  1.5  8.0
+1237/1479 the same

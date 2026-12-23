@@ -1,0 +1,36 @@
+400|200 model :: null
+404|200 model :: ""  "x"  " 8 "  "8.0"  "1e-1"
+400|200 stream :: null
+200|400 stream :: 0
+200|400 store :: 0
+200|400 background :: 0
+200|400 max_output_tokens :: true  8.0  " 8 "  "8.0"
+200|400 max_tool_calls :: true  8.0  " 8 "  "8.0"
+200|400 parallel_tool_calls :: 0
+400|200 service_tier :: null  true  5  0  1.5  8.0  ""  "x"  " 8 "  "8.0"  "1e-1"  []  ["x"]  [1]  {}  {"a": 1}  {"type": "x"}
+200|400 temperature :: true  " 8 "  "8.0"  "1e-1"
+400|200 tool_choice :: null
+400|200 tools :: null
+200|400 top_logprobs :: true  8.0  " 8 "  "8.0"
+200|400 top_p :: true  "1e-1"
+400|200 request_id :: null
+400|200 priority :: null
+200|400 priority :: true  8.0  " 8 "  "8.0"
+400|200 frequency_penalty :: null
+200|400 frequency_penalty :: true  "1e-1"
+400|200 presence_penalty :: null
+200|400 presence_penalty :: true  "1e-1"
+200|400 top_k :: true  8.0  " 8 "  "8.0"
+200|400 min_p :: true  "1e-1"
+200|400 repetition_penalty :: true  "1e-1"
+200|400 tools.parameters :: {"type": "x"}
+400|200 tools.strict :: null
+200|400 tools.strict :: 0
+400|200 tools.defer_loading :: 5  1.5  8.0  ""  "x"  " 8 "  "8.0"  "1e-1"  []  ["x"]  [1]  {}  {"a": 1}  {"type": "x"}
+400|200 custom.description :: true  5  0  1.5  8.0  []  ["x"]  [1]  {}  {"a": 1}  {"type": "x"}
+400|200 text.verbosity :: true  5  0  1.5  8.0  ""  "x"  " 8 "  "8.0"  "1e-1"  []  ["x"]  [1]  {}  {"a": 1}  {"type": "x"}
+400|200 json_schema.strict :: 5  1.5  8.0  ""  "x"  " 8 "  "8.0"  "1e-1"  []  ["x"]  [1]  {}  {"a": 1}  {"type": "x"}
+400|200 json_schema.description :: true  5  0  1.5  8.0  []  ["x"]  [1]  {}  {"a": 1}  {"type": "x"}
+400|200 rs.summary :: true  5  1.5  8.0
+400|200 rs.content :: true  5  1.5  8.0
+1334/1479 the same
